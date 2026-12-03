@@ -1,0 +1,33 @@
+<header class="hdr" id="hdr">
+  <div class="hdr__row">
+    <a class="brand" href="/" aria-label="Dr. Flávio Toledo, Ortopedia e Traumatologia. Página inicial">
+      <svg class="brand__sym" viewBox="0 0 56 86" aria-hidden="true"><use href="#sym" width="56" height="86"/></svg>
+      <span class="brand__txt"><span class="brand__name"><i>Dr.</i> Flávio Toledo</span><span class="brand__desc">Ortopedia e Traumatologia</span></span>
+    </a>
+    <nav class="hdr__nav" aria-label="Principal">
+      <a href="/ombro/"{{current:ombro}}>Ombro</a>
+      <a href="/cotovelo/"{{current:cotovelo}}>Cotovelo</a>
+      <a href="/tornozelo-e-pe/"{{current:tornozelo}}>Tornozelo e pé</a>
+      <a href="/esporte/"{{current:esporte}}>Esporte</a>
+      <a href="/dr-flavio-toledo/"{{current:medico}}>O médico</a>
+      <a href="/consultorios/"{{current:consultorios}}>Consultórios</a>
+    </nav>
+    <a class="btn btn--sm hdr__cta" href="/consultorios/#agendar" data-book>Agendar consulta</a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <nav class="menu__nav" aria-label="Menu">
+      <a href="/ombro/"{{current:ombro}}>Ombro</a>
+      <a href="/cotovelo/"{{current:cotovelo}}>Cotovelo</a>
+      <a href="/tornozelo-e-pe/"{{current:tornozelo}}>Tornozelo e pé</a>
+      <a href="/esporte/"{{current:esporte}}>Esporte</a>
+      <a href="/dr-flavio-toledo/"{{current:medico}}>O médico</a>
+      <a href="/consultorios/"{{current:consultorios}}>Consultórios</a>
+      <a href="/duvidas/"{{current:duvidas}}>Dúvidas</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="btn btn--light btn--block" href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
+      <p class="menu__reg">Dr. Flávio Pinto de Toledo · {{site:crm}} · {{site:rqe}}</p>
+    </div>
+  </div>
+</header>
