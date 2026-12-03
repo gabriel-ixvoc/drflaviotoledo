@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{page:title}}</title>
+<meta name="description" content="{{page:description}}">
+<meta name="theme-color" content="#0B1B2B">
+<link rel="canonical" href="{{page:canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Dr. Flávio Toledo">
+<meta property="og:url" content="{{page:canonical}}">
+<meta property="og:title" content="{{page:title}}">
+<meta property="og:description" content="{{page:description}}">
+<meta property="og:image" content="{{site:domain}}/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css?v={{v:assets/css/style.css}}">
+<script>document.documentElement.classList.add('js')</script>
+{{include:schema}}
+</head>
+<body class="{{page:bodyClass}}">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+{{include:icons}}
+{{include:header}}
+<main id="conteudo">
+{{page:content}}
+</main>
+{{include:footer}}
+{{include:wa-bar}}
+<script src="/assets/js/main.js?v={{v:assets/js/main.js}}" defer></script>
+</body>
+</html>

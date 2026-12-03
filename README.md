@@ -1,42 +1,40 @@
-# Site: Dr. Flávio Toledo
+# Site do Dr. Flávio Toledo (versão de dezembro de 2026)
 
-Site institucional estático (HTML, CSS e JavaScript puros, sem build), servido por **nginx** via Docker.
+Site estático com várias páginas, gerado por um script Node e servido por nginx no Easypanel. Direção escolhida pelo cliente em 02/12/2026: "padrão premium de médico" (azul-marinho, branco e fotos reais do médico), no nível de acabamento dos sites do Instituto Pastore, do Dr. Gabriel Mendia, do Dr. Pedro Sarzi e da Bio Health. Sem 3D por enquanto: o 3D entra quando o site da COE for refeito.
 
-## Estrutura
-```
-index.html          página única do site
-assets/             favicon, ícone e imagens
-Dockerfile          imagem nginx:alpine que serve o site na porta 80
-nginx.conf          gzip, cache dos assets e cabeçalhos básicos
-robots.txt
-```
+Versões anteriores, guardadas em `../_arquivo/`:
+- a V2 minimalista "Sem pressa" (rejeitada);
+- a V1 refinada (julgada "muito simples").
 
-## Subir no GitHub
-```bash
-git init
-git add .
-git commit -m "Site Dr. Flávio Toledo"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/drflaviotoledo-site.git
-git push -u origin main
-```
+## Páginas
+| Endereço | Conteúdo |
+|---|---|
+| `/` | Capa com a foto do Dr. e a escolha do consultório, "Onde dói?" com mapa do corpo e 4 perguntas, o ombro, o médico, como é a consulta, esporte, avaliações, consultórios, dúvidas |
+| `/ombro/` | 6 condições, tratamentos, prótese reversa e dúvidas |
+| `/cotovelo/` | 4 condições e tratamentos |
+| `/tornozelo-e-pe/` | 5 condições e tratamentos |
+| `/esporte/` | Esportes, avaliação preventiva e trabalho em equipe |
+| `/dr-flavio-toledo/` | História, formação completa, certificado AAOS e onde atende |
+| `/consultorios/` | Os 3 consultórios, com fotos, mapa sob demanda e Doctoralia |
+| `/duvidas/` | Dúvidas frequentes |
+| `/privacidade/` | Política de privacidade (o site não usa cookies) |
+| `/404.html` | Página de erro |
 
-## Publicar no Easypanel
-1. No projeto: **+ Service → App**.
-2. Em **Source**, escolha **GitHub** e selecione o repositório e a branch `main`.
-3. Em **Build**, escolha **Dockerfile** (caminho: `Dockerfile`).
-4. Clique em **Deploy**.
-5. Em **Domains**, adicione o domínio e deixe a porta de destino em **80**. O Easypanel emite o HTTPS automaticamente.
+## Como editar
+- O conteúdo fica em `src/pages/` (uma página por arquivo, com os metadados na primeira linha) e em `src/partials/` (cabeçalho, rodapé e seções repetidas).
+- O visual está em `src/static/assets/css/style.css` e as interações em `src/static/assets/js/main.js`.
+- Os links de WhatsApp saem de `{{wa:unidade|mensagem}}`. Telefones, CRM, RQE e domínio ficam em `SITE`, em `src/build.mjs`.
+- **Para gerar o site:** `node src/build.mjs`, que recria `public/`. Nunca edite `public/` à mão.
+- **Para ver no computador:** dois cliques em `../Ver o site.bat`, que abre http://localhost:4330. Feche a janela para desligar.
+- **Fotos:** as originais estão em `../Brand Guide/pesquisa/fotos/coe/` e foram baixadas do site da COE com autorização do usuário. As versões WebP ficam em `src/static/assets/img/`.
 
-A cada `git push` na `main`, basta clicar em **Deploy** de novo, ou ativar o **Auto Deploy** no Easypanel.
+## Publicar (GitHub + Easypanel)
+Rode `node src/build.mjs` e suba a pasta `site-v2/` inteira, incluindo `public/`. No Easypanel: **Source: GitHub → Build: Dockerfile → porta 80**. O Dockerfile copia só `public/`.
 
-## Testar localmente (opcional)
-```bash
-docker build -t drflaviotoledo-site .
-docker run --rm -p 8080:80 drflaviotoledo-site
-```
-Depois, abra http://localhost:8080.
-
-## Pendências antes de ir ao ar
-- Preencher o **RQE** (aparece como "RQE —" no `index.html`).
-- Trocar as fotos provisórias pelas do ensaio novo (mantendo os mesmos nomes em `assets/img/`).
+## ⚠️ Antes de ir ao ar
+- **Domínio:** trocar `https://DOMINIO` em `SITE.domain` (`src/build.mjs`) e em `src/static/robots.txt`, e gerar o site de novo.
+- **RQE 63344:** confirmar com o Dr. Flávio. Aparece em toda página.
+- **Fatos para o médico conferir:** a cronologia (FMABC 1989–1994, HSPM, Hospital Adventista desde 2007, acupuntura 2002–2004, SBCOC), os convênios (Gravi: Bradesco e Mediservice; Jardins a confirmar) e a consulta de cerca de 1 hora em Alphaville.
+- **Textos educativos:** as condições do ombro, do cotovelo e do tornozelo pedem revisão médica antes de publicar.
+- **Depoimentos:** são trechos reais do Doctoralia, com a grafia revisada. Pedir autorização por escrito.
+- **Fotos:** as da COE são do site da clínica. Confirmar o uso e, se possível, fazer um ensaio novo, inclusive na Gravi, que hoje não tem foto.
