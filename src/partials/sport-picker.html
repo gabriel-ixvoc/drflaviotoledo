@@ -1,0 +1,57 @@
+<!-- Abas de esporte (home e /esporte/). Os 6 painéis ficam no HTML: sem JS, todos aparecem em sequência;
+     com JS, esporte-abas.js mostra só o escolhido e grava ?esporte=<slug> (tenis, golfe, corrida, ciclismo, musculacao, futebol).
+     Uma instância por página (os ids sp-t-* e sp-p-* são fixos). -->
+<div class="sport__pick" data-sport>
+  <div class="sport__list" role="tablist" aria-label="Esportes">
+    <button type="button" role="tab" id="sp-t-tenis" aria-controls="sp-p-tenis" aria-selected="true" data-slug="tenis">Tênis e beach tennis</button>
+    <button type="button" role="tab" id="sp-t-golfe" aria-controls="sp-p-golfe" aria-selected="false" tabindex="-1" data-slug="golfe">Golfe</button>
+    <button type="button" role="tab" id="sp-t-corrida" aria-controls="sp-p-corrida" aria-selected="false" tabindex="-1" data-slug="corrida">Corrida</button>
+    <button type="button" role="tab" id="sp-t-ciclismo" aria-controls="sp-p-ciclismo" aria-selected="false" tabindex="-1" data-slug="ciclismo">Ciclismo</button>
+    <button type="button" role="tab" id="sp-t-musculacao" aria-controls="sp-p-musculacao" aria-selected="false" tabindex="-1" data-slug="musculacao">Musculação</button>
+    <button type="button" role="tab" id="sp-t-futebol" aria-controls="sp-p-futebol" aria-selected="false" tabindex="-1" data-slug="futebol">Futebol</button>
+  </div>
+  <div class="sport__panels">
+    <div class="sport__card" role="tabpanel" id="sp-p-tenis" aria-labelledby="sp-t-tenis" data-panel="tenis">
+      <h3 class="sport__name">Tênis e beach tennis</h3>
+      <p class="sport__joints">Ombro · cotovelo · tornozelo</p>
+      <p class="sport__line">No saque e na areia, o esforço recai sobre ombro, cotovelo e tornozelo.</p>
+      <ul class="sport__inj"><li>Cotovelo de tenista</li><li>Tendinite do manguito</li><li>Entorse de tornozelo</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico tênis ou beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico tênis ou beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+    <div class="sport__card" role="tabpanel" id="sp-p-golfe" aria-labelledby="sp-t-golfe" data-panel="golfe">
+      <h3 class="sport__name">Golfe</h3>
+      <p class="sport__joints">Ombro · cotovelo · coluna</p>
+      <p class="sport__line">A rotação do swing cobra da lombar e dos tendões do braço.</p>
+      <ul class="sport__inj"><li>Cotovelo de golfista</li><li>Lombalgia</li><li>Lesão do manguito</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico golfe e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico golfe e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+    <div class="sport__card" role="tabpanel" id="sp-p-corrida" aria-labelledby="sp-t-corrida" data-panel="corrida">
+      <h3 class="sport__name">Corrida</h3>
+      <p class="sport__joints">Joelho · tornozelo · quadril</p>
+      <p class="sport__line">O impacto repetido aparece primeiro no joelho e no tornozelo.</p>
+      <ul class="sport__inj"><li>Dor na frente do joelho</li><li>Tendinite de Aquiles</li><li>Fascite plantar</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico corrida e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico corrida e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+    <div class="sport__card" role="tabpanel" id="sp-p-ciclismo" aria-labelledby="sp-t-ciclismo" data-panel="ciclismo">
+      <h3 class="sport__name">Ciclismo</h3>
+      <p class="sport__joints">Ombro · punho · joelho</p>
+      <p class="sport__line">As quedas atingem ombro e punho. As horas de pedal cobram do joelho.</p>
+      <ul class="sport__inj"><li>Fratura da clavícula</li><li>Luxação do ombro</li><li>Fratura do punho</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico ciclismo e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico ciclismo e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+    <div class="sport__card" role="tabpanel" id="sp-p-musculacao" aria-labelledby="sp-t-musculacao" data-panel="musculacao">
+      <h3 class="sport__name">Musculação</h3>
+      <p class="sport__joints">Ombro · coluna</p>
+      <p class="sport__line">Quando carga e técnica saem do equilíbrio, ombro e coluna avisam.</p>
+      <ul class="sport__inj"><li>Lesão do manguito</li><li>Instabilidade do ombro</li><li>Dor lombar</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico musculação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico musculação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+    <div class="sport__card" role="tabpanel" id="sp-p-futebol" aria-labelledby="sp-t-futebol" data-panel="futebol">
+      <h3 class="sport__name">Futebol</h3>
+      <p class="sport__joints">Joelho · tornozelo</p>
+      <p class="sport__line">Arranques e contato exigem muito de joelhos e tornozelos.</p>
+      <ul class="sport__inj"><li>Ligamento cruzado anterior</li><li>Lesão do menisco</li><li>Entorse de tornozelo</li></ul>
+      <a class="btn" data-book data-msg="Olá! Pratico futebol e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico futebol e gostaria de agendar uma avaliação com o Dr. Flávio Toledo em Alphaville.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+    </div>
+  </div>
+</div>

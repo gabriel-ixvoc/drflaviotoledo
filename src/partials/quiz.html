@@ -1,58 +1,79 @@
-<div class="quiz" id="entenda" data-quiz hidden>
+<!-- Questionário "Antes da consulta" (lógica em quiz.js).
+     Pode haver mais de um por página: quiz.js trata cada [data-quiz] à parte e renomeia os rádios.
+     Fechado (padrão): abre pelo botão [data-quiz-open] da mesma seção.
+     Aberto: ponha data-quiz-aberto num elemento que envolva o include, por exemplo
+       <div data-quiz-aberto="1"> (include do quiz) </div>
+     Assim o questionário aparece direto, sem botão de abrir nem de fechar. -->
+<div class="quiz" data-quiz hidden>
   <div class="wrap quiz__in">
     <div class="quiz__head">
-      <h3 class="quiz__title">Antes da consulta, em 4 perguntas</h3>
+      <h3 class="quiz__title">Antes da consulta, em 5 perguntas</h3>
       <p class="quiz__note">As respostas viram uma mensagem pronta para a equipe. Isto não é um diagnóstico.</p>
       <button class="quiz__x" type="button" data-quiz-close aria-label="Fechar as perguntas"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <ol class="quiz__progress" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <ol class="quiz__progress" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
     <div class="quiz__steps">
       <fieldset class="quiz__step" data-step="0">
-        <legend><span class="quiz__n">1 de 4</span>Onde é o incômodo?</legend>
+        <legend><span class="quiz__n">1 de 5</span>Onde é o incômodo?<span class="vh"> Use as setas para escolher e Enter para seguir.</span></legend>
         <div class="quiz__opts">
           <label><input type="radio" name="q-regiao" value="ombro"><span>Ombro</span></label>
           <label><input type="radio" name="q-regiao" value="cotovelo"><span>Cotovelo</span></label>
-          <label><input type="radio" name="q-regiao" value="punho e mão"><span>Punho e mão</span></label>
+          <label><input type="radio" name="q-regiao" value="punho"><span>Punho e mão</span></label>
           <label><input type="radio" name="q-regiao" value="coluna"><span>Coluna</span></label>
           <label><input type="radio" name="q-regiao" value="quadril"><span>Quadril</span></label>
           <label><input type="radio" name="q-regiao" value="joelho"><span>Joelho</span></label>
-          <label><input type="radio" name="q-regiao" value="tornozelo e pé"><span>Tornozelo e pé</span></label>
+          <label><input type="radio" name="q-regiao" value="tornozelo"><span>Tornozelo e pé</span></label>
         </div>
       </fieldset>
       <fieldset class="quiz__step" data-step="1" hidden>
-        <legend><span class="quiz__n">2 de 4</span>Há quanto tempo?</legend>
+        <legend><span class="quiz__n">2 de 5</span>Há quanto tempo?</legend>
         <div class="quiz__opts">
-          <label><input type="radio" name="q-tempo" value="começou há poucos dias"><span>Poucos dias</span></label>
+          <label><input type="radio" name="q-tempo" value="há poucos dias"><span>Poucos dias</span></label>
           <label><input type="radio" name="q-tempo" value="há algumas semanas"><span>Algumas semanas</span></label>
           <label><input type="radio" name="q-tempo" value="há mais de três meses"><span>Mais de três meses</span></label>
-          <label><input type="radio" name="q-tempo" value="vai e volta há anos"><span>Vai e volta há anos</span></label>
+          <label><input type="radio" name="q-tempo" value="que vai e volta há anos"><span>Vai e volta há anos</span></label>
         </div>
       </fieldset>
       <fieldset class="quiz__step" data-step="2" hidden>
-        <legend><span class="quiz__n">3 de 4</span>Como começou?</legend>
+        <legend><span class="quiz__n">3 de 5</span>Como começou?</legend>
         <div class="quiz__opts">
-          <label><input type="radio" name="q-inicio" value="depois de uma queda ou pancada"><span>Depois de uma queda ou pancada</span></label>
-          <label><input type="radio" name="q-inicio" value="no esporte ou na academia"><span>No esporte ou na academia</span></label>
-          <label><input type="radio" name="q-inicio" value="aos poucos, sem um motivo claro"><span>Aos poucos, sem motivo claro</span></label>
-          <label><input type="radio" name="q-inicio" value="depois de uma cirurgia"><span>Depois de uma cirurgia</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou depois de uma queda ou pancada."><span>Depois de uma queda ou pancada</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou no esporte ou na academia."><span>No esporte ou na academia</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou aos poucos, sem motivo claro."><span>Aos poucos, sem motivo claro</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou depois de uma cirurgia."><span>Depois de uma cirurgia</span></label>
         </div>
       </fieldset>
       <fieldset class="quiz__step" data-step="3" hidden>
-        <legend><span class="quiz__n">4 de 4</span>Já fez algum exame?</legend>
+        <legend><span class="quiz__n">4 de 5</span>Já fez algum exame?</legend>
         <div class="quiz__opts">
-          <label><input type="radio" name="q-exame" value="já tenho ressonância ou ultrassom"><span>Ressonância ou ultrassom</span></label>
-          <label><input type="radio" name="q-exame" value="já tenho radiografia"><span>Só radiografia</span></label>
-          <label><input type="radio" name="q-exame" value="ainda não fiz exames"><span>Ainda não</span></label>
+          <label><input type="radio" name="q-exame" value="Já tenho ressonância ou ultrassom."><span>Ressonância ou ultrassom</span></label>
+          <label><input type="radio" name="q-exame" value="Já tenho radiografia."><span>Só radiografia</span></label>
+          <label><input type="radio" name="q-exame" value="Ainda não fiz exames."><span>Ainda não</span></label>
         </div>
       </fieldset>
-      <div class="quiz__done" data-step="4" hidden>
+      <fieldset class="quiz__step" data-step="4" hidden>
+        <legend><span class="quiz__n">5 de 5</span>Onde você prefere ser atendido?</legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-unidade" value="alphaville"><span>Alphaville</span></label>
+          <label><input type="radio" name="q-unidade" value="jardins"><span>Jardins</span></label>
+          <label><input type="radio" name="q-unidade" value="vila"><span>Vila Clementino</span></label>
+          <label><input type="radio" name="q-unidade" value="doctoralia"><span>Prefiro ver horários no Doctoralia</span></label>
+        </div>
+      </fieldset>
+      <div class="quiz__done" data-step="5" hidden>
         <p class="quiz__n">Pronto</p>
         <p class="quiz__summary" data-quiz-summary></p>
+        <div class="quiz__wa" data-quiz-wa>
+          <p class="quiz__label">A mensagem que vai para o WhatsApp:</p>
+          <blockquote class="quiz__preview" data-quiz-preview></blockquote>
+        </div>
         <p class="quiz__tip">Leve os exames que tiver: o Dr. Flávio revisa as imagens com você na consulta.</p>
         <div class="quiz__acts">
-          <a class="btn" data-quiz-send data-book href="/consultorios/#agendar"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</a>
+          <a class="btn" data-quiz-send href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir o WhatsApp com esta mensagem</a>
+          <a class="btn" data-quiz-doc href="{{site:doctoralia}}" target="_blank" rel="noopener" hidden>Ver horários no Doctoralia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="link" type="button" data-quiz-restart>Recomeçar</button>
         </div>
+        <p class="quiz__priv" data-quiz-priv>Nada fica gravado no site; a mensagem só é enviada se você tocar em Enviar no WhatsApp.</p>
       </div>
     </div>
     <div class="quiz__nav">
@@ -60,3 +81,13 @@
     </div>
   </div>
 </div>
+<noscript>
+  <div class="quiz__nojs wrap">
+    <p>Para agendar, fale com a equipe pelo WhatsApp do consultório que preferir:</p>
+    <ul>
+      <li><a href="{{wa:alphaville|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo em Alphaville.}}" target="_blank" rel="noopener">Alphaville</a></li>
+      <li><a href="{{wa:jardins|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo nos Jardins.}}" target="_blank" rel="noopener">Jardins</a></li>
+      <li><a href="{{wa:vila|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo na Vila Clementino.}}" target="_blank" rel="noopener">Vila Clementino</a></li>
+    </ul>
+  </div>
+</noscript>

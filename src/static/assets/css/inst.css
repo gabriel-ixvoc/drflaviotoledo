@@ -1,0 +1,44 @@
+/* Dr. Flávio Toledo · páginas institucionais (consultórios, o médico, dúvidas)
+   Carrega depois de style.css. Piso de fonte: 15 px (o build falha abaixo disso). */
+
+/* ---------- botões das unidades: "Agendar pelo WhatsApp" + número ---------- */
+.btn--un{display:inline-grid;grid-template-columns:auto minmax(0,auto);align-items:center;column-gap:12px;padding-block:9px;text-align:left;white-space:normal}
+.btn--un>svg{width:22px;height:22px}
+.btn__un{display:grid;gap:1px;line-height:1.2}
+.btn__un small{font-size:15px;font-weight:500;letter-spacing:.01em;opacity:.86;font-variant-numeric:tabular-nums}
+.btn__tel,.btn__extra{white-space:nowrap}
+.btn--un.btn--block{justify-content:center}
+@media (max-width:560px){.loc__acts .btn--un{width:100%;justify-content:center}}
+
+/* ---------- atalhos para as unidades (topo de /consultorios/) ---------- */
+.loc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.loc-chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;font-size:15px;font-weight:500;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line-inv);transition:background-color .2s,box-shadow .2s}
+.loc-chips a:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px var(--on-navy-2)}
+.loc-chips svg{width:17px;height:17px;color:var(--blue-3)}
+.loc-chips a:focus-visible{outline-color:var(--blue-3)}
+
+/* ---------- questionário aberto em /consultorios/ ---------- */
+.inst-quiz__head{max-width:calc(860px + 2*var(--g));margin-bottom:clamp(20px,3vw,32px)}
+.inst-quiz .quiz{margin-top:0}
+.inst-quiz [data-quiz] [hidden]{display:none}
+
+/* ---------- o médico ---------- */
+.pg-hero__reg{margin-top:10px;font-size:16px;color:var(--on-navy-2);font-variant-numeric:tabular-nums}
+.inst-areas{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.inst-areas p{font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--ink-3)}
+.inst-areas ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.inst-areas a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;color:var(--navy);text-decoration:none;background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);transition:background-color .2s,box-shadow .2s}
+.inst-areas a:hover{background:var(--mist);box-shadow:inset 0 0 0 1.5px var(--navy)}
+
+/* ---------- dúvidas: "Palavras que o médico usa" ---------- */
+.faq__grid .lede{margin-top:16px}
+.pal{display:grid;border-top:1px solid var(--line)}
+.pal>div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pal dt{font-size:17px;font-weight:600;line-height:1.4;color:var(--navy)}
+.pal dd{margin:0;font-size:var(--fs-read);line-height:1.55;color:var(--ink-2);max-width:62ch;text-wrap:pretty}
+@media (max-width:700px){.pal>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.inst-reg{margin:0}
+/* termos dentro da linha do tempo: .cv span (serifa azul de 24 px) não deve vazar para o termo */
+.cv b .termo__par{font:inherit;color:inherit}
+.cv b .termo__def{font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.55;color:var(--ink);font-variant-numeric:normal}
+.cv b .termo__def b{font-weight:600}

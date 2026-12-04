@@ -7,6 +7,11 @@
       <ol class="crumbs" aria-label="Você está em"><li><a href="/">Início</a></li><li>Consultórios</li></ol>
       <h1 id="pg-h">Três consultórios, perto de você</h1>
       <p class="pg-hero__sub">Alphaville, Jardins e Vila Clementino. Escolha o mais conveniente: a equipe responde pelo WhatsApp e confirma o horário.</p>
+      <nav class="loc-chips" aria-label="Unidades">
+        <a href="#alphaville"><svg aria-hidden="true"><use href="#i-pin"/></svg>Alphaville</a>
+        <a href="#jardins"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jardins</a>
+        <a href="#vila-clementino"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vila Clementino</a>
+      </nav>
     </div>
   </div>
 </section>
@@ -24,7 +29,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Clínica própria do Dr. Flávio, desde 2016</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 99465-4185</a>
+          <a class="btn btn--lg btn--un" href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 99465-4185</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Graja%C3%BA%20614%20Alphaville%20Barueri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -49,7 +54,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Convênios: a equipe informa pelo WhatsApp</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="{{wa:jardins|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 99465-4185</a>
+          <a class="btn btn--lg btn--un" href="{{wa:jardins|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 99465-4185 ·</span> <span class="btn__extra">mesma equipe de Alphaville</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Henrique%20Martins%20466%20S%C3%A3o%20Paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -68,7 +73,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bradesco Saúde, Mediservice e particular</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="{{wa:vila|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 98484-2230</a>
+          <a class="btn btn--lg btn--un" href="{{wa:vila|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 98484-2230</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Loefgren%201304%20S%C3%A3o%20Paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -80,11 +85,19 @@
   </div>
 </section>
 
+<section class="sec sec--paper inst-quiz" aria-labelledby="quiz-h">
+  <div class="wrap inst-quiz__head">
+    <h2 class="h2" id="quiz-h">Quer chegar com tudo anotado?</h2>
+    <p class="lede">Marque algumas respostas sobre o incômodo e mande o resumo à equipe junto com o pedido de horário.</p>
+  </div>
+  <div data-quiz-aberto="1">{{include:quiz}}</div>
+</section>
+
 <section class="sec sec--mist" aria-labelledby="online-h">
   <div class="wrap split" style="align-items:start">
     <div>
       <h2 class="h2" id="online-h">Prefere agendar online?</h2>
-      <p class="lede">No Doctoralia, você vê os horários disponíveis e confirma na hora.</p>
+      <p class="lede">No Doctoralia, você vê os horários disponíveis e escolhe o que for melhor para você.</p>
       <a class="btn" style="margin-top:24px" href="{{site:doctoralia}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
     </div>
     <div>
