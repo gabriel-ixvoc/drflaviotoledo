@@ -11,11 +11,16 @@
       <a href="/esporte/"{{current:esporte}}>Esporte</a>
       <a href="/dr-flavio-toledo/"{{current:medico}}>O médico</a>
       <a href="/consultorios/"{{current:consultorios}}>Consultórios</a>
+      <a href="/duvidas/"{{current:duvidas}}>Dúvidas</a>
     </nav>
     <a class="btn btn--sm hdr__cta" href="/consultorios/#agendar" data-book>Agendar consulta</a>
-    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-menu-rotulo>Menu</span></button>
   </div>
   <div class="menu" id="menu" hidden>
+    <div class="menu__foot">
+      <a class="btn btn--block" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+      <a class="link" href="{{site:doctoralia}}" target="_blank" rel="noopener">Prefere online? Ver horários no Doctoralia</a>
+    </div>
     <nav class="menu__nav" aria-label="Menu">
       <a href="/ombro/"{{current:ombro}}>Ombro</a>
       <a href="/cotovelo/"{{current:cotovelo}}>Cotovelo</a>
@@ -25,9 +30,6 @@
       <a href="/consultorios/"{{current:consultorios}}>Consultórios</a>
       <a href="/duvidas/"{{current:duvidas}}>Dúvidas</a>
     </nav>
-    <div class="menu__foot">
-      <a class="btn btn--light btn--block" href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-      <p class="menu__reg">Dr. Flávio Pinto de Toledo · {{site:crm}} · {{site:rqe}}</p>
-    </div>
+    <p class="menu__reg">Dr. Flávio Pinto de Toledo · {{site:crm}} · {{site:rqe}}</p>
   </div>
 </header>

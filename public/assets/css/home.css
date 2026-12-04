@@ -1,0 +1,97 @@
+/* Home: capa, faixa de sintomas, Onde dói (painéis no HTML), questionário e abas de esporte.
+   Carrega depois de style.css. Piso de 15 px (conferido no build) e alvos de toque de 44 px. */
+
+/* ---------- capa ---------- */
+.hero__kicker{margin-bottom:18px;font-size:16px;font-weight:500;letter-spacing:.02em;line-height:1.4;color:var(--on-navy)}
+.hero__reg-m{display:none}
+.hero__reg-m span{white-space:nowrap}
+@media (max-width:1023px){
+  .hero__reg-m{display:block;margin-top:14px;font-size:15px;line-height:1.45;color:var(--on-navy);font-variant-numeric:tabular-nums}
+}
+/* celular deitado: o botão da capa precisa caber na primeira tela (o CRM e o RQE seguem no cartão da foto e no rodapé) */
+@media (orientation:landscape) and (max-height:500px){.hero__kicker,.hero__reg-m{display:none}}
+.js .hero__kicker,.js .hero__reg-m{animation:rise .9s var(--ease) both}
+.js .hero__reg-m{animation-delay:.08s}
+
+/* faixa de sintomas: atalhos de linha inteira para a página certa */
+.sintomas{position:relative;background:rgba(10,24,38,.86);border-top:1px solid var(--line-inv)}
+.sintomas__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sintomas__list li+li{border-left:1px solid var(--line-inv)}
+.sintomas a{display:flex;align-items:center;gap:12px;min-height:64px;height:100%;padding:14px 20px;font-size:var(--fs-read);line-height:1.35;color:#fff;text-decoration:none;transition:background-color .2s}
+.sintomas__list li:first-child a{padding-left:0}
+.sintomas a svg{width:18px;height:18px;margin-left:auto;color:var(--blue-3);transition:transform .25s var(--ease)}
+.sintomas a:hover{background:rgba(255,255,255,.05)}
+.sintomas a:hover span{text-decoration:underline;text-underline-offset:4px}
+.sintomas a:hover svg{transform:translateX(3px)}
+/* no celular em pé, a grade da capa "se desfaz" para a faixa entrar entre o texto e a foto
+   (no celular deitado vale a grade de duas colunas de style.css) */
+@media (max-width:1023px) and (orientation:portrait),(max-width:1023px) and (min-height:501px){
+  .hero{display:flex;flex-direction:column}
+  .hero__grid{display:contents}
+  .hero__txt{order:1;width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--g)}
+  .sintomas{order:2;width:100%}
+  .hero__dr{order:3;align-self:center}
+  .creds{order:4;width:100%}
+}
+@media (max-width:1023px){
+  .sintomas__list{grid-template-columns:minmax(0,1fr)}
+  .sintomas__list li+li{border-left:0;border-top:1px solid var(--line-inv)}
+  .sintomas__list li:first-child a{padding-left:0}
+  .sintomas a{min-height:56px;padding:12px 0}
+}
+
+/* ---------- onde dói ---------- */
+.od__lede-m{display:none}
+@media (max-width:1023px){.od__lede-d{display:none}.od__lede-m{display:inline}}
+
+/* abas com a 1ª frase de sintoma embaixo do nome */
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.chips button{display:grid;align-content:start;gap:2px;min-height:44px;padding:11px 16px 12px;border-radius:var(--r-sm);text-align:left;font-size:16px;font-weight:600;line-height:1.25}
+@media (max-width:560px){
+  .chips{display:flex;flex-wrap:nowrap}
+  .chips button{flex:none;width:min(220px,64vw)}
+}
+
+/* os 7 painéis ficam no HTML: sem JS aparecem todos; com JS, só o escolhido */
+.od__cards{display:grid;gap:16px;margin-top:24px}
+.od__cards .od__card{margin-top:0}
+.od__card[hidden]{display:none}
+.js .od:not(.is-ready) .od__card+.od__card{display:none}
+html:not(.js) .chips,html:not(.js) .quiz-open{display:none}
+
+/* ---------- questionário ---------- */
+/* .btn e .quiz-open têm display próprio: o atributo hidden precisa vencer */
+.quiz [hidden],.quiz-open[hidden]{display:none!important}
+.quiz__progress{grid-template-columns:repeat(5,1fr)}
+.quiz--aberto{margin-top:0}
+.quiz--aberto .quiz__head{padding-right:0}
+.quiz__wa{margin-top:20px}
+.quiz__label{font-size:15px;font-weight:600;color:var(--ink-3)}
+.quiz__preview{margin:8px 0 0;padding:16px 18px;border-radius:var(--r-sm);background:var(--mist);box-shadow:inset 3px 0 0 var(--blue);font-size:var(--fs-read);line-height:1.55;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.quiz__priv{margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.quiz__acts .btn{max-width:100%}
+.quiz__nojs{margin-top:clamp(32px,4vw,48px)}
+.quiz__nojs p{font-size:var(--fs-read);color:var(--ink-2)}
+.quiz__nojs ul{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+.quiz__nojs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:16px;font-weight:600;color:var(--navy);text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.quiz__nojs a:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+
+/* ---------- abas de esporte (partial sport-picker) ---------- */
+.sport__panels{display:grid;gap:16px;align-content:start}
+.sport__card[hidden]{display:none}
+.js [data-sport]:not(.is-ready) .sport__card+.sport__card{display:none}
+.sport__name{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,28px);line-height:1.2;color:#fff}
+.js .sport__name{display:none}
+html:not(.js) .sport__list{display:none}
+html:not(.js) .sport__pick{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- ritmo da home no celular ---------- */
+/* chamada do questionário mais baixa: a seta fica ao lado do texto */
+.quiz-open{position:relative;display:block;padding-right:52px}
+.quiz-open svg{position:absolute;right:20px;top:50%;margin:-9px 0 0}
+.quiz-open span{display:block}
+@media (max-width:560px){
+  /* seções próprias da home um pouco mais curtas, para os consultórios chegarem mais cedo */
+  .is-home .od,.is-home .shoulder,.is-home .doc{padding-block:64px}
+  .is-home .doc__photo img{aspect-ratio:1;object-position:42% 50%}
+}
