@@ -65,3 +65,6 @@ Branch `rodada-navegacao-celular`. Backup do estado anterior em `../_arquivo/sit
 - Perguntas novas das Dúvidas do cotovelo e do tornozelo, e as frases novas "com órtese quando indicada" (epicondilite) e "o bloqueio também pode ajudar" (capsulite): revisão médica.
 - Depoimento da home cortado em "…de forma clara e detalhada.": confirmar junto com a autorização dos depoimentos.
 - Testado só no Chrome; falta conferir no Safari (iPhone), principalmente os popovers do glossário.
+
+## Simetria no celular (07/12/2026)
+Bloco "Simetria no celular" no fim de `inst.css` (até 560 px): aberturas, CTA final e títulos de seção centralizados (listas e textos longos seguem à esquerda); todo `.btn` do conteúdo na largura toda e com 56 px (os de unidade, com telefone, 64 px); rodapé centralizado, com os links em linhas e o agendamento empilhado. O botão dos Jardins perdeu a 3ª linha: "mesmo WhatsApp e mesma equipe de Alphaville" virou item da lista da unidade (home e /consultorios/). Conferido em 11 larguras (360 a 2560): sem rolagem lateral nem margem torta.
