@@ -23,7 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=to.zw7">
+<link rel="stylesheet" href="/assets/css/style.css?v=sh.57n">
+<link rel="stylesheet" href="/assets/css/regiao.css?v=ir.x8n">
+<link rel="stylesheet" href="/assets/css/home.css?v=xkf.8b">
+<link rel="stylesheet" href="/assets/css/inst.css?v=05.h5m">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco em ombro, cotovelo, tornozelo e pé e em lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
@@ -71,11 +74,16 @@
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/">O médico</a>
       <a href="/consultorios/" aria-current="page">Consultórios</a>
+      <a href="/duvidas/">Dúvidas</a>
     </nav>
     <a class="btn btn--sm hdr__cta" href="/consultorios/#agendar" data-book>Agendar consulta</a>
-    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-menu-rotulo>Menu</span></button>
   </div>
   <div class="menu" id="menu" hidden>
+    <div class="menu__foot">
+      <a class="btn btn--block" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+      <a class="link" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener">Prefere online? Ver horários no Doctoralia</a>
+    </div>
     <nav class="menu__nav" aria-label="Menu">
       <a href="/ombro/">Ombro</a>
       <a href="/cotovelo/">Cotovelo</a>
@@ -85,10 +93,7 @@
       <a href="/consultorios/" aria-current="page">Consultórios</a>
       <a href="/duvidas/">Dúvidas</a>
     </nav>
-    <div class="menu__foot">
-      <a class="btn btn--light btn--block" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-      <p class="menu__reg">Dr. Flávio Pinto de Toledo · CRM-SP 81.621 · RQE 63344</p>
-    </div>
+    <p class="menu__reg">Dr. Flávio Pinto de Toledo · CRM-SP 81.621 · RQE 63344</p>
   </div>
 </header>
 
@@ -100,6 +105,11 @@
       <ol class="crumbs" aria-label="Você está em"><li><a href="/">Início</a></li><li>Consultórios</li></ol>
       <h1 id="pg-h">Três consultórios, perto de você</h1>
       <p class="pg-hero__sub">Alphaville, Jardins e Vila Clementino. Escolha o mais conveniente: a equipe responde pelo WhatsApp e confirma o horário.</p>
+      <nav class="loc-chips" aria-label="Unidades">
+        <a href="#alphaville"><svg aria-hidden="true"><use href="#i-pin"/></svg>Alphaville</a>
+        <a href="#jardins"><svg aria-hidden="true"><use href="#i-pin"/></svg>Jardins</a>
+        <a href="#vila-clementino"><svg aria-hidden="true"><use href="#i-pin"/></svg>Vila Clementino</a>
+      </nav>
     </div>
   </div>
 </section>
@@ -117,7 +127,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Clínica própria do Dr. Flávio, desde 2016</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 99465-4185</a>
+          <a class="btn btn--lg btn--un" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 99465-4185</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Graja%C3%BA%20614%20Alphaville%20Barueri" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -140,9 +150,10 @@
         <ul class="office__facts">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Performance esportiva, reabilitação e acompanhamento no mesmo lugar</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Convênios: a equipe informa pelo WhatsApp</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Mesmo WhatsApp e mesma equipe de Alphaville</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 99465-4185</a>
+          <a class="btn btn--lg btn--un" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 99465-4185</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Henrique%20Martins%20466%20S%C3%A3o%20Paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -161,7 +172,7 @@
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Bradesco Saúde, Mediservice e particular</li>
         </ul>
         <div class="loc__acts">
-          <a class="btn btn--lg" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(11) 98484-2230</a>
+          <a class="btn btn--lg btn--un" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="btn__un"><span>Agendar pelo WhatsApp</span> <small><span class="btn__tel">(11) 98484-2230</span></small></span></a>
           <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Loefgren%201304%20S%C3%A3o%20Paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
         </div>
       </div>
@@ -173,11 +184,112 @@
   </div>
 </section>
 
+<section class="sec sec--paper inst-quiz" aria-labelledby="quiz-h">
+  <div class="wrap inst-quiz__head">
+    <h2 class="h2" id="quiz-h">Quer chegar com tudo anotado?</h2>
+    <p class="lede">Marque algumas respostas sobre o incômodo e mande o resumo à equipe junto com o pedido de horário.</p>
+  </div>
+  <div data-quiz-aberto="1"><!-- Questionário "Antes da consulta" (lógica em quiz.js).
+     Pode haver mais de um por página: quiz.js trata cada [data-quiz] à parte e renomeia os rádios.
+     Fechado (padrão): abre pelo botão [data-quiz-open] da mesma seção.
+     Aberto: ponha data-quiz-aberto num elemento que envolva o include, por exemplo
+       <div data-quiz-aberto="1"> (include do quiz) </div>
+     Assim o questionário aparece direto, sem botão de abrir nem de fechar. -->
+<div class="quiz" data-quiz hidden>
+  <div class="wrap quiz__in">
+    <div class="quiz__head">
+      <h3 class="quiz__title">Antes da consulta, em 5 perguntas</h3>
+      <p class="quiz__note">As respostas viram uma mensagem pronta para a equipe. Isto não é um diagnóstico.</p>
+      <button class="quiz__x" type="button" data-quiz-close aria-label="Fechar as perguntas"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <ol class="quiz__progress" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+    <div class="quiz__steps">
+      <fieldset class="quiz__step" data-step="0">
+        <legend><span class="quiz__n">1 de 5</span>Onde é o incômodo?<span class="vh"> Use as setas para escolher e Enter para seguir.</span></legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-regiao" value="ombro"><span>Ombro</span></label>
+          <label><input type="radio" name="q-regiao" value="cotovelo"><span>Cotovelo</span></label>
+          <label><input type="radio" name="q-regiao" value="punho"><span>Punho e mão</span></label>
+          <label><input type="radio" name="q-regiao" value="coluna"><span>Coluna</span></label>
+          <label><input type="radio" name="q-regiao" value="quadril"><span>Quadril</span></label>
+          <label><input type="radio" name="q-regiao" value="joelho"><span>Joelho</span></label>
+          <label><input type="radio" name="q-regiao" value="tornozelo"><span>Tornozelo e pé</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step" data-step="1" hidden>
+        <legend><span class="quiz__n">2 de 5</span>Há quanto tempo?</legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-tempo" value="há poucos dias"><span>Poucos dias</span></label>
+          <label><input type="radio" name="q-tempo" value="há algumas semanas"><span>Algumas semanas</span></label>
+          <label><input type="radio" name="q-tempo" value="há mais de três meses"><span>Mais de três meses</span></label>
+          <label><input type="radio" name="q-tempo" value="que vai e volta há anos"><span>Vai e volta há anos</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step" data-step="2" hidden>
+        <legend><span class="quiz__n">3 de 5</span>Como começou?</legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-inicio" value="Começou depois de uma queda ou pancada."><span>Depois de uma queda ou pancada</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou no esporte ou na academia."><span>No esporte ou na academia</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou aos poucos, sem motivo claro."><span>Aos poucos, sem motivo claro</span></label>
+          <label><input type="radio" name="q-inicio" value="Começou depois de uma cirurgia."><span>Depois de uma cirurgia</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step" data-step="3" hidden>
+        <legend><span class="quiz__n">4 de 5</span>Já fez algum exame?</legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-exame" value="Já tenho ressonância ou ultrassom."><span>Ressonância ou ultrassom</span></label>
+          <label><input type="radio" name="q-exame" value="Já tenho radiografia."><span>Só radiografia</span></label>
+          <label><input type="radio" name="q-exame" value="Ainda não fiz exames."><span>Ainda não</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step" data-step="4" hidden>
+        <legend><span class="quiz__n">5 de 5</span>Onde você prefere ser atendido?</legend>
+        <div class="quiz__opts">
+          <label><input type="radio" name="q-unidade" value="alphaville"><span>Alphaville</span></label>
+          <label><input type="radio" name="q-unidade" value="jardins"><span>Jardins</span></label>
+          <label><input type="radio" name="q-unidade" value="vila"><span>Vila Clementino</span></label>
+          <label><input type="radio" name="q-unidade" value="doctoralia"><span>Prefiro ver horários no Doctoralia</span></label>
+        </div>
+      </fieldset>
+      <div class="quiz__done" data-step="5" hidden>
+        <p class="quiz__n">Pronto</p>
+        <p class="quiz__summary" data-quiz-summary></p>
+        <div class="quiz__wa" data-quiz-wa>
+          <p class="quiz__label">A mensagem que vai para o WhatsApp:</p>
+          <blockquote class="quiz__preview" data-quiz-preview></blockquote>
+        </div>
+        <p class="quiz__tip">Leve os exames que tiver: o Dr. Flávio revisa as imagens com você na consulta.</p>
+        <div class="quiz__acts">
+          <a class="btn" data-quiz-send href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir o WhatsApp com esta mensagem</a>
+          <a class="btn" data-quiz-doc href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener" hidden>Ver horários no Doctoralia<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <button class="link" type="button" data-quiz-restart>Recomeçar</button>
+        </div>
+        <p class="quiz__priv" data-quiz-priv>Nada fica gravado no site; a mensagem só é enviada se você tocar em Enviar no WhatsApp.</p>
+      </div>
+    </div>
+    <div class="quiz__nav">
+      <button class="link" type="button" data-quiz-back hidden><svg class="flip" aria-hidden="true"><use href="#i-arrow"/></svg>Voltar</button>
+    </div>
+  </div>
+</div>
+<noscript>
+  <div class="quiz__nojs wrap">
+    <p>Para agendar, fale com a equipe pelo WhatsApp do consultório que preferir:</p>
+    <ul>
+      <li><a href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener">Alphaville</a></li>
+      <li><a href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener">Jardins</a></li>
+      <li><a href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener">Vila Clementino</a></li>
+    </ul>
+  </div>
+</noscript>
+</div>
+</section>
+
 <section class="sec sec--mist" aria-labelledby="online-h">
   <div class="wrap split" style="align-items:start">
     <div>
       <h2 class="h2" id="online-h">Prefere agendar online?</h2>
-      <p class="lede">No Doctoralia, você vê os horários disponíveis e confirma na hora.</p>
+      <p class="lede">No Doctoralia, você vê os horários disponíveis e escolhe o que for melhor para você.</p>
       <a class="btn" style="margin-top:24px" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
     </div>
     <div>
@@ -198,7 +310,7 @@
       <h2 class="cta__h" id="cta-h">Vamos entender o seu caso?</h2>
       <p class="lede">Conte o que está sentindo pelo WhatsApp. A equipe marca a consulta no consultório mais perto de você.</p>
       <div class="cta__acts">
-        <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+        <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book data-msg=""><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
         <a class="link link--light" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
       </div>
     </div>
@@ -252,14 +364,18 @@
     </div>
     <p class="book-sheet__sub">A equipe responde pelo WhatsApp e confirma o horário.</p>
     <ul class="book-sheet__list">
-      <li><a data-unit="alphaville" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><span><b>Alphaville</b><small>COE · Alameda Grajaú, 614, Barueri</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
-      <li><a data-unit="jardins" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><span><b>Jardins</b><small>ON Evolução Corporal · Rua Henrique Martins, 466</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
-      <li><a data-unit="vila" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><span><b>Vila Clementino</b><small>Gravi Saúde · Rua Loefgren, 1304</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="alphaville" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><span><b>Alphaville</b><small>COE · Alameda Grajaú, 614, Barueri</small><small>Atendimento particular</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="jardins" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><span><b>Jardins</b><small>ON Evolução Corporal · Rua Henrique Martins, 466</small><small>Convênios: a equipe informa pelo WhatsApp</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="vila" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><span><b>Vila Clementino</b><small>Gravi Saúde · Rua Loefgren, 1304</small><small>Bradesco Saúde, Mediservice e particular</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
     </ul>
     <a class="book-sheet__doc" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Prefere online? Ver horários no Doctoralia</a>
   </div>
 </dialog>
 
-<script src="/assets/js/main.js?v=oa.48i" defer></script>
+<script src="/assets/js/main.js?v=n9.afl" defer></script>
+<script src="/assets/js/regiao.js?v=wo.buu" defer></script>
+<script src="/assets/js/onde-doi.js?v=sd.lfq" defer></script>
+<script src="/assets/js/quiz.js?v=opz.of" defer></script>
+<script src="/assets/js/esporte-abas.js?v=5ps.82" defer></script>
 </body>
 </html>

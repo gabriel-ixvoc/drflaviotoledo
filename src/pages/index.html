@@ -7,8 +7,10 @@
   </div>
   <div class="wrap hero__grid">
     <div class="hero__txt">
-      <h1 class="hero__h" id="hero-h">Movimento<br>é <em>vida.</em></h1>
-      <p class="hero__sub">Dr. Flávio Toledo é ortopedista há 30 anos, com foco em ombro, cotovelo, tornozelo e pé. Consultas sem pressa, para você entender o seu caso e decidir o caminho junto com ele.</p>
+      <p class="hero__kicker">Ortopedista · Ombro, cotovelo, tornozelo e pé</p>
+      <h1 class="hero__h" id="hero-h">Movimento <br>é <em>vida.</em></h1>
+      <p class="hero__sub">Dr. Flávio Toledo é ortopedista formado em 1994, com foco em ombro, cotovelo, tornozelo e pé. Consultas sem pressa, para você entender o seu caso e decidir o caminho junto com ele.</p>
+      <p class="hero__reg-m">Dr. Flávio Pinto de Toledo · <span>{{site:crm}}</span> · <span>{{site:rqe}}</span></p>
       <form class="picker" data-picker aria-label="Agendar consulta pelo WhatsApp">
         <fieldset>
           <legend>Escolha o consultório</legend>
@@ -42,6 +44,14 @@
       <li><b>AAOS</b><span>Membro internacional desde 2014</span></li>
     </ul>
   </div>
+  <nav class="sintomas" aria-label="Onde dói?">
+    <ul class="wrap sintomas__list">
+      <li><a href="/ombro/#manguito"><span>Dói ao levantar o braço ou ao dormir de lado</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/cotovelo/"><span>Dor no cotovelo ao segurar a raquete ou carregar peso</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/tornozelo-e-pe/#entorse"><span>O tornozelo vira com facilidade</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/esporte/"><span>Machuquei no esporte</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
 </section>
 
 <!-- ============ ONDE DÓI ============ -->
@@ -55,29 +65,99 @@
     </div>
     <div class="od__panel">
       <h2 class="h2" id="od-h">Onde dói?</h2>
-      <p class="lede">Toque na região para ver os sinais mais comuns e os caminhos de tratamento.</p>
+      <p class="lede od__lede"><span class="od__lede-d">Toque na região para ver os sinais mais comuns e os caminhos de tratamento.</span><span class="od__lede-m">Escolha a região para ver os sinais mais comuns e os caminhos de tratamento.</span></p>
       <div class="chips" role="tablist" aria-label="Regiões" data-od-chips>
-        <button type="button" role="tab" data-region="ombro" aria-selected="true">Ombro</button>
-        <button type="button" role="tab" data-region="cotovelo" aria-selected="false" tabindex="-1">Cotovelo</button>
-        <button type="button" role="tab" data-region="punho" aria-selected="false" tabindex="-1">Punho e mão</button>
-        <button type="button" role="tab" data-region="coluna" aria-selected="false" tabindex="-1">Coluna</button>
-        <button type="button" role="tab" data-region="quadril" aria-selected="false" tabindex="-1">Quadril</button>
-        <button type="button" role="tab" data-region="joelho" aria-selected="false" tabindex="-1">Joelho</button>
-        <button type="button" role="tab" data-region="tornozelo" aria-selected="false" tabindex="-1">Tornozelo e pé</button>
+        <button type="button" role="tab" id="od-t-ombro" aria-controls="od-p-ombro" data-slug="ombro" aria-selected="true"><span>Ombro</span></button>
+        <button type="button" role="tab" id="od-t-cotovelo" aria-controls="od-p-cotovelo" data-slug="cotovelo" aria-selected="false" tabindex="-1"><span>Cotovelo</span></button>
+        <button type="button" role="tab" id="od-t-punho" aria-controls="od-p-punho" data-slug="punho" aria-selected="false" tabindex="-1"><span>Punho e mão</span></button>
+        <button type="button" role="tab" id="od-t-coluna" aria-controls="od-p-coluna" data-slug="coluna" aria-selected="false" tabindex="-1"><span>Coluna</span></button>
+        <button type="button" role="tab" id="od-t-quadril" aria-controls="od-p-quadril" data-slug="quadril" aria-selected="false" tabindex="-1"><span>Quadril</span></button>
+        <button type="button" role="tab" id="od-t-joelho" aria-controls="od-p-joelho" data-slug="joelho" aria-selected="false" tabindex="-1"><span>Joelho</span></button>
+        <button type="button" role="tab" id="od-t-tornozelo" aria-controls="od-p-tornozelo" data-slug="tornozelo" aria-selected="false" tabindex="-1"><span>Tornozelo e pé</span></button>
       </div>
-      <div class="od__card" data-od-card aria-live="polite">
-        <h3 class="od__name">Ombro</h3>
-        <p class="od__line">A articulação de maior amplitude do corpo e o centro da carreira do Dr. Flávio.</p>
-        <div class="od__cols">
-          <div><h4>Sinais comuns</h4><ul><li>Dor ao levantar o braço ou ao dormir sobre o lado</li><li>Perda de força para alcançar objetos</li><li>Ombro que trava ou parece sair do lugar</li></ul></div>
-          <div><h4>Caminhos de tratamento</h4><ul><li>Fisioterapia e medicação</li><li>Infiltração, quando indicada</li><li>Artroscopia e prótese, se necessário</li></ul></div>
+      <div class="od__cards">
+        <div class="od__card" role="tabpanel" data-panel="ombro" id="od-p-ombro" aria-labelledby="od-t-ombro">
+          <h3 class="od__name">Ombro</h3>
+          <p class="od__line">Dor ao levantar o braço, dor ao dormir de lado ou perda de força.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Dor ao levantar o braço ou ao dormir sobre o lado</li><li>Perda de força para alcançar objetos</li><li>Ombro que trava ou parece sair do lugar</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Fisioterapia e medicação</li><li>Infiltração, quando indicada</li><li>Artroscopia e prótese, se necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do ombro com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do ombro com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+            <a class="link" href="/ombro/">Saiba mais sobre o ombro<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-        <div class="od__go">
-          <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do ombro com o Dr. Flávio Toledo.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do ombro com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação do ombro</a>
-          <a class="link" href="/ombro/">Saiba mais sobre o ombro<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="od__card" role="tabpanel" data-panel="cotovelo" id="od-p-cotovelo" aria-labelledby="od-t-cotovelo">
+          <h3 class="od__name">Cotovelo</h3>
+          <p class="od__line">Dor ao segurar a raquete, carregar peso ou estender o braço.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Dor na parte de fora ou de dentro do cotovelo</li><li>Fraqueza para apertar ou girar objetos</li><li>Estalo ou bloqueio ao dobrar o braço</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Repouso relativo e fisioterapia</li><li>Infiltração, quando indicada</li><li>Artroscopia ou reparo do tendão, se necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do cotovelo com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do cotovelo com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+            <a class="link" href="/cotovelo/">Saiba mais sobre o cotovelo<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="od__card" role="tabpanel" data-panel="punho" id="od-p-punho" aria-labelledby="od-t-punho">
+          <h3 class="od__name">Punho e mão</h3>
+          <p class="od__line">Formigamento, dedos que travam ou dor ao digitar.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Formigamento nos dedos, pior à noite</li><li>Dedo que trava ao dobrar</li><li>Dor ao apoiar a mão depois de uma queda</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Órtese e fisioterapia</li><li>Infiltração, quando indicada</li><li>Cirurgia, nos casos que pedem</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do punho e da mão com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do punho e da mão com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+          </div>
+        </div>
+        <div class="od__card" role="tabpanel" data-panel="coluna" id="od-p-coluna" aria-labelledby="od-t-coluna">
+          <h3 class="od__name">Coluna</h3>
+          <p class="od__line">Dor lombar, dor no pescoço e hérnia de disco.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Dor nas costas que piora ao ficar sentado</li><li>Dor que desce para a perna ou o braço</li><li>Rigidez ao acordar</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Tratamento conservador</li><li>Fisioterapia e reforço muscular</li><li>Encaminhamento ao especialista, quando necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação da coluna com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação da coluna com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+          </div>
+        </div>
+        <div class="od__card" role="tabpanel" data-panel="quadril" id="od-p-quadril" aria-labelledby="od-t-quadril">
+          <h3 class="od__name">Quadril</h3>
+          <p class="od__line">Dor ao caminhar, subir escadas ou dormir de lado.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Dor na virilha ao caminhar</li><li>Dificuldade para calçar meias</li><li>Dor na lateral ao deitar</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Fisioterapia e medicação</li><li>Infiltração, quando indicada</li><li>Artroscopia ou prótese, se necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do quadril com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do quadril com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+          </div>
+        </div>
+        <div class="od__card" role="tabpanel" data-panel="joelho" id="od-p-joelho" aria-labelledby="od-t-joelho">
+          <h3 class="od__name">Joelho</h3>
+          <p class="od__line">Menisco, ligamentos e cartilagem.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Dor ao subir e descer escadas</li><li>Inchaço depois do esporte</li><li>Sensação de falseio ou travamento</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Fisioterapia e reforço muscular</li><li>Infiltração, quando indicada</li><li>Artroscopia ou reconstrução, se necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do joelho com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do joelho com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+          </div>
+        </div>
+        <div class="od__card" role="tabpanel" data-panel="tornozelo" id="od-p-tornozelo" aria-labelledby="od-t-tornozelo">
+          <h3 class="od__name">Tornozelo e pé</h3>
+          <p class="od__line">Entorses que se repetem e dor ao caminhar.</p>
+          <div class="od__cols">
+            <div><h4>Sinais comuns</h4><ul><li>Tornozelo que vira com facilidade</li><li>Dor no calcanhar ao dar os primeiros passos</li><li>Dor e inchaço depois de uma entorse</li></ul></div>
+            <div><h4>Caminhos de tratamento</h4><ul><li>Fisioterapia e fortalecimento</li><li>Órtese ou palmilha, quando indicada</li><li>Artroscopia ou reconstrução, se necessário</li></ul></div>
+          </div>
+          <div class="od__go">
+            <a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma avaliação do tornozelo e do pé com o Dr. Flávio Toledo em Alphaville.}}" data-book data-msg="Olá! Gostaria de agendar uma avaliação do tornozelo e do pé com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+            <a class="link" href="/tornozelo-e-pe/">Saiba mais sobre tornozelo e pé<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <button class="quiz-open" type="button" data-quiz-open><span>Não sabe bem o que é?</span> Responda 4 perguntas e chegue à consulta com tudo anotado.<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="quiz-open" type="button" data-quiz-open><span>Não sabe bem o que é?</span> Responda 5 perguntas e chegue à consulta com tudo anotado.<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </div>
   {{include:quiz}}
@@ -128,6 +208,12 @@
 <!-- ============ A CONSULTA ============ -->
 {{include:sec-consulta}}
 
+<!-- ============ CONSULTÓRIOS ============ -->
+{{include:sec-consultorios}}
+
+<!-- ============ AVALIAÇÕES ============ -->
+{{include:sec-avaliacoes}}
+
 <!-- ============ ESPORTE ============ -->
 <section class="sec sport" aria-labelledby="sp-h">
   <div class="wrap sport__grid">
@@ -135,31 +221,12 @@
       <h2 class="h2" id="sp-h">Para quem não para</h2>
       <p class="lede">“O esporte é a máxima aplicação do movimento”, diz o Dr. Flávio. Escolha o seu e veja onde ele mais pesa.</p>
     </div>
-    <div class="sport__pick" data-sport>
-      <div class="sport__list" role="tablist" aria-label="Esportes">
-        <button type="button" role="tab" aria-selected="true" data-sport-i="0">Tênis e beach tennis</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-sport-i="1">Golfe</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-sport-i="2">Corrida</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-sport-i="3">Ciclismo</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-sport-i="4">Musculação</button>
-        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-sport-i="5">Futebol</button>
-      </div>
-      <div class="sport__card" aria-live="polite" data-sport-card>
-        <p class="sport__joints" data-sport-joints>Ombro · cotovelo · tornozelo</p>
-        <p class="sport__line" data-sport-line>No saque e na areia, o esforço recai sobre ombro, cotovelo e tornozelo.</p>
-        <ul class="sport__inj" data-sport-inj><li>Cotovelo de tenista</li><li>Tendinite do manguito</li><li>Entorse de tornozelo</li></ul>
-        <a class="btn" data-sport-go data-book data-msg="Olá! Pratico tênis ou beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" href="{{wa:alphaville|Olá! Pratico tênis ou beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo.}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-      </div>
-    </div>
+    {{include:sport-picker}}
     <a class="link sport__more" href="/esporte/">Ortopedia do esporte e avaliação preventiva<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-<!-- ============ AVALIAÇÕES ============ -->
-{{include:sec-avaliacoes}}
 
-<!-- ============ CONSULTÓRIOS ============ -->
-{{include:sec-consultorios}}
 
 <!-- ============ DÚVIDAS ============ -->
 <section class="sec faq" aria-labelledby="faq-h">

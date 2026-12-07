@@ -23,7 +23,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=to.zw7">
+<link rel="stylesheet" href="/assets/css/style.css?v=sh.57n">
+<link rel="stylesheet" href="/assets/css/regiao.css?v=ir.x8n">
+<link rel="stylesheet" href="/assets/css/home.css?v=xkf.8b">
+<link rel="stylesheet" href="/assets/css/inst.css?v=05.h5m">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco em ombro, cotovelo, tornozelo e pé e em lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
@@ -71,11 +74,16 @@
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/">O médico</a>
       <a href="/consultorios/">Consultórios</a>
+      <a href="/duvidas/">Dúvidas</a>
     </nav>
     <a class="btn btn--sm hdr__cta" href="/consultorios/#agendar" data-book>Agendar consulta</a>
-    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><span data-menu-rotulo>Menu</span></button>
   </div>
   <div class="menu" id="menu" hidden>
+    <div class="menu__foot">
+      <a class="btn btn--block" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+      <a class="link" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener">Prefere online? Ver horários no Doctoralia</a>
+    </div>
     <nav class="menu__nav" aria-label="Menu">
       <a href="/ombro/">Ombro</a>
       <a href="/cotovelo/">Cotovelo</a>
@@ -85,10 +93,7 @@
       <a href="/consultorios/">Consultórios</a>
       <a href="/duvidas/">Dúvidas</a>
     </nav>
-    <div class="menu__foot">
-      <a class="btn btn--light btn--block" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar pelo WhatsApp</a>
-      <p class="menu__reg">Dr. Flávio Pinto de Toledo · CRM-SP 81.621 · RQE 63344</p>
-    </div>
+    <p class="menu__reg">Dr. Flávio Pinto de Toledo · CRM-SP 81.621 · RQE 63344</p>
   </div>
 </header>
 
@@ -97,8 +102,8 @@
   <div class="wrap pg-hero__grid">
     <div class="pg-hero__txt">
       <ol class="crumbs" aria-label="Você está em"><li><a href="/">Início</a></li><li>Tornozelo e pé</li></ol>
-      <h1 id="pg-h">Tornozelo e pé firmes de novo no chão</h1>
-      <p class="pg-hero__sub">Entorses que se repetem, dor no calcanhar ao dar os primeiros passos, tendão de Aquiles. O Dr. Flávio atuou por anos no grupo de pé e tornozelo do HSPM.</p>
+      <h1 id="pg-h">Tornozelo e pé: entorses, calcanhar e tendão de Aquiles</h1>
+      <p class="pg-hero__sub">Entorses que se repetem, dor no calcanhar ao dar os primeiros passos, tendão de Aquiles. O Dr. Flávio atuou por anos no grupo de pé e tornozelo do <button type="button" class="termo" popovertarget="t-hspm-1">HSPM</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-hspm-1" popover role="note"><b>HSPM</b> Hospital do Servidor Público Municipal de São Paulo.</span><span class="termo__par" aria-hidden="true">)</span>.</p>
       <div class="pg-hero__acts">
         <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book data-msg="Olá! Gostaria de agendar uma avaliação do tornozelo e do pé com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
       </div>
@@ -112,62 +117,88 @@
   </div>
 </section>
 
-<section class="sec sec--paper" aria-labelledby="cond-h">
-  <div class="wrap layout">
-    <nav class="toc" aria-label="Nesta página">
-      <p>Nesta página</p>
-      <a href="#entorse">Entorse e instabilidade</a>
-      <a href="#aquiles">Tendão de Aquiles</a>
-      <a href="#fascite">Fascite plantar</a>
-      <a href="#joanete">Joanete</a>
-      <a href="#artrose-tornozelo">Artrose do tornozelo</a>
-      <a href="#tratamentos">Tratamentos</a>
-    </nav>
-    <div>
-      <h2 class="sr" id="cond-h">Problemas do tornozelo e do pé</h2>
-      <article class="cond" id="entorse">
-        <h2>Entorse e instabilidade do tornozelo</h2>
+<div class="rg">
+<nav class="toc" aria-label="Nesta página">
+  <p>Nesta página</p>
+  <a href="#entorse">Entorse e instabilidade</a>
+  <a href="#aquiles">Tendão de Aquiles</a>
+  <a href="#fascite">Fascite plantar</a>
+  <a href="#joanete">Joanete</a>
+  <a href="#artrose-tornozelo">Artrose do tornozelo</a>
+  <a href="#tratamentos">Tratamentos</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a href="#onde-atende">Onde atende</a>
+</nav>
+<details class="toc-m">
+  <summary><span class="toc-m__lbl">Nesta página<span data-toc-cur></span></span><i aria-hidden="true"></i></summary>
+  <nav class="toc-m__list" aria-label="Nesta página">
+    <a href="#entorse">Entorse e instabilidade</a>
+    <a href="#aquiles">Tendão de Aquiles</a>
+    <a href="#fascite">Fascite plantar</a>
+    <a href="#joanete">Joanete</a>
+    <a href="#artrose-tornozelo">Artrose do tornozelo</a>
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#onde-atende">Onde atende</a>
+  </nav>
+</details>
+<div class="rg__main">
+
+<section class="sec sec--paper conds" aria-labelledby="cond-h">
+  <div class="wrap">
+    <h2 class="sr" id="cond-h">Problemas do tornozelo e do pé</h2>
+    <details class="cond" id="entorse" open>
+      <summary><h2>Entorse e instabilidade do tornozelo</h2><p class="cond__hint">Tornozelo que vira com frequência</p><i aria-hidden="true"></i></summary>
+      <div class="cond__body">
         <p class="cond__intro">A entorse é a lesão dos ligamentos quando o pé vira. Se a recuperação não é completa, o tornozelo pode ficar frouxo e voltar a torcer com facilidade, na quadra, na areia ou numa calçada irregular.</p>
         <div class="cond__cols">
           <div class="cond__box"><h3>Sinais comuns</h3><ul><li>Tornozelo que vira com frequência</li><li>Inchaço e dor na parte de fora depois do esporte</li><li>Insegurança em terreno irregular</li></ul></div>
-          <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Fisioterapia com treino de equilíbrio</li><li>Órtese durante o esporte, quando indicada</li><li>Reconstrução ligamentar, nos casos de instabilidade persistente</li></ul></div>
+          <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Fisioterapia com treino de equilíbrio</li><li><button type="button" class="termo" popovertarget="t-ortese-2">Órtese</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-ortese-2" popover role="note"><b>Órtese</b> Aparelho externo, como tala, imobilizador ou palmilha, que apoia, protege ou alinha uma parte do corpo.</span><span class="termo__par" aria-hidden="true">)</span> durante o esporte, quando indicada</li><li>Reconstrução ligamentar, nos casos de instabilidade persistente</li></ul></div>
         </div>
         <div class="path"><span>Reabilitação</span><i></i><span>Órtese</span><i></i><span>Artroscopia ou reconstrução, se necessária</span></div>
-      </article>
-      <article class="cond" id="aquiles">
-        <h2>Tendão de Aquiles</h2>
+      </div>
+    </details>
+    <details class="cond" id="aquiles" open>
+      <summary><h2>Tendão de Aquiles</h2><p class="cond__hint">Dor e rigidez atrás do calcanhar, pior ao acordar</p><i aria-hidden="true"></i></summary>
+      <div class="cond__body">
         <p class="cond__intro">O tendão que liga a panturrilha ao calcanhar pode inflamar com o excesso de corrida e saltos, e romper num arranque. A ruptura costuma ser descrita como "uma pedrada atrás da perna".</p>
         <div class="cond__cols">
           <div class="cond__box"><h3>Sinais comuns</h3><ul><li>Dor e rigidez atrás do calcanhar, pior ao acordar</li><li>Espessamento do tendão</li><li>Estalo e dificuldade para ficar na ponta do pé, na ruptura</li></ul></div>
           <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Ajuste do treino e fisioterapia, na tendinite</li><li>Imobilização funcional ou cirurgia, na ruptura</li></ul></div>
         </div>
-      </article>
-      <article class="cond" id="fascite">
-        <h2>Fascite plantar</h2>
-        <p class="cond__intro">A inflamação da faixa de tecido que sustenta a sola do pé. Muito comum em corredores e em quem passa o dia em pé.</p>
+      </div>
+    </details>
+    <details class="cond" id="fascite" open>
+      <summary><h2>Fascite plantar</h2><p class="cond__hint">Dor no calcanhar nos primeiros passos da manhã</p><i aria-hidden="true"></i></summary>
+      <div class="cond__body">
+        <p class="cond__intro">A <button type="button" class="termo" popovertarget="t-fascite-3">fascite plantar</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-fascite-3" popover role="note"><b>Fascite plantar</b> Inflamação da fáscia plantar, faixa de tecido que vai do calcanhar aos dedos. Costuma doer nos primeiros passos do dia.</span><span class="termo__par" aria-hidden="true">)</span> é a inflamação da faixa de tecido que sustenta a sola do pé. Muito comum em corredores e em quem passa o dia em pé.</p>
         <div class="cond__cols">
           <div class="cond__box"><h3>Sinais comuns</h3><ul><li>Dor no calcanhar nos primeiros passos da manhã</li><li>Dor depois de ficar muito tempo parado</li></ul></div>
           <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Alongamento, palmilha e ajuste do calçado</li><li>Fisioterapia; infiltração em casos selecionados</li></ul></div>
         </div>
-      </article>
-      <article class="cond" id="joanete">
-        <h2>Joanete (hálux valgo)</h2>
-        <p class="cond__intro">O desvio do dedão em direção aos outros dedos, com uma saliência na lateral do pé. A cirurgia é considerada quando a dor e a dificuldade com calçados atrapalham o dia a dia.</p>
+      </div>
+    </details>
+    <details class="cond" id="joanete" open>
+      <summary><h2>Joanete (hálux valgo)</h2><p class="cond__hint">Saliência dolorida na base do dedão</p><i aria-hidden="true"></i></summary>
+      <div class="cond__body">
+        <p class="cond__intro">O desvio do dedão, o <button type="button" class="termo" popovertarget="t-halux-4">hálux</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-halux-4" popover role="note"><b>Hálux</b> Nome médico do dedão do pé. O hálux valgo é o desvio conhecido como joanete.</span><span class="termo__par" aria-hidden="true">)</span>, em direção aos outros dedos, com uma saliência na lateral do pé. A cirurgia é considerada quando a dor e a dificuldade com calçados atrapalham o dia a dia.</p>
         <div class="cond__cols">
           <div class="cond__box"><h3>Sinais comuns</h3><ul><li>Saliência dolorida na base do dedão</li><li>Dificuldade para usar sapatos</li><li>Dor embaixo dos dedos (metatarsalgia)</li></ul></div>
           <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Calçados adequados e palmilhas</li><li>Correção cirúrgica, quando indicada</li></ul></div>
         </div>
-      </article>
-      <article class="cond" id="artrose-tornozelo">
-        <h2>Artrose do tornozelo</h2>
+      </div>
+    </details>
+    <details class="cond" id="artrose-tornozelo" open>
+      <summary><h2>Artrose do tornozelo</h2><p class="cond__hint">Dor ao caminhar e ao subir rampas</p><i aria-hidden="true"></i></summary>
+      <div class="cond__body">
         <p class="cond__intro">Costuma aparecer anos depois de fraturas ou entorses repetidas, com dor e rigidez ao caminhar.</p>
         <div class="cond__cols">
           <div class="cond__box"><h3>Sinais comuns</h3><ul><li>Dor ao caminhar e ao subir rampas</li><li>Inchaço e perda de movimento</li></ul></div>
-          <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Tratamento clínico e fisioterapia</li><li>Artroscopia ou artrodese, conforme o caso</li></ul></div>
+          <div class="cond__box"><h3>Caminhos possíveis</h3><ul><li>Medicação, fisioterapia e ajuste de atividades</li><li>Artroscopia ou <button type="button" class="termo" popovertarget="t-artrodese-5">artrodese</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-artrodese-5" popover role="note"><b>Artrodese</b> Cirurgia que une dois ossos de uma articulação para que deixem de se mover entre si.</span><span class="termo__par" aria-hidden="true">)</span>, conforme o caso</li></ul></div>
         </div>
-      </article>
-      <p class="note-box"><svg aria-hidden="true"><use href="#i-check"/></svg>Conteúdo informativo, que não substitui a consulta. A indicação de cada tratamento depende da avaliação individual.</p>
-    </div>
+      </div>
+    </details>
+    <p class="note-box"><svg aria-hidden="true"><use href="#i-check"/></svg>Conteúdo informativo, que não substitui a consulta. A indicação de cada tratamento depende da avaliação individual.</p>
   </div>
 </section>
 
@@ -185,13 +216,52 @@
   </div>
 </section>
 
+<section class="sec sec--mist page-faq" id="duvidas" aria-labelledby="faq-h">
+  <div class="wrap faq__grid">
+    <div><h2 class="h2" id="faq-h">Dúvidas sobre o tornozelo e o pé</h2><p class="lede">Respostas gerais. O seu caso é discutido na consulta.</p><a class="link" href="/esporte/?esporte=corrida">Pratica esporte? Veja a avaliação preventiva<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    <div class="faq__list">
+      <details><summary>Quando procurar o ortopedista depois de uma entorse?<i aria-hidden="true"></i></summary><p>Se não consegue apoiar o pé, procure atendimento no mesmo dia. Inchaço que não diminui, dor que continua depois de alguns dias ou um tornozelo que volta a virar com facilidade também pedem avaliação, porque os ligamentos podem não ter cicatrizado bem.</p></details>
+      <details><summary>A palmilha resolve a fascite plantar?<i aria-hidden="true"></i></summary><p>A palmilha pode ajudar, mas costuma fazer parte de um conjunto. Em muitos casos o tratamento começa por alongamento, ajuste do calçado, palmilha e fisioterapia; a infiltração fica para casos selecionados, e a indicação depende da avaliação.</p></details>
+      <details><summary>Que exames devo levar?<i aria-hidden="true"></i></summary><p>Leve o que tiver: radiografias, ultrassom ou ressonância, com os laudos. Se não tiver nenhum, o Dr. Flávio indica o exame necessário na consulta.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight onde" id="onde-atende" aria-labelledby="onde-h">
+  <div class="wrap onde__grid">
+    <h2 class="h2" id="onde-h">Onde o Dr. Flávio atende</h2>
+    <ul class="onde__list">
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Alphaville</b><small>COE, Clínica de Ortopedia e Esporte</small><small>Atendimento particular</small></span></li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Jardins</b><small>ON Evolução Corporal</small><small>Convênios: a equipe informa pelo WhatsApp</small></span></li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Vila Clementino</b><small>Gravi Saúde</small><small>Bradesco Saúde, Mediservice e particular</small></span></li>
+    </ul>
+    <a class="link onde__go" href="/consultorios/">Ver endereços e mapa<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section class="sec sec--tight sec--paper outras" id="outras-regioes" aria-labelledby="outras-h">
+  <div class="wrap">
+    <h2 class="h2" id="outras-h">Outras regiões</h2>
+    <ul class="outras__list">
+      <li><a href="/ombro/"><b>Ombro</b><span>Dor ao levantar o braço ou ao dormir sobre o lado</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/cotovelo/"><b>Cotovelo</b><span>Dor ao segurar a raquete, carregar peso ou estender o braço</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/tornozelo-e-pe/" aria-current="page"><b>Tornozelo e pé</b><span>Tornozelo que vira com facilidade</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/esporte/"><b>Esporte</b><span>Dor ou lesão no esporte</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <a class="link outras__dr" href="/dr-flavio-toledo/">Conheça o Dr. Flávio<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</div>
+</div>
+
 <section class="cta" aria-labelledby="cta-h">
   <div class="wrap cta__grid">
     <div class="cta__txt">
-      <h2 class="cta__h" id="cta-h">Vamos entender o seu caso?</h2>
+      <h2 class="cta__h" id="cta-h">Dor no tornozelo ou no pé? Conte o que sente.</h2>
       <p class="lede">Conte o que está sentindo pelo WhatsApp. A equipe marca a consulta no consultório mais perto de você.</p>
       <div class="cta__acts">
-        <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+        <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book data-msg="Olá! Gostaria de agendar uma avaliação do tornozelo e do pé com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
         <a class="link link--light" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
       </div>
     </div>
@@ -245,14 +315,18 @@
     </div>
     <p class="book-sheet__sub">A equipe responde pelo WhatsApp e confirma o horário.</p>
     <ul class="book-sheet__list">
-      <li><a data-unit="alphaville" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><span><b>Alphaville</b><small>COE · Alameda Grajaú, 614, Barueri</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
-      <li><a data-unit="jardins" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><span><b>Jardins</b><small>ON Evolução Corporal · Rua Henrique Martins, 466</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
-      <li><a data-unit="vila" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><span><b>Vila Clementino</b><small>Gravi Saúde · Rua Loefgren, 1304</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="alphaville" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20em%20Alphaville." target="_blank" rel="noopener"><span><b>Alphaville</b><small>COE · Alameda Grajaú, 614, Barueri</small><small>Atendimento particular</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="jardins" href="https://wa.me/5511994654185?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20nos%20Jardins." target="_blank" rel="noopener"><span><b>Jardins</b><small>ON Evolução Corporal · Rua Henrique Martins, 466</small><small>Convênios: a equipe informa pelo WhatsApp</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
+      <li><a data-unit="vila" href="https://wa.me/5511984842230?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20o%20Dr.%20Fl%C3%A1vio%20Toledo%20na%20Vila%20Clementino." target="_blank" rel="noopener"><span><b>Vila Clementino</b><small>Gravi Saúde · Rua Loefgren, 1304</small><small>Bradesco Saúde, Mediservice e particular</small></span><svg aria-hidden="true"><use href="#i-wa"/></svg></a></li>
     </ul>
     <a class="book-sheet__doc" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Prefere online? Ver horários no Doctoralia</a>
   </div>
 </dialog>
 
-<script src="/assets/js/main.js?v=oa.48i" defer></script>
+<script src="/assets/js/main.js?v=n9.afl" defer></script>
+<script src="/assets/js/regiao.js?v=wo.buu" defer></script>
+<script src="/assets/js/onde-doi.js?v=sd.lfq" defer></script>
+<script src="/assets/js/quiz.js?v=opz.of" defer></script>
+<script src="/assets/js/esporte-abas.js?v=5ps.82" defer></script>
 </body>
 </html>

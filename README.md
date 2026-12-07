@@ -9,14 +9,14 @@ Versões anteriores, guardadas em `../_arquivo/`:
 ## Páginas
 | Endereço | Conteúdo |
 |---|---|
-| `/` | Capa com a foto do Dr. e a escolha do consultório, "Onde dói?" com mapa do corpo e 4 perguntas, o ombro, o médico, como é a consulta, esporte, avaliações, consultórios, dúvidas |
+| `/` | Capa com a foto do Dr. e a escolha do consultório, "Onde dói?" com mapa do corpo e questionário de 5 perguntas, o ombro, o médico, como é a consulta, esporte, avaliações, consultórios, dúvidas |
 | `/ombro/` | 6 condições, tratamentos, prótese reversa e dúvidas |
 | `/cotovelo/` | 4 condições e tratamentos |
 | `/tornozelo-e-pe/` | 5 condições e tratamentos |
 | `/esporte/` | Esportes, avaliação preventiva e trabalho em equipe |
 | `/dr-flavio-toledo/` | História, formação completa, certificado AAOS e onde atende |
-| `/consultorios/` | Os 3 consultórios, com fotos, mapa sob demanda e Doctoralia |
-| `/duvidas/` | Dúvidas frequentes |
+| `/consultorios/` | Os 3 consultórios, com fotos, mapa sob demanda, questionário aberto e Doctoralia |
+| `/duvidas/` | Dúvidas frequentes e "Palavras que o médico usa" (gerada do glossário) |
 | `/privacidade/` | Política de privacidade (o site não usa cookies) |
 | `/404.html` | Página de erro |
 
@@ -38,3 +38,33 @@ Rode `node src/build.mjs` e suba a pasta `site-v2/` inteira, incluindo `public/`
 - **Textos educativos:** as condições do ombro, do cotovelo e do tornozelo pedem revisão médica antes de publicar.
 - **Depoimentos:** são trechos reais do Doctoralia, com a grafia revisada. Pedir autorização por escrito.
 - **Fotos:** as da COE são do site da clínica. Confirmar o uso e, se possível, fazer um ensaio novo, inclusive na Gravi, que hoje não tem foto.
+
+## Rodada de navegação e celular (03/12/2026)
+Branch `rodada-navegacao-celular`. Backup do estado anterior em `../_arquivo/site-v2-antes-rodada-navegacao`.
+
+**Arquivos novos**
+- CSS (ligados no `layout.html` depois do `style.css`, com `?v=`): `regiao.css` (índice "Nesta página", condições em acordeão, Onde atende, Outras regiões), `home.css` (Onde dói em abas, questionário, abas de esporte, faixa de sintomas) e `inst.css` (botões das unidades, atalhos de unidade, quiz em /consultorios/, glossário de /duvidas/).
+- JS (todos com `defer`, depois do `main.js`): `regiao.js` (índice e acordeão), `onde-doi.js` (abas e mapa do corpo da home), `quiz.js` (questionário, várias instâncias por página) e `esporte-abas.js` (abas de esporte, `?esporte=`).
+- Partials: `sec-onde-atende.html`, `sec-outras.html`, `sport-picker.html`; `quiz.html` reescrito (5 passos).
+- `src/glossario.json`: termos médicos `{ "id": { "t": nome, "d": definição } }`. É a fonte única das definições.
+
+**Diretivas novas do build**
+- `{{termo:id}}` e `{{termo:id|rótulo}}`: termo do glossário com a definição em popover (sem suporte a popover, aparece entre parênteses). Usar só na 1ª menção em texto corrido, nunca em títulos. O build falha se o id não existir.
+- `{{glossario:id1,id2,…}}`: monta a lista `<dl class="pal">` com os verbetes (usada em /duvidas/).
+- `{{page:chave|padrão}}`: valor do meta da página com padrão (ex.: `ctaTitle` e `ctaMsg` do CTA final).
+- `BUILD_OUT=pasta node src/build.mjs`: gera em outra pasta, para testes, sem mexer em `public/`.
+- O build falha se algum tamanho de letra ficar abaixo de 15 px (font-size, font:, `--fs-*`, clamp/min/max, rem/em e `style=` no HTML), exceto `.brand__desc`.
+
+**API `window.FT`** (em `main.js`, para os outros scripts): `FT.$`, `FT.$$`, `FT.reduce` (movimento reduzido), `FT.wa(unidade, msg)` (link do WhatsApp), `FT.openSheet(msg, origem)` (folha de escolha do consultório; todo `[data-book]` já abre sozinho), `FT.tabs(lista, onSelect, param)` (abas com teclado e escolha guardada em `?param=`), `FT.buildBodymap(svg, onPick)` (mapa do corpo; devolve `light(chaves)`) e `FT.refreshBook()` (refaz a regra "nunca dois Agendar na tela" depois de mostrar ou esconder botões).
+
+**Pendências do cliente**
+- "Formado em 1994" (capa e página do médico) é provisório: confirmar o texto.
+- "Mesma equipe de Alphaville" no botão dos Jardins: confirmar.
+- Convênios dos Jardins: hoje a folha diz "a equipe informa pelo WhatsApp".
+- Definições do glossário (`glossario.json`) e a lista "Palavras que o médico usa": revisão médica antes de publicar.
+- Perguntas novas das Dúvidas do cotovelo e do tornozelo, e as frases novas "com órtese quando indicada" (epicondilite) e "o bloqueio também pode ajudar" (capsulite): revisão médica.
+- Depoimento da home cortado em "…de forma clara e detalhada.": confirmar junto com a autorização dos depoimentos.
+- Testado só no Chrome; falta conferir no Safari (iPhone), principalmente os popovers do glossário.
+
+## Simetria no celular (07/12/2026)
+Bloco "Simetria no celular" no fim de `inst.css` (até 560 px): aberturas, CTA final e títulos de seção centralizados (listas e textos longos seguem à esquerda); todo `.btn` do conteúdo na largura toda e com 56 px (os de unidade, com telefone, 64 px); rodapé centralizado, com os links em linhas e o agendamento empilhado. O botão dos Jardins perdeu a 3ª linha: "mesmo WhatsApp e mesma equipe de Alphaville" virou item da lista da unidade (home e /consultorios/). Conferido em 11 larguras (360 a 2560): sem rolagem lateral nem margem torta.
