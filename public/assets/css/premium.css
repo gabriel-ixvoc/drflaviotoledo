@@ -279,6 +279,8 @@ body{background:var(--osso) var(--tex-papel) 0 0/420px 420px;color:var(--grafite
 .hero__proof .stars svg{width:14px;height:14px}
 /* credenciais: filete duplo + 4 colunas com fios */
 .creds{margin-top:clamp(36px,4vw,60px);background:none;border:0}
+/* sem a faixa de sintomas (tirada em 08/12), as credenciais fecham a capa com o mesmo respiro */
+.hero>.creds:last-child{padding-bottom:clamp(40px,5vw,80px)}
 .creds__list{position:relative;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:5px}
 .creds__list::before{content:"";position:absolute;left:var(--g);right:var(--g);top:0;height:5px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
 .creds__list li{display:grid;align-content:start;gap:4px;padding:22px var(--col-gap) 24px 0;font-size:16px;line-height:1.5;color:var(--muted)}
