@@ -6,6 +6,8 @@ Versões anteriores, guardadas em `../_arquivo/`:
 - a V2 minimalista "Sem pressa" (rejeitada);
 - a V1 refinada (julgada "muito simples").
 
+**Visual premium "Folha editorial" (07/12/2026):** spec, decisões e o que ficou da revisão final em [docs/visual-premium.md](docs/visual-premium.md).
+
 ## Páginas
 | Endereço | Conteúdo |
 |---|---|
@@ -44,7 +46,7 @@ Branch `rodada-navegacao-celular`. Backup do estado anterior em `../_arquivo/sit
 
 **Arquivos novos**
 - CSS (ligados no `layout.html` depois do `style.css`, com `?v=`): `regiao.css` (índice "Nesta página", condições em acordeão, Onde atende, Outras regiões), `home.css` (Onde dói em abas, questionário, abas de esporte, faixa de sintomas) e `inst.css` (botões das unidades, atalhos de unidade, quiz em /consultorios/, glossário de /duvidas/).
-- JS (todos com `defer`, depois do `main.js`): `regiao.js` (índice e acordeão), `onde-doi.js` (abas e mapa do corpo da home), `quiz.js` (questionário, várias instâncias por página) e `esporte-abas.js` (abas de esporte, `?esporte=`).
+- JS (todos com `defer`, depois do `main.js`): `regiao.js` (índice e acordeão), `onde-doi.js` (abas e mapa do corpo da home), `quiz.js` (questionário, várias instâncias por página) e `esporte-abas.js` (abas de esporte, `?esporte=`; links `[data-sport-go="<slug>"]` escolhem a aba e rolam até a seção, como os da abertura de /esporte/).
 - Partials: `sec-onde-atende.html`, `sec-outras.html`, `sport-picker.html`; `quiz.html` reescrito (5 passos).
 - `src/glossario.json`: termos médicos `{ "id": { "t": nome, "d": definição } }`. É a fonte única das definições.
 

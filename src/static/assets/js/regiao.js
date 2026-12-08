@@ -1,7 +1,7 @@
 /* Dr. Flávio Toledo · páginas de região (ombro, cotovelo, tornozelo e pé, esporte)
    Usa window.FT (main.js). Sem JS, as condições ficam abertas e os dois índices funcionam como links comuns.
-   - Índice "Nesta página": marca a seção atual (.on e aria-current="true") no índice lateral (.toc, a partir de 1680 px)
-     e no recolhível (.toc-m, abaixo de 1680 px), e escreve o nome dela no <summary> do .toc-m.
+   - Índice "Nesta página": marca a seção atual (.on e aria-current="true") no índice lateral (.toc, a partir de 1280 px)
+     e no recolhível (.toc-m, abaixo de 1280 px), e escreve o nome dela no <summary> do .toc-m.
      O índice lateral some enquanto a seção final (.cta) ou o rodapé estão na tela.
    - Condições (details.cond): abaixo de 1024 px começam fechadas, menos a do endereço (#capsulite etc.);
      no computador ficam sempre abertas. Link interno, hashchange e clique no índice abrem a de destino antes de rolar. */

@@ -10,6 +10,7 @@
 //   {{termo:id|rótulo}}         idem, mostrando "rótulo" no texto no lugar do nome do termo.
 //                               Gera <button class="termo" popovertarget> + <span class="termo__def" popover>;
 //                               sem suporte a popover, a definição aparece entre parênteses. Falha se o id não existir.
+//                               "({{termo:x}}" junta o "(" e o botão em <span class="termo__nw"> (sem quebra).
 //   {{glossario:id1,id2,…}}     lista <dl class="pal"> com os verbetes do glossário (fonte única; /duvidas/ usa)
 //   {{site:chave}}              valor de SITE abaixo
 // Variável de ambiente BUILD_OUT=pasta: gera em outra pasta no lugar de public/ (testes em paralelo).
@@ -36,12 +37,14 @@ const UNIT_TXT = { alphaville: 'em Alphaville', jardins: 'nos Jardins', vila: 'n
 const read = (f) => fs.readFileSync(f, 'utf8');
 const GLOSS = JSON.parse(read(path.join(SRC, 'glossario.json')));
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-function termo(id, label, page) {
+function termo(id, label, page, pre) {
   const g = GLOSS[id];
   if (!g) throw new Error('termo ausente no glossário: ' + id + ' (' + page.path + ')');
   page._termo = (page._termo || 0) + 1;
   const pid = 't-' + id + '-' + page._termo;
-  return '<button type="button" class="termo" popovertarget="' + pid + '">' + (label && label.trim() ? label.trim() : esc(g.t)) + '</button>' +
+  const btn = '<button type="button" class="termo" popovertarget="' + pid + '">' + (label && label.trim() ? label.trim() : esc(g.t)) + '</button>';
+  // "(" colado ao termo: os dois numa caixa sem quebra, para o parêntese não ficar sozinho no fim da linha
+  return (pre ? '<span class="termo__nw">' + pre + btn + '</span>' : btn) +
     '<span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="' + pid + '" popover role="note"><b>' + esc(g.t) + '</b> ' + esc(g.d) + '</span><span class="termo__par" aria-hidden="true">)</span>';
 }
 function glossario(lista, page) {
@@ -69,6 +72,7 @@ function render(tpl, page, depth = 0) {
     .replace(/\{\{include:([\w-]+)\}\}/g, (_, n) => { if (!(n in partials)) throw new Error('partial ausente: ' + n); return render(partials[n], page, depth + 1); })
     .replace(/\{\{wa:(\w+)\|([^}]*)\}\}/g, (_, u, t) => waLink(u, t).replace(/&/g, '&amp;'))
     .replace(/\{\{glossario:([\w,\s-]+)\}\}/g, (_, l) => glossario(l, page))
+    .replace(/\(\{\{termo:([\w-]+)(?:\|([^}]*))?\}\}/g, (_, id, l) => termo(id, l, page, '('))
     .replace(/\{\{termo:([\w-]+)(?:\|([^}]*))?\}\}/g, (_, id, l) => termo(id, l, page))
     .replace(/\{\{page:(\w+)(?:\|([^}]*))?\}\}/g, (_, k, d) => page[k] ?? d ?? '')
     .replace(/\{\{site:(\w+)\}\}/g, (_, k) => SITE[k] ?? '')
