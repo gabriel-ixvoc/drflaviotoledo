@@ -1,13 +1,16 @@
 <section class="cta" aria-labelledby="cta-h">
   <div class="wrap cta__grid">
     <div class="cta__txt">
-      <h2 class="cta__h" id="cta-h">{{page:ctaTitle|Vamos entender o seu caso?}}</h2>
+      <h2 class="cta__h" id="cta-h">{{page:ctaTitle|Vamos entender o seu <em>caso?</em>}}</h2>
       <p class="lede">Conte o que está sentindo pelo WhatsApp. A equipe marca a consulta no consultório mais perto de você.</p>
       <div class="cta__acts">
-        <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book data-msg="{{page:ctaMsg|}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
-        <a class="link link--light" href="{{site:doctoralia}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
+        <a class="btn btn--lg" href="/consultorios/#agendar" data-book data-msg="{{page:ctaMsg|}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
+        <a class="link" href="{{site:doctoralia}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
       </div>
     </div>
-    <figure class="cta__dr"><img src="/assets/img/dr-corpo-800.webp" srcset="/assets/img/dr-corpo-480.webp 480w, /assets/img/dr-corpo-800.webp 800w" sizes="(min-width:1024px) 360px, 60vw" width="1080" height="1920" alt="Dr. Flávio Toledo de jaleco, de braços cruzados." loading="lazy" decoding="async"></figure>
+    <figure class="cta__dr">
+      <div class="print pm-rv"><img src="/assets/img/dr-retrato-640.webp" srcset="/assets/img/dr-retrato-640.webp 640w, /assets/img/dr-retrato-1080.webp 1080w" sizes="(min-width:1024px) 400px, 74vw" width="1080" height="1350" alt="Dr. Flávio Toledo, de terno e gravata azul, sorrindo no consultório." loading="lazy" decoding="async"></div>
+      <figcaption class="figcap figcap--dr"><b>Dr. Flávio Pinto de Toledo</b><span class="mono">{{site:crm}} · {{site:rqe}}</span></figcaption>
+    </figure>
   </div>
 </section>

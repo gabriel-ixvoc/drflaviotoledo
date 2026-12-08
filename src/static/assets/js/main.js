@@ -111,12 +111,13 @@
   var waBar = $('#waBar');
   /* a abertura só conta como "Agendar" se tiver um botão de agendar de verdade
      (/duvidas/ e /consultorios/ não têm: lá a abertura só segura a barra, não esconde o botão do cabeçalho) */
-  var heroCtrl = $('.hero .picker') || $('.pg-hero [data-book]');
+  /* na capa conta o botão do seletor (não a linha das unidades): com só as unidades na tela, a barra ainda aparece */
+  var heroCtrl = $('.hero [data-picker-go]') || $('.pg-hero [data-book]');
   var heroBtn = heroCtrl || $('.hero, .pg-hero');
   var seen = new Set(), heroPassed = !heroBtn, heroFull = false, io = null;
   /* o questionário aberto também conta (o seletor fica montado em partes: a lógica do quiz mora em quiz.js);
      observa os botões, não os contêineres (.cta, #agendar), para o cabeçalho não ficar sem "Agendar" */
-  var BOOK = '[data-book], .picker, [data-picker-go], [data-' + 'quiz]:not([hidden]), .btn--un, .foot';
+  var BOOK = '[data-book], [data-picker-go], [data-' + 'quiz]:not([hidden]), .btn--un, .foot';
   function ctaShown() { return !!hdrCta && getComputedStyle(hdrCta).display !== 'none'; }
   function barUpdate() {
     var busy = seen.size > 0, ctrl = heroFull || menuOpen();
@@ -137,7 +138,9 @@
       es.forEach(function (e) {
         if (e.target === heroBtn) {
           heroFull = !!heroCtrl && e.intersectionRatio > 0.99;
-          heroPassed = !e.isIntersecting && e.boundingClientRect.bottom <= h + 1;
+          /* passou a abertura; ou, ao carregar (celular), o botão de agendar da abertura ainda está abaixo da dobra:
+             a barra aparece e some quando ele entra na tela (nunca dois "Agendar") */
+          heroPassed = !e.isIntersecting && (e.boundingClientRect.bottom <= h + 1 || (!!heroCtrl && e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : window.innerHeight) - 1));
         }
         if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
       });
@@ -255,6 +258,16 @@
       slot.appendChild(f); b.remove();
     });
   });
+
+  /* ---------- glossário: estado do popover para leitor de tela ---------- */
+  if (HTMLElement.prototype.hasOwnProperty('popover')) {
+    $$('.termo[popovertarget]').forEach(function (b) {
+      var d = document.getElementById(b.getAttribute('popovertarget'));
+      if (!d) return;
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', d.id);
+      d.addEventListener('toggle', function (e) { b.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false'); });
+    });
+  }
 
   /* ---------- imagem que não carregou ---------- */
   $$('img').forEach(function (i) {

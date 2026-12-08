@@ -24,5 +24,17 @@
     show(cur, t.buttons[cur], false);
     box.classList.add('is-ready');
     FT.refreshBook();
+    /* atalhos da abertura de /esporte/ (prancha da pista, [data-sport-go]): escolhem a aba e rolam até a seção, sem recarregar */
+    FT.$$('[data-sport-go]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var b = t.buttons.filter(function (x) { return x.dataset.slug === a.dataset.sportGo; })[0];
+        var sec = box.closest('section');
+        if (!b || !sec) return;
+        e.preventDefault();
+        b.click();
+        sec.scrollIntoView({ behavior: FT.reduce ? 'auto' : 'smooth', block: 'start' });
+        b.focus({ preventScroll: true });
+      });
+    });
   });
 })();
