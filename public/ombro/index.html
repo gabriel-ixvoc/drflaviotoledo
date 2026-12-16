@@ -24,13 +24,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css?v=h9.kt9">
-<link rel="stylesheet" href="/assets/css/regiao.css?v=h8.kt9">
-<link rel="stylesheet" href="/assets/css/home.css?v=h6.klo">
-<link rel="stylesheet" href="/assets/css/inst.css?v=h6.klo">
-<link rel="stylesheet" href="/assets/css/premium.css?v=kq5.0v">
+<link rel="stylesheet" href="/assets/css/regiao.css?v=ep.qca">
+<link rel="stylesheet" href="/assets/css/home.css?v=kd.v6m">
+<link rel="stylesheet" href="/assets/css/inst.css?v=zpe.bh">
+<link rel="stylesheet" href="/assets/css/premium.css?v=e5m.mk">
+<link rel="stylesheet" href="/assets/css/completo.css?v=xd.qrs">
+<link rel="stylesheet" href="/assets/css/shoulder3d.css?v=83.tvh">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco em ombro, cotovelo, tornozelo e pé e em lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
+{"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco no ombro. Atende também cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, e lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
 "memberOf":[{"@type":"MedicalOrganization","name":"Sociedade Brasileira de Cirurgia do Ombro e Cotovelo"},{"@type":"MedicalOrganization","name":"Sociedade Brasileira de Ortopedia e Traumatologia"}],
 "location":[
 {"@type":"MedicalClinic","name":"COE Alphaville, Clínica de Ortopedia e Esporte","telephone":"+55 11 99465-4185","address":{"@type":"PostalAddress","streetAddress":"Alameda Grajaú, 614, cj 1003/1004","addressLocality":"Barueri","addressRegion":"SP","postalCode":"06455-050","addressCountry":"BR"}},
@@ -70,9 +72,19 @@
       <span class="brand__txt"><span class="brand__name"><i>Dr.</i> Flávio Toledo</span><span class="brand__desc">Ortopedia e Traumatologia</span></span>
     </a>
     <nav class="hdr__nav" aria-label="Principal">
-      <a href="/ombro/" aria-current="page">Ombro</a>
-      <a href="/cotovelo/">Cotovelo</a>
-      <a href="/tornozelo-e-pe/">Tornozelo e pé</a>
+      <div class="hdr__grupo" data-regioes>
+        <button class="hdr__grupo-btn" type="button" aria-expanded="false" aria-controls="regioes-lista">Regiões<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <ul class="hdr__grupo-lista" id="regioes-lista">
+          <li><a href="/ombro/" aria-current="page">Ombro</a></li>
+          <li><a href="/cotovelo/">Cotovelo</a></li>
+          <li><a href="/joelho/">Joelho</a></li>
+          <li><a href="/quadril/">Quadril</a></li>
+          <li><a href="/coluna/">Coluna</a></li>
+          <li><a href="/mao-e-punho/">Mão e punho</a></li>
+          <li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li>
+        </ul>
+      </div>
+      <a href="/tratamentos/">Tratamentos</a>
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/">O médico</a>
       <a href="/consultorios/">Consultórios</a>
@@ -87,9 +99,17 @@
       <a class="link" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener">Prefere online? Ver horários no Doctoralia</a>
     </div>
     <nav class="menu__nav" aria-label="Menu">
-      <a href="/ombro/" aria-current="page">Ombro</a>
-      <a href="/cotovelo/">Cotovelo</a>
-      <a href="/tornozelo-e-pe/">Tornozelo e pé</a>
+      <p class="menu__grupo" id="menu-regioes-t">Regiões</p>
+      <ul class="menu__regioes" aria-labelledby="menu-regioes-t">
+        <li><a href="/ombro/" aria-current="page">Ombro</a></li>
+        <li><a href="/cotovelo/">Cotovelo</a></li>
+        <li><a href="/joelho/">Joelho</a></li>
+        <li><a href="/quadril/">Quadril</a></li>
+        <li><a href="/coluna/">Coluna</a></li>
+        <li><a href="/mao-e-punho/">Mão e punho</a></li>
+        <li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li>
+      </ul>
+      <a href="/tratamentos/">Tratamentos</a>
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/">O médico</a>
       <a href="/consultorios/">Consultórios</a>
@@ -124,12 +144,14 @@
 <div class="rg">
 <nav class="toc" aria-label="Nesta página">
   <p>Nesta página</p>
+  <a href="#modelo">Em 3D</a>
   <a href="#manguito">Manguito rotador</a>
   <a href="#capsulite">Capsulite adesiva</a>
   <a href="#instabilidade">Luxação e instabilidade</a>
   <a href="#artrose">Artrose</a>
   <a href="#bursite">Bursite e tendinite calcária</a>
   <a href="#fraturas">Fraturas</a>
+  <a href="#sinais">Quando procurar</a>
   <a href="#tratamentos">Tratamentos</a>
   <a href="#protese-reversa">Prótese reversa</a>
   <a href="#duvidas">Dúvidas</a>
@@ -138,12 +160,14 @@
 <details class="toc-m">
   <summary><span class="toc-m__lbl">Nesta página<span data-toc-cur></span></span><i aria-hidden="true"></i></summary>
   <nav class="toc-m__list" aria-label="Nesta página">
+    <a href="#modelo">Em 3D</a>
     <a href="#manguito">Manguito rotador</a>
     <a href="#capsulite">Capsulite adesiva</a>
     <a href="#instabilidade">Luxação e instabilidade</a>
     <a href="#artrose">Artrose</a>
     <a href="#bursite">Bursite e tendinite calcária</a>
     <a href="#fraturas">Fraturas</a>
+    <a href="#sinais">Quando procurar</a>
     <a href="#tratamentos">Tratamentos</a>
     <a href="#protese-reversa">Prótese reversa</a>
     <a href="#duvidas">Dúvidas</a>
@@ -159,6 +183,330 @@
       <div class="fact"><b>Membro titular da SBCOC</b><span>Sociedade Brasileira de Cirurgia do Ombro e Cotovelo. Atua também no grupo de ombro e cotovelo do <button type="button" class="termo" popovertarget="t-hspm-2">HSPM</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-hspm-2" popover role="note"><b>HSPM</b> Hospital do Servidor Público Municipal de São Paulo.</span><span class="termo__par" aria-hidden="true">)</span> desde 2007.</span></div>
       <div class="fact"><b>Da infiltração à prótese reversa</b><span>Cada caso começa pelo tratamento mais simples que faz sentido. A cirurgia entra quando é o melhor caminho.</span></div>
     </div>
+  </div>
+</section>
+
+<section class="sec sec--navy m3d-cap" id="modelo" aria-labelledby="modelo-h">
+  <div class="wrap">
+    <h2 class="h2" id="modelo-h">O ombro, por dentro</h2>
+    <p class="lede">Gire o modelo, levante o braço no goniômetro e toque numa estrutura para ver o que ela faz e as condições ligadas a ela.</p>
+    <div class="module-slot shoulder3d" data-module="shoulder3d" data-module-src="/assets/js/shoulder3d.js?v=u2e.5y" data-module-css="/assets/css/shoulder3d.css?v=83.tvh" data-o-mode="static">
+  <figure class="shoulder3d__stage">
+    <div class="shoulder3d__viewport" data-o-viewport role="group" aria-roledescription="modelo 3D" aria-label="Modelo do ombro direito. Arraste para girar ou use as setas do teclado; escolha as estruturas na lista." tabindex="-1">
+      <picture class="shoulder3d__still">
+        <source type="image/avif" srcset="/assets/img/shoulder3d/ombro-gravura-720.avif 720w, /assets/img/shoulder3d/ombro-gravura-1200.avif 1200w" sizes="(min-width: 1000px) 52vw, 100vw">
+        <img src="/assets/img/shoulder3d/ombro-gravura-1200.webp" srcset="/assets/img/shoulder3d/ombro-gravura-720.webp 720w, /assets/img/shoulder3d/ombro-gravura-1200.webp 1200w" sizes="(min-width: 1000px) 52vw, 100vw" width="1200" height="1300" loading="lazy" decoding="async" alt="Gravura do ombro direito, vista de frente e um pouco de lado: a escápula com a glenoide, o acrômio e o coracoide, a clavícula e o úmero com a cabeça e os tubérculos. Os tendões e a cápsula aparecem ao escolher cada estrutura na lista.">
+      </picture>
+      <div class="shoulder3d__spins" aria-hidden="true"><span class="shoulder3d__spin" data-o-spin="escapula" style="left:65.24%;top:57.77%">1</span><span class="shoulder3d__spin" data-o-spin="glenoide" style="left:51.76%;top:45.92%">2</span><span class="shoulder3d__spin" data-o-spin="acromio" style="left:36.39%;top:27.65%">3</span><span class="shoulder3d__spin" data-o-spin="clavicula" style="left:62.47%;top:26.68%">4</span><span class="shoulder3d__spin" data-o-spin="umero" style="left:33%;top:60.99%">5</span><span class="shoulder3d__spin" data-o-spin="supraespinal" style="left:41.09%;top:33.77%">6</span><span class="shoulder3d__spin" data-o-spin="infraespinal" style="left:34.31%;top:40.12%">7</span><span class="shoulder3d__spin" data-o-spin="redondo-menor" style="left:32.56%;top:46.67%">8</span><span class="shoulder3d__spin" data-o-spin="subescapular" style="left:48.35%;top:47.05%">9</span><span class="shoulder3d__spin" data-o-spin="bursa" style="left:36.81%;top:31.72%">10</span><span class="shoulder3d__spin" data-o-spin="labio" style="left:48.62%;top:52.6%">11</span><span class="shoulder3d__spin" data-o-spin="biceps" style="left:40.17%;top:50.31%">12</span><span class="shoulder3d__spin" data-o-spin="capsula" style="left:45.12%;top:54.75%">13</span></div>
+      <div class="shoulder3d__overlay" data-o-overlay aria-hidden="true"></div>
+      <div class="shoulder3d__tools" data-o-tools hidden>
+        <div class="shoulder3d__views" role="group" aria-label="Vista">
+          <button type="button" data-o-view="front" aria-pressed="false">Frente</button>
+          <button type="button" data-o-view="side" aria-pressed="false">Lado</button>
+          <button type="button" data-o-view="back" aria-pressed="false">Trás</button>
+        </div>
+        <button type="button" class="shoulder3d__reset" data-o-reset>Ver inteiro</button>
+      </div>
+      <button type="button" class="shoulder3d__explore" data-o-explore hidden aria-pressed="false"><span data-o-explore-label>Explorar em 3D</span></button>
+      <button type="button" class="shoulder3d__open" data-o-open hidden>Abrir o modelo 3D</button>
+      <p class="shoulder3d__status" data-o-status role="status"></p>
+    </div>
+    <figcaption class="shoulder3d__caption"><span class="shoulder3d__plate">Fig. 2</span> Ombro direito. Ilustração esquemática, fora de escala.</figcaption>
+  </figure>
+
+  <noscript><style>.shoulder3d__gonio { display: none; }</style></noscript>
+  <div class="shoulder3d__gonio" data-o-gonio>
+    <svg class="shoulder3d__dial" viewBox="0 0 112 200" aria-hidden="true" focusable="false" data-o-dial>
+      <path class="dial__disc" d="M100 22 A78 78 0 0 0 100 178 Z"/>
+      <path class="dial__ring" d="M100 30 A70 70 0 0 0 100 170"/>
+      <path class="dial__arc" d="M45.01 131.75 A63.5 63.5 0 0 1 45.01 68.25"/>
+      <g class="dial__ticks"><line x1="100.00" y1="157.00" x2="100.00" y2="170.00" class="is-major"/><line x1="94.60" y1="161.76" x2="93.90" y2="169.73"/><line x1="90.10" y1="156.13" x2="87.84" y2="168.94" class="is-major"/><line x1="83.95" y1="159.89" x2="81.88" y2="167.61"/><line x1="80.50" y1="153.56" x2="76.06" y2="165.78" class="is-major"/><line x1="73.80" y1="156.19" x2="70.42" y2="163.44"/><line x1="71.50" y1="149.36" x2="65.00" y2="160.62" class="is-major"/><line x1="64.44" y1="150.79" x2="59.85" y2="157.34"/><line x1="63.36" y1="143.66" x2="55.00" y2="153.62" class="is-major"/><line x1="56.16" y1="143.84" x2="50.50" y2="149.50"/><line x1="56.34" y1="136.64" x2="46.38" y2="145.00" class="is-major"/><line x1="49.21" y1="135.56" x2="42.66" y2="140.15"/><line x1="50.64" y1="128.50" x2="39.38" y2="135.00" class="is-major"/><line x1="43.81" y1="126.20" x2="36.56" y2="129.58"/><line x1="46.44" y1="119.50" x2="34.22" y2="123.94" class="is-major"/><line x1="40.11" y1="116.05" x2="32.39" y2="118.12"/><line x1="43.87" y1="109.90" x2="31.06" y2="112.16" class="is-major"/><line x1="38.24" y1="105.40" x2="30.27" y2="106.10"/><line x1="43.00" y1="100.00" x2="30.00" y2="100.00" class="is-major"/><line x1="38.24" y1="94.60" x2="30.27" y2="93.90"/><line x1="43.87" y1="90.10" x2="31.06" y2="87.84" class="is-major"/><line x1="40.11" y1="83.95" x2="32.39" y2="81.88"/><line x1="46.44" y1="80.50" x2="34.22" y2="76.06" class="is-major"/><line x1="43.81" y1="73.80" x2="36.56" y2="70.42"/><line x1="50.64" y1="71.50" x2="39.38" y2="65.00" class="is-major"/><line x1="49.21" y1="64.44" x2="42.66" y2="59.85"/><line x1="56.34" y1="63.36" x2="46.38" y2="55.00" class="is-major"/><line x1="56.16" y1="56.16" x2="50.50" y2="50.50"/><line x1="63.36" y1="56.34" x2="55.00" y2="46.38" class="is-major"/><line x1="64.44" y1="49.21" x2="59.85" y2="42.66"/><line x1="71.50" y1="50.64" x2="65.00" y2="39.38" class="is-major"/><line x1="73.80" y1="43.81" x2="70.42" y2="36.56"/><line x1="80.50" y1="46.44" x2="76.06" y2="34.22" class="is-major"/><line x1="83.95" y1="40.11" x2="81.88" y2="32.39"/><line x1="90.10" y1="43.87" x2="87.84" y2="31.06" class="is-major"/></g>
+      <g class="dial__nums"><text x="100.00" y="184.00">0</text><text x="57.00" y="174.48">30</text><text x="25.52" y="143.00">60</text><text x="14.00" y="100.00">90</text><text x="25.52" y="57.00">120</text><text x="57.00" y="25.52">150</text></g>
+      <path class="dial__sweep" d="M100 150 A50 50 0 0 1 82.90 146.98" data-o-sweep/>
+      <g class="dial__arm dial__arm--fixed"><rect x="96.5" y="96" width="7" height="76" rx="3.5"/></g>
+      <g class="dial__arm dial__arm--moving" data-o-arm transform="rotate(20.0 100 100)"><rect x="94.5" y="96" width="11" height="76" rx="5.5"/><circle class="dial__grip" cx="100" cy="160" r="8"/><circle cx="100" cy="160" r="2.4"/></g>
+      <circle class="dial__rivet" cx="100" cy="100" r="9"/><circle class="dial__rivet-in" cx="100" cy="100" r="3"/>
+    </svg>
+    <div class="shoulder3d__gonio-read">
+      <p class="shoulder3d__deg"><output for="o-elev" data-o-deg>20°</output><span data-o-phase>Braço se afastando do corpo</span></p>
+      <label class="shoulder3d__range-label" for="o-elev">Elevação do braço</label>
+      <input class="shoulder3d__range" id="o-elev" type="range" min="0" max="170" step="1" value="20" data-o-range disabled aria-valuetext="20 graus, braço se afastando do corpo">
+      <label class="shoulder3d__range-label shoulder3d__range-label--rot" for="o-rot">Rotação do braço <output for="o-rot" data-o-rot-out>Rotação neutra</output></label>
+      <input class="shoulder3d__range shoulder3d__range--rot" id="o-rot" type="range" min="-60" max="60" step="1" value="0" data-o-rot disabled aria-valuetext="Rotação neutra">
+      <div class="shoulder3d__rot-scale" aria-hidden="true"><span>Para fora</span><span>Para dentro</span></div>
+      <p class="shoulder3d__gonio-note" data-o-note>O braço sobe com dois movimentos juntos: a cabeça do úmero gira na glenoide e a escápula gira sobre as costelas, com cerca de um terço da elevação. A faixa azul do goniômetro marca de 60° a 120°.</p>
+      <button type="button" class="shoulder3d__play" data-o-play hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Levantar e girar</button>
+    </div>
+  </div>
+
+  <div class="shoulder3d__side">
+    <div class="shoulder3d__sint" role="group" aria-labelledby="o-sint-t">
+      <p class="shoulder3d__sint-t" id="o-sint-t">Comece pelo que você sente</p>
+      <ul class="shoulder3d__sint-lista">
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="supraespinal" aria-controls="o-supraespinal" aria-pressed="false">Dor ao levantar o braço</button></li>
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="bursa" aria-controls="o-bursa" aria-pressed="false">Dor ao dormir sobre o ombro</button></li>
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="biceps" aria-controls="o-biceps" aria-pressed="false">Dor na frente do ombro</button></li>
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="clavicula" aria-controls="o-clavicula" aria-pressed="false">Dor no alto do ombro</button></li>
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="capsula" aria-controls="o-capsula" aria-pressed="false">Ombro rígido, que não sobe nem gira</button></li>
+        <li><button type="button" class="shoulder3d__sint-b" data-o-sint="glenoide" aria-controls="o-glenoide" aria-pressed="false">Ombro que parece sair do lugar</button></li>
+      </ul>
+    </div>
+    <details class="shoulder3d__drawer" open data-o-drawer>
+    <summary class="shoulder3d__drawer-t">Ver todas as estruturas <span>13</span></summary>
+    <div class="shoulder3d__list">
+    <fieldset class="shoulder3d__group">
+      <legend>Ossos</legend>
+      <div class="shoulder3d__items">
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="escapula" aria-controls="o-escapula"><span class="shoulder3d__n">1</span><span class="shoulder3d__name">Escápula <span class="shoulder3d__abbr">espinha e coracoide</span></span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="glenoide" aria-controls="o-glenoide"><span class="shoulder3d__n">2</span><span class="shoulder3d__name">Glenoide</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="acromio" aria-controls="o-acromio"><span class="shoulder3d__n">3</span><span class="shoulder3d__name">Acrômio</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="clavicula" aria-controls="o-clavicula"><span class="shoulder3d__n">4</span><span class="shoulder3d__name">Clavícula <span class="shoulder3d__abbr">e articulação acromioclavicular</span></span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="umero" aria-controls="o-umero"><span class="shoulder3d__n">5</span><span class="shoulder3d__name">Úmero <span class="shoulder3d__abbr">cabeça e tubérculos</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="shoulder3d__group">
+      <legend>Manguito rotador</legend>
+      <div class="shoulder3d__items">
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="supraespinal" aria-controls="o-supraespinal"><span class="shoulder3d__n">6</span><span class="shoulder3d__name">Supraespinal</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="infraespinal" aria-controls="o-infraespinal"><span class="shoulder3d__n">7</span><span class="shoulder3d__name">Infraespinal</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="redondo-menor" aria-controls="o-redondo-menor"><span class="shoulder3d__n">8</span><span class="shoulder3d__name">Redondo menor</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="subescapular" aria-controls="o-subescapular"><span class="shoulder3d__n">9</span><span class="shoulder3d__name">Subescapular</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="shoulder3d__group">
+      <legend>Bursa, lábio, bíceps e cápsula</legend>
+      <div class="shoulder3d__items">
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="bursa" aria-controls="o-bursa"><span class="shoulder3d__n">10</span><span class="shoulder3d__name">Bursa subacromial</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="labio" aria-controls="o-labio"><span class="shoulder3d__n">11</span><span class="shoulder3d__name">Lábio da glenoide</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="biceps" aria-controls="o-biceps"><span class="shoulder3d__n">12</span><span class="shoulder3d__name">Cabeça longa do bíceps</span></label>
+        <label class="shoulder3d__item"><input type="radio" name="shoulder-structure" value="capsula" aria-controls="o-capsula"><span class="shoulder3d__n">13</span><span class="shoulder3d__name">Cápsula articular</span></label>
+      </div>
+    </fieldset>
+      <button type="button" class="shoulder3d__clear" data-o-clear hidden>Limpar seleção</button>
+    </div>
+    </details>
+    <script>document.currentScript.previousElementSibling.open = false</script>
+    <div class="shoulder3d__panels plate plate--pad">
+    <article class="shoulder3d__panel" data-o-panel="intro" aria-labelledby="o-intro-t">
+      <p class="shoulder3d__fig">Como usar</p>
+      <h3 id="o-intro-t">Escolha uma estrutura</h3>
+      <p class="shoulder3d__what m3d-static">Toque num nome da lista para ver o que a estrutura faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="shoulder3d__what m3d-gl">Escolha o que você sente, um nome da lista ou uma parte do modelo. A estrutura acende em azul, o modelo gira até ela e aqui aparecem o que ela faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="shoulder3d__what m3d-gl">No goniômetro, você levanta o braço de 0° a 170°. Na régua de baixo, gira o braço para dentro e para fora.</p>
+    </article>
+    <article class="shoulder3d__panel" id="o-escapula" data-o-panel="escapula" aria-labelledby="o-escapula-t">
+      <p class="shoulder3d__fig">Estrutura 1</p>
+      <h3 id="o-escapula-t">Escápula</h3>
+      <p class="shoulder3d__what">É o osso largo e fino das costas, apoiado sobre as costelas. Atrás, uma crista chamada espinha separa as duas fossas de onde saem músculos do manguito rotador. Na frente, o processo coracoide se projeta como um dedo dobrado. Quando você levanta o braço, a escápula gira junto: cerca de um terço do movimento vem dela.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Discinesia da escápula:</strong> o movimento da escápula entra na avaliação, porque é ela que posiciona a glenoide e o acrômio a cada gesto do braço.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-glenoide" data-o-panel="glenoide" aria-labelledby="o-glenoide-t">
+      <p class="shoulder3d__fig">Estrutura 2</p>
+      <h3 id="o-glenoide-t">Glenoide</h3>
+      <p class="shoulder3d__what">É o encaixe da escápula onde a cabeça do úmero se apoia: raso, em forma de pera e bem menor que a cabeça. É isso que dá ao ombro tanto movimento, e também por isso ele depende do lábio, da cápsula e do manguito para ficar no lugar.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Instabilidade do ombro:</strong> com o encaixe raso, quem segura a cabeça do úmero no lugar são o lábio, a cápsula e os tendões do manguito. O exame avalia cada um deles.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia</a> ou <a class="link" href="/tratamentos/#protese">prótese de ombro</a>, quando indicadas</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-acromio" data-o-panel="acromio" aria-labelledby="o-acromio-t">
+      <p class="shoulder3d__fig">Estrutura 3</p>
+      <h3 id="o-acromio-t">Acrômio</h3>
+      <p class="shoulder3d__what">É a ponta da espinha da escápula, que se curva por cima da cabeça do úmero como um teto. Entre o acrômio e a cabeça passam o tendão do supraespinal e a bursa subacromial, num espaço estreito.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Impacto subacromial:</strong> ao levantar o braço, o tubérculo maior do úmero passa sob o acrômio e o espaço fica mais estreito. Se o tendão ou a bursa estão inflamados, esse movimento dói. No goniômetro, leve o braço para a faixa entre 60° e 120° para ver.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre impacto no ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-clavicula" data-o-panel="clavicula" aria-labelledby="o-clavicula-t">
+      <p class="shoulder3d__fig">Estrutura 4</p>
+      <h3 id="o-clavicula-t">Clavícula e articulação acromioclavicular</h3>
+      <p class="shoulder3d__what">A clavícula liga o ombro ao esterno, na frente do peito, e mantém o ombro afastado do tronco. Na ponta de fora, ela encontra o acrômio na articulação acromioclavicular, uma junta pequena que acompanha cada movimento do braço.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Dor no alto do ombro após treino:</strong> a articulação acromioclavicular pode doer com sobrecarga, principalmente em exercícios com o braço acima da cabeça ou cruzado na frente do peito.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no alto do ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-umero" data-o-panel="umero" aria-labelledby="o-umero-t">
+      <p class="shoulder3d__fig">Estrutura 5</p>
+      <h3 id="o-umero-t">Úmero: cabeça e tubérculos</h3>
+      <p class="shoulder3d__what">É o osso do braço. No alto, a cabeça, quase uma esfera revestida de cartilagem, gira na glenoide. Ao lado dela ficam o tubérculo maior, onde se prendem o supraespinal, o infraespinal e o redondo menor, e o tubérculo menor, onde se prende o subescapular. Entre os dois corre o sulco do tendão do bíceps.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> os tendões podem se desgastar ou romper perto de onde se prendem nos tubérculos.</li><li><strong>Impacto subacromial:</strong> é o tubérculo maior que se aproxima do acrômio quando o braço sobe.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia</a> ou <a class="link" href="/tratamentos/#protese">prótese de ombro</a>, quando indicadas</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-supraespinal" data-o-panel="supraespinal" aria-labelledby="o-supraespinal-t">
+      <p class="shoulder3d__fig">Estrutura 6</p>
+      <h3 id="o-supraespinal-t">Tendão do supraespinal</h3>
+      <p class="shoulder3d__what">Sai da fossa acima da espinha da escápula, passa por baixo do acrômio e se prende no alto do tubérculo maior. Ajuda a levantar o braço para o lado e mantém a cabeça do úmero centrada na glenoide. É o tendão que passa pelo espaço mais estreito, sob o acrômio.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor ao levantar o braço e ao dormir sobre o ombro, muitas vezes depois de treino ou de movimentos repetidos acima da cabeça.</li><li><strong>Lesão do manguito rotador:</strong> o tendão pode romper em parte ou por inteiro, com dor e perda de força para levantar o braço.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-infraespinal" data-o-panel="infraespinal" aria-labelledby="o-infraespinal-t">
+      <p class="shoulder3d__fig">Estrutura 7</p>
+      <h3 id="o-infraespinal-t">Tendão do infraespinal</h3>
+      <p class="shoulder3d__what">Sai da fossa abaixo da espinha da escápula, passa por trás da cabeça do úmero e se prende no tubérculo maior. Gira o braço para fora e, junto com o redondo menor, segura a cabeça do úmero por trás.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor na parte de trás do ombro ao girar o braço para fora, comum depois de treinos com arremesso ou raquete.</li><li><strong>Lesão do manguito rotador:</strong> pode vir junto com a lesão do supraespinal.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre tendinite no ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-redondo-menor" data-o-panel="redondo-menor" aria-labelledby="o-redondo-menor-t">
+      <p class="shoulder3d__fig">Estrutura 8</p>
+      <h3 id="o-redondo-menor-t">Tendão do redondo menor</h3>
+      <p class="shoulder3d__what">O redondo menor é o menor músculo do manguito. Sai da borda lateral da escápula e se prende na parte de baixo do tubérculo maior, logo abaixo do infraespinal. Ajuda a girar o braço para fora.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> sozinho, o redondo menor raramente se lesa. Costuma ser avaliado junto com o infraespinal.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-subescapular" data-o-panel="subescapular" aria-labelledby="o-subescapular-t">
+      <p class="shoulder3d__fig">Estrutura 9</p>
+      <h3 id="o-subescapular-t">Tendão do subescapular</h3>
+      <p class="shoulder3d__what">O subescapular é o maior músculo do manguito. Cobre a face da escápula que encosta nas costelas, passa na frente da articulação e se prende no tubérculo menor. Gira o braço para dentro e segura a cabeça do úmero pela frente.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> dor na frente do ombro e fraqueza para girar o braço para dentro, como ao levar a mão às costas.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-bursa" data-o-panel="bursa" aria-labelledby="o-bursa-t">
+      <p class="shoulder3d__fig">Estrutura 10</p>
+      <h3 id="o-bursa-t">Bursa subacromial</h3>
+      <p class="shoulder3d__what">É uma bolsa fina, com um pouco de líquido, entre o acrômio e o tendão do supraespinal. Diminui o atrito quando o tendão desliza por baixo do acrômio ao levantar o braço.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Bursite:</strong> inflamação da bursa, com dor no alto e na lateral do ombro, que piora ao levantar o braço e ao dormir sobre o lado. Muitas vezes vem junto com a tendinite do supraespinal.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre bursite</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-labio" data-o-panel="labio" aria-labelledby="o-labio-t">
+      <p class="shoulder3d__fig">Estrutura 11</p>
+      <h3 id="o-labio-t">Lábio da glenoide</h3>
+      <p class="shoulder3d__what">É um anel de fibrocartilagem preso em volta da glenoide. Aprofunda o encaixe raso e ajuda a manter a cabeça do úmero no lugar. No alto, o tendão da cabeça longa do bíceps nasce junto dele.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Lesão do lábio (SLAP):</strong> em quem treina com o braço acima da cabeça, o lábio é uma das estruturas que o exame avalia, junto com os tendões.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro no treino</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-biceps" data-o-panel="biceps" aria-labelledby="o-biceps-t">
+      <p class="shoulder3d__fig">Estrutura 12</p>
+      <h3 id="o-biceps-t">Tendão da cabeça longa do bíceps</h3>
+      <p class="shoulder3d__what">Nasce no alto da glenoide, passa por dentro da articulação, por cima da cabeça do úmero, e desce pelo sulco entre os dois tubérculos até o músculo do braço.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor na frente do ombro, que pode descer pelo braço e piora ao levantar peso com o braço esticado à frente.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na frente do ombro</a>
+    </article>
+    <article class="shoulder3d__panel" id="o-capsula" data-o-panel="capsula" aria-labelledby="o-capsula-t">
+      <p class="shoulder3d__fig">Estrutura 13</p>
+      <h3 id="o-capsula-t">Cápsula articular</h3>
+      <p class="shoulder3d__what">É um envoltório fibroso que envolve a articulação, da borda da glenoide até o colo do úmero. Embaixo ela é mais folgada, o que deixa o braço subir alto. Por fora, os tendões do manguito se unem a ela.</p>
+      <div class="shoulder3d__cols">
+        <div>
+          <p class="shoulder3d__sub">Condições ligadas</p>
+          <ul class="shoulder3d__conds"><li><strong>Perda de movimento:</strong> quando o ombro fica rígido e o braço não sobe nem gira como antes, a cápsula é uma das estruturas que o exame avalia.</li></ul>
+        </div>
+        <div>
+          <p class="shoulder3d__sub">Tratamentos possíveis</p>
+          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre ombro rígido</a>
+    </article>
+    </div>
+    <p class="note note--edu">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
+  </div>
+</div>
+
   </div>
 </section>
 
@@ -239,17 +587,33 @@
   </div>
 </section>
 
+<section class="sec" id="sinais" aria-labelledby="sinais-h">
+  <div class="wrap">
+    <h2 class="h2" id="sinais-h">Quando o ombro pede uma avaliação</h2>
+    <p class="lede">Dor leve depois de um treino forte costuma passar em poucos dias. Estes sinais merecem uma consulta.</p>
+    <ul class="sinais">
+      <li><strong>Dor que acorda à noite</strong><span>Principalmente ao deitar sobre o ombro.</span></li>
+      <li><strong>Braço que não sobe</strong><span>Dificuldade para pentear o cabelo, pegar algo no alto ou vestir uma blusa.</span></li>
+      <li><strong>Perda de força</strong><span>O braço cede ao segurar um peso ou ao sacar.</span></li>
+      <li><strong>Sensação de que o ombro sai do lugar</strong><span>Ou um episódio de luxação, mesmo que tenha voltado sozinho.</span></li>
+      <li><strong>Dor que não melhora em duas ou três semanas</strong><span>Mesmo com repouso do esporte.</span></li>
+      <li><strong>Queda sobre o ombro</strong><span>Com deformidade, inchaço ou dor forte: procure atendimento no mesmo dia.</span></li>
+    </ul>
+    <p class="sinais__cta"><a class="link" href="/consultorios/#agendar" data-book data-msg="Olá! Tenho dor no ombro e gostaria de agendar uma avaliação com o Dr. Flávio Toledo">Reconheceu algum desses sinais? Conte o que sente<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
 <section class="sec tx-sec" id="tratamentos" aria-labelledby="tx-h">
   <div class="wrap">
     <h2 class="h2" id="tx-h">Tratamentos para o ombro</h2>
     <p class="lede">Do consultório ao centro cirúrgico, a indicação é sempre individual e discutida com você.</p>
     <div class="tx-grid">
-      <div class="tx"><h3>Tratamento sem cirurgia</h3><p>Medicação, fisioterapia, fortalecimento e ajuste de atividades. É por onde a maioria dos casos começa.</p></div>
+      <div class="tx"><h3><a href="/tratamentos/#conservador">Tratamento sem cirurgia</a></h3><p>Medicação, fisioterapia, fortalecimento e ajuste de atividades. É por onde a maioria dos casos começa.</p></div>
       <div class="tx"><h3>Infiltrações</h3><p>Aplicação de medicamento na articulação ou ao redor do tendão, para aliviar a dor e permitir a reabilitação. Na capsulite, o <button type="button" class="termo" popovertarget="t-bloqueio-9">bloqueio</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-bloqueio-9" popover role="note"><b>Bloqueio</b> Aplicação de anestésico junto a um nervo para diminuir a dor na região que ele atende, por um período.</span><span class="termo__par" aria-hidden="true">)</span> também pode ajudar a controlar a dor.</p></div>
-      <div class="tx"><h3>Artroscopia</h3><p>Cirurgia por pequenas incisões, com uma câmera dentro da articulação. Permite reparar tendões, o lábio e a cápsula.</p></div>
+      <div class="tx"><h3><a href="/tratamentos/#artroscopia">Artroscopia</a></h3><p>Cirurgia por pequenas incisões, com uma câmera dentro da articulação. Permite reparar tendões, o lábio e a cápsula.</p></div>
       <div class="tx"><h3>Reparo do manguito rotador</h3><p>Reinserção do tendão rompido no osso, em geral por artroscopia, seguida de reabilitação orientada.</p></div>
-      <div class="tx"><h3>Prótese total e reversa</h3><p>Substituição da articulação desgastada. A <button type="button" class="termo" popovertarget="t-protese-reversa-10">prótese reversa</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-protese-reversa-10" popover role="note"><b>Prótese reversa do ombro</b> Prótese em que a esfera fica do lado da escápula e a taça do lado do úmero, o inverso da anatomia natural. Permite que o deltoide eleve o braço quando o manguito rotador não funciona.</span><span class="termo__par" aria-hidden="true">)</span> inverte a esfera e a taça e é indicada em casos específicos.</p></div>
-      <div class="tx"><h3>Reabilitação acompanhada</h3><p>Retornos para ajustar a fisioterapia e acompanhar cada fase, até a alta.</p></div>
+      <div class="tx"><h3><a href="/tratamentos/#protese">Prótese total e reversa</a></h3><p>Substituição da articulação desgastada. A <button type="button" class="termo" popovertarget="t-protese-reversa-10">prótese reversa</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-protese-reversa-10" popover role="note"><b>Prótese reversa do ombro</b> Prótese em que a esfera fica do lado da escápula e a taça do lado do úmero, o inverso da anatomia natural. Permite que o deltoide eleve o braço quando o manguito rotador não funciona.</span><span class="termo__par" aria-hidden="true">)</span> inverte a esfera e a taça e é indicada em casos específicos.</p></div>
+      <div class="tx"><h3><a href="/tratamentos/#reabilitacao">Reabilitação acompanhada</a></h3><p>Retornos para ajustar a fisioterapia e acompanhar cada fase, até a alta.</p></div>
     </div>
   </div>
 </section>
@@ -263,11 +627,12 @@
         <p>Essa troca muda a forma como o <button type="button" class="termo" popovertarget="t-deltoide-11">deltoide</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-deltoide-11" popover role="note"><b>Deltoide</b> Músculo que cobre o ombro por fora e dá o contorno arredondado da região. Participa da elevação do braço.</span><span class="termo__par" aria-hidden="true">)</span> trabalha e pode ajudar quem tem artrose associada a uma lesão grande e antiga do manguito, entre outras indicações. É uma cirurgia de indicação criteriosa, avaliada caso a caso.</p>
         <p>É também desta prótese que nasce o símbolo da marca do Dr. Flávio: a esfera, a taça e a haste.</p>
       </div>
+      <p class="prot__mais"><a class="link" href="/tratamentos/#protese">Mais sobre a prótese, na página de tratamentos<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
     </div>
     <figure class="prot__fig">
       <div class="negat pm-rv"><div class="negat__film"><img src="/assets/img/xray.jpg" width="794" height="794" alt="Radiografia de um ombro com prótese reversa: esfera, taça e haste." loading="lazy" decoding="async"></div><div class="eng-sym" aria-hidden="true"><svg class="eng eng--sym" viewBox="160 130 640 928" data-lab="5.39,51.19,78.66" data-labx="98.44" aria-hidden="true" focusable="false"><defs><clipPath id="esym-sp"><circle cx="460" cy="380" r="140"/></clipPath><clipPath id="esym-st"><path d="M415 600L505 600L486 982Q460 1034 434 982Z"/></clipPath><mask id="esym-sh"><rect x="320" y="240" width="280" height="280" fill="#fff"/><circle cx="436" cy="354" r="137.2" fill="#000"/></mask></defs><path class="eng__fine" d="M162.01 294.55L169.7 296.76M165.17 284.2L172.78 286.68M168.7 273.97L182.79 279.1M172.57 263.87L179.99 266.87M176.8 253.91L184.11 257.17M181.37 244.1L188.56 247.61M186.29 234.46L193.35 238.22M191.53 225L214.05 238M197.11 215.73L203.89 219.96M203 206.65L209.63 211.12M209.2 197.79L215.68 202.49M215.72 189.14L222.02 194.07M222.53 180.74L234.02 190.38M229.63 172.57L235.57 177.92M237 164.66L242.76 170.21M244.66 157L250.21 162.76M252.57 149.63L257.92 155.57M260.74 142.53L270.38 154.02M269.14 135.72L274.07 142.02M277.79 129.2L282.49 135.68M286.65 123L291.12 129.63M295.73 117.11L299.96 123.89M305 111.53L318 134.05M314.46 106.29L318.22 113.35M324.1 101.37L327.61 108.56M333.91 96.8L337.17 104.11M343.87 92.57L346.87 99.99M353.97 88.7L359.1 102.79M364.2 85.17L366.68 92.78M374.55 82.01L376.76 89.7M385 79.21L386.94 86.97M395.55 76.77L397.21 84.6M406.17 74.71L408.77 89.48M416.86 73.02L417.97 80.94M427.6 71.7L428.43 79.65M438.38 70.76L438.93 78.74M449.18 70.19L449.46 78.18M460 70L460 96M470.82 70.19L470.54 78.18M481.62 70.76L481.07 78.74M492.4 71.7L491.57 79.65M503.14 73.02L502.03 80.94M513.83 74.71L511.23 89.48M524.45 76.77L522.79 84.6M535 79.21L533.06 86.97M545.45 82.01L543.24 89.7M555.8 85.17L553.32 92.78M566.03 88.7L560.9 102.79M576.13 92.57L573.13 99.99M586.09 96.8L582.83 104.11M595.9 101.37L592.39 108.56M605.54 106.29L601.78 113.35M615 111.53L602 134.05M624.27 117.11L620.04 123.89M633.35 123L628.88 129.63M642.21 129.2L637.51 135.68M650.86 135.72L645.93 142.02M659.26 142.53L649.62 154.02M667.43 149.63L662.08 155.57M675.34 157L669.79 162.76M683 164.66L677.24 170.21M690.37 172.57L684.43 177.92M697.47 180.74L685.98 190.38M704.28 189.14L697.98 194.07M710.8 197.79L704.32 202.49M717 206.65L710.37 211.12M722.89 215.73L716.11 219.96M728.47 225L705.95 238M733.71 234.46L726.65 238.22M738.63 244.1L731.44 247.61M743.2 253.91L735.89 257.17M747.43 263.87L740.01 266.87M751.3 273.97L737.21 279.1M754.83 284.2L747.22 286.68M757.99 294.55L750.3 296.76"/><path class="eng__mid" d="M162.01 294.55A310 310 0 0 1 757.99 294.55"/><g class="eng__fine" clip-path="url(#esym-sp)"><circle cx="410.36" cy="326.55" r="6.36" stroke-opacity="0.28"/><circle cx="412.73" cy="329.09" r="12.73" stroke-opacity="0.3"/><circle cx="415.09" cy="331.64" r="19.09" stroke-opacity="0.33"/><circle cx="417.45" cy="334.18" r="25.45" stroke-opacity="0.36"/><circle cx="419.82" cy="336.73" r="31.82" stroke-opacity="0.39"/><circle cx="422.18" cy="339.27" r="38.18" stroke-opacity="0.41"/><circle cx="424.55" cy="341.82" r="44.55" stroke-opacity="0.44"/><circle cx="426.91" cy="344.36" r="50.91" stroke-opacity="0.47"/><circle cx="429.27" cy="346.91" r="57.27" stroke-opacity="0.5"/><circle cx="431.64" cy="349.45" r="63.64" stroke-opacity="0.52"/><circle cx="434" cy="352" r="70" stroke-opacity="0.55"/><circle cx="436.36" cy="354.55" r="76.36" stroke-opacity="0.58"/><circle cx="438.73" cy="357.09" r="82.73" stroke-opacity="0.6"/><circle cx="441.09" cy="359.64" r="89.09" stroke-opacity="0.63"/><circle cx="443.45" cy="362.18" r="95.45" stroke-opacity="0.66"/><circle cx="445.82" cy="364.73" r="101.82" stroke-opacity="0.69"/><circle cx="448.18" cy="367.27" r="108.18" stroke-opacity="0.71"/><circle cx="450.55" cy="369.82" r="114.55" stroke-opacity="0.74"/><circle cx="452.91" cy="372.36" r="120.91" stroke-opacity="0.77"/><circle cx="455.27" cy="374.91" r="127.27" stroke-opacity="0.8"/><circle cx="457.64" cy="377.45" r="133.64" stroke-opacity="0.82"/><circle cx="460" cy="380" r="140" stroke-opacity="0.85"/></g><g clip-path="url(#esym-sp)"><path class="eng__fine" mask="url(#esym-sh)" d="M96 240L376 520M101.2 240L381.2 520M106.4 240L386.4 520M111.6 240L391.6 520M116.8 240L396.8 520M122 240L402 520M127.2 240L407.2 520M132.4 240L412.4 520M137.6 240L417.6 520M142.8 240L422.8 520M148 240L428 520M153.2 240L433.2 520M158.4 240L438.4 520M163.6 240L443.6 520M168.8 240L448.8 520M174 240L454 520M179.2 240L459.2 520M184.4 240L464.4 520M189.6 240L469.6 520M194.8 240L474.8 520M200 240L480 520M205.2 240L485.2 520M210.4 240L490.4 520M215.6 240L495.6 520M220.8 240L500.8 520M226 240L506 520M231.2 240L511.2 520M236.4 240L516.4 520M241.6 240L521.6 520M246.8 240L526.8 520M252 240L532 520M257.2 240L537.2 520M262.4 240L542.4 520M267.6 240L547.6 520M272.8 240L552.8 520M278 240L558 520M283.2 240L563.2 520M288.4 240L568.4 520M293.6 240L573.6 520M298.8 240L578.8 520M304 240L584 520M309.2 240L589.2 520M314.4 240L594.4 520M319.6 240L599.6 520M324.8 240L604.8 520M330 240L610 520M335.2 240L615.2 520M340.4 240L620.4 520M345.6 240L625.6 520M350.8 240L630.8 520M356 240L636 520M361.2 240L641.2 520M366.4 240L646.4 520M371.6 240L651.6 520M376.8 240L656.8 520M382 240L662 520M387.2 240L667.2 520M392.4 240L672.4 520M397.6 240L677.6 520M402.8 240L682.8 520M408 240L688 520M413.2 240L693.2 520M418.4 240L698.4 520M423.6 240L703.6 520M428.8 240L708.8 520M434 240L714 520M439.2 240L719.2 520M444.4 240L724.4 520M449.6 240L729.6 520M454.8 240L734.8 520M460 240L740 520M465.2 240L745.2 520M470.4 240L750.4 520M475.6 240L755.6 520M480.8 240L760.8 520M486 240L766 520M491.2 240L771.2 520M496.4 240L776.4 520M501.6 240L781.6 520M506.8 240L786.8 520M512 240L792 520M517.2 240L797.2 520M522.4 240L802.4 520M527.6 240L807.6 520M532.8 240L812.8 520M538 240L818 520M543.2 240L823.2 520"/></g><circle class="eng__rule eng__ink" cx="460" cy="380" r="140"/><path class="eng__fine" d="M630.6 448.93L689.94 472.9M627.43 456.3L667.47 474.55M623.95 463.53L663.15 483.51M620.15 470.61L658.44 492.27M616.04 477.51L670.32 511.42M611.64 484.22L647.9 509.14M606.95 490.73L642.09 517.21M601.98 497.04L635.93 525.03M596.74 503.12L644.3 545.94M591.24 508.97L622.62 539.81M585.49 514.57L615.5 546.75M579.5 519.91L608.07 553.37M573.28 524.99L612.68 575.43M566.85 529.8L592.4 565.62M560.21 534.32L584.18 571.22M553.39 538.54L575.72 576.45M546.38 542.46L576.43 598.97M539.21 546.08L558.16 585.79M531.89 549.37L549.09 589.88M524.44 552.35L539.85 593.56M516.86 554.99L536.64 615.86M509.17 557.31L520.93 599.71M501.39 559.28L511.29 602.16M493.53 560.92L501.55 604.18M485.61 562.21L494.51 625.59M477.64 563.15L481.85 606.95M469.63 563.75L471.93 607.69M461.61 563.99L461.99 607.99M453.58 563.89L451.34 627.85M445.56 563.43L442.11 607.3M437.58 562.63L432.21 606.3M429.63 561.48L422.37 604.87M421.74 559.98L408.44 622.58M413.93 558.14L402.91 600.74M406.2 555.96L393.34 598.04M398.58 553.45L383.89 594.92M391.07 550.6L367.1 609.94M383.7 547.43L365.45 587.47M376.47 543.95L356.49 583.15M369.39 540.15L347.73 578.44M362.49 536.04L328.58 590.32M355.78 531.64L330.86 567.9M349.27 526.95L322.79 562.09M342.96 521.98L314.97 555.93M336.88 516.74L294.06 564.3M331.03 511.24L300.19 542.62M325.43 505.49L293.25 535.5M320.09 499.5L286.63 528.07M315.01 493.28L264.57 532.68M310.2 486.85L274.38 512.4M305.68 480.21L268.78 504.18M301.46 473.39L263.55 495.72M297.54 466.38L241.03 496.43M293.92 459.21L254.21 478.16M290.63 451.89L250.12 469.09"/><path class="eng__rule eng__ink" d="M694.92 465.51A250 250 0 0 1 225.08 465.51L290.86 441.56A180 180 0 0 0 629.14 441.56Z"/><g clip-path="url(#esym-st)"><path class="eng__fine" d="M405 606H515M405 612H515M405 618H515M405 624H515M405 630H515M405 636H515M405 642H515M405 648H515M405 654H515M405 660H515M405 666H515M405 672H515M405 678H515M405 684H515M405 690H515M405 696H515M405 702H515M405 708H515M405 714H515M405 720H515M405 726H515M405 732H515M405 738H515M405 744H515M405 750H515M405 756H515M405 762H515M405 768H515M405 774H515M405 780H515M405 786H515M405 792H515M405 798H515M405 804H515M405 810H515M405 816H515M405 822H515M405 828H515M405 834H515M405 840H515M405 846H515M405 852H515M405 858H515M405 864H515M405 870H515M405 876H515M405 882H515M405 888H515M405 894H515M405 900H515M405 906H515M405 912H515M405 918H515M405 924H515M405 930H515M405 936H515M405 942H515M405 948H515M405 954H515M405 960H515M405 966H515M405 972H515M405 978H515M405 984H515M405 990H515M405 996H515M405 1002H515M405 1008H515M405 1014H515M405 1020H515M405 1026H515M405 1032H515"/></g><path class="eng__rule eng__ink" d="M415 600L505 600L486 982Q460 1034 434 982Z"/><path class="eng__fine" d="M460 614V994" stroke-dasharray="6 6"/><path class="eng__lead" d="M539.43 317.94L650 180H790M598.2 544.7L630 605H790M501 860H790"/><circle class="eng__dot" cx="539.43" cy="317.94" r="4"/><circle class="eng__dot" cx="598.2" cy="544.7" r="4"/><circle class="eng__dot" cx="501" cy="860" r="4"/></svg><span class="eng-sym__lab" style="top:5.39%;left:98.44%">Esfera</span><span class="eng-sym__lab" style="top:51.19%;left:98.44%">Taça</span><span class="eng-sym__lab" style="top:78.66%;left:98.44%">Haste</span></div>
 </div>
-      <figcaption class="figcap"><span class="fig">Fig. 2</span>Radiografia de prótese reversa do ombro. Imagem ilustrativa.</figcaption>
+      <figcaption class="figcap"><span class="fig">Fig. 3</span>Radiografia de prótese reversa do ombro. Imagem ilustrativa.</figcaption>
     </figure>
   </div>
 </section>
@@ -279,6 +644,7 @@
       <details><summary>Toda lesão do manguito precisa de cirurgia?<i aria-hidden="true"></i></summary><p>Não. Muitas lesões, principalmente as parciais e as degenerativas, melhoram com fisioterapia e medicação. A cirurgia é discutida quando há rotura completa em pessoas ativas, perda de força ou quando o tratamento clínico não resolve.</p></details>
       <details><summary>A artroscopia do ombro é uma cirurgia grande?<i aria-hidden="true"></i></summary><p>É feita por pequenas incisões, com uma câmera. O tempo de recuperação depende do que é reparado: um reparo de tendão exige meses de reabilitação para a cicatrização.</p></details>
       <details><summary>Dormir sobre o ombro piora a dor?<i aria-hidden="true"></i></summary><p>Em muitas lesões do manguito e na bursite, sim. Vale apoiar o braço num travesseiro e evitar deitar sobre o lado dolorido até a avaliação.</p></details>
+      <details><summary>Posso continuar treinando com dor no ombro?<i aria-hidden="true"></i></summary><p>Depende da causa. Em geral, vale reduzir os movimentos que provocam a dor até a avaliação. Parar tudo nem sempre é necessário; ajustar carga e técnica costuma ser parte do tratamento.</p></details>
       <details><summary>Que exames devo levar?<i aria-hidden="true"></i></summary><p>Leve o que tiver: radiografias, ultrassom ou ressonância, com os laudos. Se não tiver nenhum, o Dr. Flávio indica o exame necessário na consulta.</p></details>
     </div>
   </div>
@@ -302,8 +668,13 @@
     <ul class="outras__list">
       <li><a href="/ombro/" aria-current="page"><b>Ombro</b><span>Dor ao levantar o braço ou ao dormir sobre o lado</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a href="/cotovelo/"><b>Cotovelo</b><span>Dor ao segurar a raquete, carregar peso ou estender o braço</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/joelho/"><b>Joelho</b><span>Dor ao subir escada, agachar ou girar o corpo</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/quadril/"><b>Quadril</b><span>Dor na virilha ou na lateral do quadril ao caminhar</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/coluna/"><b>Coluna</b><span>Dor nas costas ou que desce para a perna</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/mao-e-punho/"><b>Mão e punho</b><span>Mão que formiga à noite ou dedo que trava ao dobrar</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a href="/tornozelo-e-pe/"><b>Tornozelo e pé</b><span>Tornozelo que vira com facilidade</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       <li><a href="/esporte/"><b>Esporte</b><span>Dor ou lesão no esporte</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="/tratamentos/"><b>Tratamentos</b><span>Do cuidado sem cirurgia ao procedimento, quando indicado</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
     <a class="link outras__dr" href="/dr-flavio-toledo/">Conheça o Dr. Flávio<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
@@ -341,12 +712,12 @@
         <span class="brand__rule" aria-hidden="true"></span>
         <span class="brand__txt"><span class="brand__name"><i>Dr.</i> Flávio Toledo</span><span class="brand__desc">Ortopedia e Traumatologia</span></span>
       </a>
-      <p class="foot__lede">Ombro, cotovelo, tornozelo e pé, e lesões do esporte. Consultórios em Alphaville, nos Jardins e na Vila Clementino.</p>
+      <p class="foot__lede">Ortopedia com foco no ombro; atende também cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, e lesões do esporte. Consultórios em Alphaville, nos Jardins e na Vila Clementino.</p>
       <p class="foot__reg">Dr. Flávio Pinto de Toledo<br>CRM-SP 81.621 · RQE 63344<br>Título de especialista SBOT nº 6804</p>
     </div>
-    <nav class="foot__col" aria-label="Tratamentos">
-      <h2>Tratamentos</h2>
-      <ul><li><a href="/ombro/">Ombro</a></li><li><a href="/cotovelo/">Cotovelo</a></li><li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li><li><a href="/esporte/">Esporte</a></li></ul>
+    <nav class="foot__col foot__col--regioes" aria-label="Regiões e tratamentos">
+      <h2>Regiões</h2>
+      <ul><li><a href="/ombro/" aria-current="page">Ombro</a></li><li><a href="/cotovelo/">Cotovelo</a></li><li><a href="/joelho/">Joelho</a></li><li><a href="/quadril/">Quadril</a></li><li><a href="/coluna/">Coluna</a></li><li><a href="/mao-e-punho/">Mão e punho</a></li><li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li><li class="foot__sep"><a href="/tratamentos/">Tratamentos</a></li><li><a href="/esporte/">Esporte</a></li></ul>
     </nav>
     <nav class="foot__col" aria-label="Site">
       <h2>Site</h2>
@@ -386,11 +757,11 @@
   </div>
 </dialog>
 
-<script src="/assets/js/main.js?v=0hu.gq" defer></script>
-<script src="/assets/js/regiao.js?v=0hv.gq" defer></script>
+<script src="/assets/js/main.js?v=jrj.pe" defer></script>
+<script src="/assets/js/regiao.js?v=a8u.2s" defer></script>
 <script src="/assets/js/onde-doi.js?v=qao.kr" defer></script>
-<script src="/assets/js/quiz.js?v=ap.ksm" defer></script>
-<script src="/assets/js/esporte-abas.js?v=ht.gqr" defer></script>
+<script src="/assets/js/quiz.js?v=rx.9fi" defer></script>
+<script src="/assets/js/esporte-abas.js?v=aj.49s" defer></script>
 <script src="/assets/js/premium.js?v=0hv.gq" defer></script>
 </body>
 </html>

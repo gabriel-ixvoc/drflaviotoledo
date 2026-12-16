@@ -23,6 +23,13 @@
         light(['ombro']) acende as regiões passadas.
    FT.refreshBook()                  -> void             refaz a observação dos controles de agendar
         (chame depois de montar ou mostrar por JS um [data-book], o questionário etc.).
+   FT.mount(el)                      -> Promise          monta já um [data-module] (sem esperar a rolagem)
+
+   Módulos sob demanda (3D e outros): <div data-module="knee3d" data-module-src="/assets/js/knee3d.js?v={{v:assets/js/knee3d.js}}"
+        data-module-css="/assets/css/knee3d.css?v={{v:assets/css/knee3d.css}}"> (o CSS é opcional). Perto da tela o main.js
+        carrega o CSS, faz import(src) e chama export default(el). data-module-state: loading | ready | error | missing.
+   window.COE = window.Pastore = { reduceMotion(), loadScript(src), loadCss(href), loadGsap() }  (shim dos módulos)
+   html.reduce                       classe presente enquanto o sistema pede movimento reduzido
 */
 (function () {
   'use strict';
@@ -195,7 +202,7 @@
   }
 
   /* ---------- mapa do corpo ---------- */
-  var LABELS = { ombro: 'Ombro', cotovelo: 'Cotovelo', punho: 'Punho e mão', coluna: 'Coluna', quadril: 'Quadril', joelho: 'Joelho', tornozelo: 'Tornozelo e pé' };
+  var LABELS = { ombro: 'Ombro', cotovelo: 'Cotovelo', punho: 'Mão e punho', coluna: 'Coluna', quadril: 'Quadril', joelho: 'Joelho', tornozelo: 'Tornozelo e pé' };
   var J = { shL: [328, 322], shR: [696, 322], elL: [250, 576], elR: [774, 576], wrL: [176, 798], wrR: [848, 798], sp: [512, 666], hipL: [420, 804], hipR: [604, 804], knL: [425, 1086], knR: [599, 1086], anL: [414, 1390], anR: [610, 1390] };
   /* mesma ordem das abas do "Onde dói" (é a ordem de Tab no mapa) */
   var REG_NODES = { ombro: ['shL', 'shR'], cotovelo: ['elL', 'elR'], punho: ['wrL', 'wrR'], coluna: ['sp'], quadril: ['hipL', 'hipR'], joelho: ['knL', 'knR'], tornozelo: ['anL', 'anR'] };
@@ -281,5 +288,117 @@
   lastHdr = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
   refreshBook();
 
-  window.FT = { $: $, $$: $$, reduce: reduce, wa: wa, openSheet: openSheet, tabs: tabs, buildBodymap: buildBodymap, refreshBook: refreshBook };
+  /* ---------- grupo "Regiões" do cabeçalho (disclosure) ----------
+     Botão com aria-expanded; abre e fecha no clique, Enter e Espaço. Seta para baixo abre e foca o 1º link;
+     setas, Home e End andam pela lista. Esc fecha e devolve o foco ao botão; clique fora ou foco fora fecha. */
+  $$('[data-regioes]').forEach(function (g) {
+    var b = $('.hdr__grupo-btn', g), links = $$('.hdr__grupo-lista a', g);
+    if (!b) return;
+    function isOpen() { return g.classList.contains('is-open'); }
+    function set(open, focusBtn) {
+      g.classList.toggle('is-open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && focusBtn) b.focus({ preventScroll: true });
+    }
+    b.addEventListener('click', function () { set(!isOpen()); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' && links.length) { e.preventDefault(); set(true); links[0].focus(); }
+    });
+    links.forEach(function (a, i) {
+      a.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowDown') n = (i + 1) % links.length;
+        else if (e.key === 'ArrowUp') n = (i - 1 + links.length) % links.length;
+        else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = links.length - 1;
+        if (n !== null) { e.preventDefault(); links[n].focus(); }
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) set(false, g.contains(document.activeElement) || document.activeElement === document.body);
+    });
+    document.addEventListener('click', function (e) { if (isOpen() && !g.contains(e.target)) set(false); });
+    g.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !g.contains(e.relatedTarget)) set(false); });
+    window.addEventListener('pageswap', function () { set(false); });
+  });
+
+  /* ---------- movimento reduzido: classe html.reduce, que acompanha a preferência do sistema ---------- */
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function reduceMotion() { return mqReduce.matches; }
+  function syncReduce() { root.classList.toggle('reduce', mqReduce.matches); }
+  syncReduce();
+  if (mqReduce.addEventListener) mqReduce.addEventListener('change', syncReduce); else if (mqReduce.addListener) mqReduce.addListener(syncReduce);
+
+  /* ---------- carregadores (CSS, script clássico, GSAP) e o shim dos módulos 3D ----------
+     Os módulos vieram de outros sites e leem window.COE / window.Pastore (reduceMotion, loadScript, loadCss, loadGsap).
+     O GSAP não está no layout: só baixa por COE.loadGsap(). */
+  var absUrl = function (u) { return new URL(u, location.href).href; };
+  var cssDone = {}, jsDone = {};
+  function loadCss(href) {
+    if (!href) return Promise.resolve();
+    var key = absUrl(href);
+    if (cssDone[key]) return cssDone[key];
+    cssDone[key] = new Promise(function (ok) {
+      var has = $$('link[rel="stylesheet"]').some(function (l) { return l.href === key; });
+      if (has) { ok(); return; }
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = href; l.onload = ok; l.onerror = ok;
+      document.head.appendChild(l);
+    });
+    return cssDone[key];
+  }
+  function loadScript(src) {
+    var key = absUrl(src);
+    if (jsDone[key]) return jsDone[key];
+    jsDone[key] = new Promise(function (ok, fail) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = ok; s.onerror = function () { delete jsDone[key]; fail(new Error('falhou ao carregar ' + src)); };
+      document.head.appendChild(s);
+    });
+    return jsDone[key];
+  }
+  function loadGsap() {
+    return loadScript('/assets/vendor/gsap.min.js?v=3.12.7').then(function () { return loadScript('/assets/vendor/ScrollTrigger.min.js?v=3.12.7'); }).then(function () {
+      if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+      return window.gsap;
+    });
+  }
+  var shim = Object.freeze({ reduceMotion: reduceMotion, loadScript: loadScript, loadCss: loadCss, loadGsap: loadGsap });
+  window.COE = shim; window.Pastore = shim;
+
+  /* ---------- módulos sob demanda: <div data-module="x" data-module-src="/assets/js/x.js?v=…" [data-module-css="…"]>
+     Perto da tela: loadCss(css), import(src) e default(el), num momento ocioso. Estado em data-module-state:
+     loading | ready | error | missing. Os 3D (HEAVY) montam a 250 px da tela; os outros, a 600 px; sem IntersectionObserver,
+     montam na hora. Os erros "sem WebGL" e "economia de dados" são esperados (fica a gravura) e não vão ao console. */
+  var dynImport = null;
+  try { dynImport = new Function('u', 'return import(u)'); } catch (err) { dynImport = null; }   // navegador sem import(): fica a alternativa estática
+  var idle = function (fn) { if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 600 }); else setTimeout(fn, 60); };
+  var HEAVY = ['shoulder3d', 'knee3d', 'hip3d', 'spine3d', 'mao3d'];
+  function mount(m) {
+    if (!m || m.dataset.moduleState) return Promise.resolve();
+    var src = m.dataset.moduleSrc;
+    if (!src || !dynImport) { m.dataset.moduleState = 'missing'; return Promise.resolve(); }
+    m.dataset.moduleState = 'loading';
+    return loadCss(m.dataset.moduleCss)
+      .then(function () { return dynImport(absUrl(src)); })
+      .then(function (mod) { return new Promise(function (ok) { idle(ok); }).then(function () { return mod.default(m); }); })
+      .then(function () { m.dataset.moduleState = 'ready'; refreshBook(); })
+      .catch(function (err) {
+        m.dataset.moduleState = 'error';
+        if (!/sem WebGL|economia de dados/.test(err && err.message)) console.warn('[módulo ' + m.dataset.module + ']', err);
+      });
+  }
+  var mods = $$('[data-module]');
+  if (mods.length) {
+    if ('IntersectionObserver' in window) {
+      var watch = function (margin) {
+        return new IntersectionObserver(function (es, obs) {
+          es.forEach(function (e) { if (e.isIntersecting) { obs.unobserve(e.target); mount(e.target); } });
+        }, { rootMargin: margin + ' 0px' });
+      };
+      var near = watch('600px'), close = watch('250px');
+      mods.forEach(function (m) { (HEAVY.indexOf(m.dataset.module) > -1 ? close : near).observe(m); });
+    } else mods.forEach(mount);
+  }
+
+  window.FT = { $: $, $$: $$, reduce: reduce, wa: wa, openSheet: openSheet, tabs: tabs, buildBodymap: buildBodymap, refreshBook: refreshBook, mount: mount };
 })();

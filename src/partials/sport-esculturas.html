@@ -1,0 +1,180 @@
+<!-- Esculturas do esporte (só em /esporte/). 8 painéis no HTML: sem JS, todos aparecem em sequência;
+     com JS, esporte-abas.js (o mesmo do sport-picker da home, pelo [data-sport]) mostra só o escolhido e grava ?esporte=<slug>
+     (tenis, beach, golfe, corrida, ciclismo, musculacao, futebol, natacao). Ids esc-t-* e esc-p-* (o sport-picker usa sp-t-*/sp-p-*).
+     Imagens em assets/img/esportes (fonte: esculturas do site da clínica, recoloridas: equipamento em titânio, contraluz azul);
+     o fundo preto some com mix-blend-mode: lighten (esporte.css). Pinos em % da imagem (1080 x 1350); lado do rótulo:
+     r direita, l esquerda, u acima, d abaixo, vazio = só o ponto. Estilo em esporte.css. Conteúdo educativo. -->
+<div class="esc" data-sport>
+  <script>(function(b){try{var q=new URLSearchParams(location.search).get('esporte');if(q)b.setAttribute('data-want',q)}catch(e){}})(document.currentScript.parentNode)</script>
+  <div class="esc__tabs" role="tablist" aria-label="Esportes">
+    <button type="button" role="tab" id="esc-t-tenis" aria-controls="esc-p-tenis" aria-selected="true" data-slug="tenis">Tênis</button>
+    <button type="button" role="tab" id="esc-t-beach" aria-controls="esc-p-beach" aria-selected="false" tabindex="-1" data-slug="beach">Beach tennis</button>
+    <button type="button" role="tab" id="esc-t-golfe" aria-controls="esc-p-golfe" aria-selected="false" tabindex="-1" data-slug="golfe">Golfe</button>
+    <button type="button" role="tab" id="esc-t-corrida" aria-controls="esc-p-corrida" aria-selected="false" tabindex="-1" data-slug="corrida">Corrida</button>
+    <button type="button" role="tab" id="esc-t-ciclismo" aria-controls="esc-p-ciclismo" aria-selected="false" tabindex="-1" data-slug="ciclismo">Ciclismo</button>
+    <button type="button" role="tab" id="esc-t-musculacao" aria-controls="esc-p-musculacao" aria-selected="false" tabindex="-1" data-slug="musculacao">Musculação</button>
+    <button type="button" role="tab" id="esc-t-futebol" aria-controls="esc-p-futebol" aria-selected="false" tabindex="-1" data-slug="futebol">Futebol</button>
+    <button type="button" role="tab" id="esc-t-natacao" aria-controls="esc-p-natacao" aria-selected="false" tabindex="-1" data-slug="natacao">Natação</button>
+  </div>
+  <div class="esc__panels">
+    <div class="esc__panel" role="tabpanel" id="esc-p-tenis" aria-labelledby="esc-t-tenis" data-panel="tenis">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-tenis-820.webp" srcset="/assets/img/esportes/esporte-tenis-540.webp 540w, /assets/img/esportes/esporte-tenis-820.webp 820w, /assets/img/esportes/esporte-tenis-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um tenista no instante do saque">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:39%;top:29%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--u">Punho</b></span><span class="sp-pin" style="left:42%;top:35.5%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--l">Cotovelo</b></span><span class="sp-pin" style="left:46%;top:45%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--r">Ombro</b></span><span class="sp-pin" style="left:43%;top:87%;--i:3"><i></i><b class="sp-pin__t sp-pin__t--r">Tornozelo</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Tênis</h3>
+        <p class="esc__lede">Saque e golpes acima da cabeça exigem muito do ombro; o backhand, do cotovelo e do punho. As mudanças de direção pesam no joelho e no tornozelo.</p>
+        <ul class="esc__lista">
+          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>tendinite do manguito rotador, dor no saque</span></a></li>
+          <li><a href="/cotovelo/#epicondilite"><strong>Cotovelo</strong><span>epicondilite lateral, o “cotovelo de tenista”</span></a></li>
+          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>tendinites e sobrecarga</span></a></li>
+          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse nas mudanças de direção</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico tênis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-beach" aria-labelledby="esc-t-beach" data-panel="beach">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-beach-820.webp" srcset="/assets/img/esportes/esporte-beach-540.webp 540w, /assets/img/esportes/esporte-beach-820.webp 820w, /assets/img/esportes/esporte-beach-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um jogador de beach tennis num smash, com os joelhos flexionados na areia">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:40%;top:36%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Cotovelo</b></span><span class="sp-pin" style="left:43.5%;top:44.5%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--r">Ombro</b></span><span class="sp-pin" style="left:31.5%;top:64%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--l">Joelho</b></span><span class="sp-pin" style="left:52%;top:72.5%;--i:3"><i></i></span><span class="sp-pin" style="left:43.5%;top:87.5%;--i:4"><i></i><b class="sp-pin__t sp-pin__t--r">Tornozelo</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Beach tennis</h3>
+        <p class="esc__lede">Muito tempo com os joelhos flexionados na areia e muitos golpes acima da cabeça. Ombro, cotovelo e joelho concentram as queixas.</p>
+        <ul class="esc__lista">
+          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>sobrecarga nos golpes por cima da cabeça</span></a></li>
+          <li><a href="/cotovelo/#epicondilite"><strong>Cotovelo</strong><span>epicondilite pela raquete rígida</span></a></li>
+          <li><a href="/joelho/#tendinite-patelar"><strong>Joelho</strong><span>dor na frente do joelho, tendinite patelar</span></a></li>
+          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse na areia fofa</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-golfe" aria-labelledby="esc-t-golfe" data-panel="golfe">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-golfe-820.webp" srcset="/assets/img/esportes/esporte-golfe-540.webp 540w, /assets/img/esportes/esporte-golfe-820.webp 820w, /assets/img/esportes/esporte-golfe-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um golfista no topo do backswing">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:30.5%;top:16%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Punho</b></span><span class="sp-pin" style="left:47%;top:30.5%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--r">Cotovelo</b></span><span class="sp-pin" style="left:32%;top:35%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--l">Ombro</b></span><span class="sp-pin" style="left:39%;top:50%;--i:3"><i></i><b class="sp-pin__t sp-pin__t--r">Coluna lombar</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Golfe</h3>
+        <p class="esc__lede">O giro do tronco no swing carrega a coluna lombar; o impacto da tacada passa pelos cotovelos e punhos. O ombro da frente trabalha no limite do movimento.</p>
+        <ul class="esc__lista">
+          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor pela rotação repetida do tronco</span></a></li>
+          <li><a href="/cotovelo/#golfista"><strong>Cotovelo</strong><span>epicondilite medial, o “cotovelo de golfista”</span></a></li>
+          <li><a href="/ombro/"><strong>Ombro</strong><span>dor no topo do swing</span></a></li>
+          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>tendinites pelo impacto no chão</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico golfe e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-corrida" aria-labelledby="esc-t-corrida" data-panel="corrida">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-corrida-820.webp" srcset="/assets/img/esportes/esporte-corrida-540.webp 540w, /assets/img/esportes/esporte-corrida-820.webp 820w, /assets/img/esportes/esporte-corrida-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um corredor em plena passada">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:48%;top:58%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Quadril</b></span><span class="sp-pin" style="left:67.5%;top:69%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--r">Joelho</b></span><span class="sp-pin" style="left:78%;top:85%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--l">Tornozelo</b></span><span class="sp-pin" style="left:87%;top:88%;--i:3"><i></i><b class="sp-pin__t sp-pin__t--d">Pé</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Corrida</h3>
+        <p class="esc__lede">São milhares de impactos por treino. Joelho, tornozelo e pé recebem a carga, principalmente quando o volume sobe rápido.</p>
+        <ul class="esc__lista">
+          <li><a href="/joelho/#patelofemoral"><strong>Joelho</strong><span>dor na frente do joelho, trato iliotibial</span></a></li>
+          <li><a href="/tornozelo-e-pe/#aquiles"><strong>Tornozelo</strong><span>tendinite do Aquiles</span></a></li>
+          <li><a href="/tornozelo-e-pe/#fascite"><strong>Pé</strong><span>fascite plantar, fratura por estresse</span></a></li>
+          <li><a href="/quadril/#bursite"><strong>Quadril</strong><span>tendinites e bursite lateral</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico corrida e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-ciclismo" aria-labelledby="esc-t-ciclismo" data-panel="ciclismo">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-ciclismo-820.webp" srcset="/assets/img/esportes/esporte-ciclismo-540.webp 540w, /assets/img/esportes/esporte-ciclismo-820.webp 820w, /assets/img/esportes/esporte-ciclismo-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um ciclista pedalando numa bicicleta de estrada">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:61%;top:35.5%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Coluna cervical</b></span><span class="sp-pin" style="left:32.5%;top:44.5%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--d">Coluna lombar</b></span><span class="sp-pin" style="left:55.5%;top:51%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--r">Joelho</b></span><span class="sp-pin" style="left:77%;top:55%;--i:3"><i></i><b class="sp-pin__t sp-pin__t--d">Punho</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Ciclismo</h3>
+        <p class="esc__lede">Horas na mesma posição: o joelho repete o mesmo arco milhares de vezes e a lombar, a nuca e os punhos sustentam o tronco inclinado.</p>
+        <ul class="esc__lista">
+          <li><a href="/joelho/"><strong>Joelho</strong><span>dor por ajuste de selim e de pedal</span></a></li>
+          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor pela postura inclinada</span></a></li>
+          <li><a href="/coluna/#cervical"><strong>Coluna cervical</strong><span>tensão na nuca</span></a></li>
+          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>formigamento pelo apoio no guidão</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico ciclismo e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-musculacao" aria-labelledby="esc-t-musculacao" data-panel="musculacao">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-musculacao-820.webp" srcset="/assets/img/esportes/esporte-musculacao-540.webp 540w, /assets/img/esportes/esporte-musculacao-820.webp 820w, /assets/img/esportes/esporte-musculacao-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um atleta agachado com uma barra nas costas">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:40%;top:51%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Ombro</b></span><span class="sp-pin" style="left:65%;top:51%;--i:1"><i></i></span><span class="sp-pin" style="left:52%;top:64%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--r">Coluna lombar</b></span><span class="sp-pin" style="left:38%;top:77%;--i:3"><i></i><b class="sp-pin__t sp-pin__t--l">Joelho</b></span><span class="sp-pin" style="left:66.5%;top:76.5%;--i:4"><i></i></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Musculação</h3>
+        <p class="esc__lede">Carga alta com técnica cansada é a combinação mais comum nas queixas. Ombro, cotovelo, lombar e joelho são os pontos que mais aparecem.</p>
+        <ul class="esc__lista">
+          <li><a href="/ombro/#instabilidade"><strong>Ombro</strong><span>tendinite e instabilidade em supino e desenvolvimento</span></a></li>
+          <li><a href="/cotovelo/"><strong>Cotovelo</strong><span>tendinites por excesso de rosca e tríceps</span></a></li>
+          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor no agachamento e no levantamento terra</span></a></li>
+          <li><a href="/joelho/#patelofemoral"><strong>Joelho</strong><span>dor na frente do joelho</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico musculação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-futebol" aria-labelledby="esc-t-futebol" data-panel="futebol">
+      <figure class="esc__stage">
+        <div class="esc__frame">
+          <img class="esc__img" src="/assets/img/esportes/esporte-futebol-820.webp" srcset="/assets/img/esportes/esporte-futebol-540.webp 540w, /assets/img/esportes/esporte-futebol-820.webp 820w, /assets/img/esportes/esporte-futebol-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um jogador de futebol chutando a bola">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:48%;top:55.5%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--l">Quadril</b></span><span class="sp-pin" style="left:41.5%;top:70%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--l">Joelho</b></span><span class="sp-pin" style="left:38%;top:86.5%;--i:2"><i></i><b class="sp-pin__t sp-pin__t--l">Tornozelo</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Futebol</h3>
+        <p class="esc__lede">Arrancadas, chutes, giros e contato. Coxa, joelho e tornozelo concentram a maior parte das lesões, e a virilha também sofre.</p>
+        <ul class="esc__lista">
+          <li><a href="/joelho/#lca"><strong>Joelho</strong><span>lesões de ligamento e de menisco</span></a></li>
+          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse</span></a></li>
+          <li><a href="/quadril/#pubalgia"><strong>Quadril</strong><span>pubalgia e dor na virilha</span></a></li>
+          <li><strong>Coxa</strong><span>distensão muscular</span></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico futebol e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+    <div class="esc__panel" role="tabpanel" id="esc-p-natacao" aria-labelledby="esc-t-natacao" data-panel="natacao">
+      <figure class="esc__stage">
+        <div class="esc__frame" style="--zoom:1.12">
+          <img class="esc__img" src="/assets/img/esportes/esporte-natacao-820.webp" srcset="/assets/img/esportes/esporte-natacao-540.webp 540w, /assets/img/esportes/esporte-natacao-820.webp 820w, /assets/img/esportes/esporte-natacao-1080.webp 1080w" sizes="(min-width: 900px) 420px, (min-width: 600px) 380px, 80vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Escultura de um nadador de crawl na horizontal">
+          <div class="esc__pins" aria-hidden="true"><span class="sp-pin" style="left:54.5%;top:54%;--i:0"><i></i><b class="sp-pin__t sp-pin__t--d">Ombro</b></span><span class="sp-pin" style="left:63%;top:50.5%;--i:1"><i></i><b class="sp-pin__t sp-pin__t--u">Coluna cervical</b></span></div>
+        </div>
+      </figure>
+      <div class="esc__txt">
+        <h3 class="esc__nome">Natação</h3>
+        <p class="esc__lede">Cada braçada leva o ombro ao limite do movimento, e são milhares por treino. No nado peito, o joelho também trabalha bastante.</p>
+        <ul class="esc__lista">
+          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>o chamado “ombro do nadador”</span></a></li>
+          <li><a href="/coluna/#cervical"><strong>Coluna cervical</strong><span>tensão pela respiração lateral</span></a></li>
+          <li><a href="/joelho/"><strong>Joelho</strong><span>dor medial no nado peito</span></a></li>
+        </ul>
+        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico natação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
+        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,512 @@
+/* Quadril 3D em ônix (irmão do knee3d.css; mesma linguagem, classes próprias). Usa só os papéis de cor do capítulo (--fg, --fg-2, --heading, --accent,
+   --line, --line-strong, --focus) e os tokens de material (--brass, --mint, --champagne, --night). */
+
+.module-slot.hip3d {
+  display: grid; gap: clamp(1.5rem, 1rem + 2vw, 2.75rem); grid-template-columns: minmax(0, 1fr);
+  padding: 0; border: 0; place-items: stretch; text-align: left; color: var(--fg);
+  grid-template-areas: "stage" "gonio" "side";
+}
+@media (min-width: 1000px) {
+  .module-slot.hip3d { grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); grid-template-areas: "stage side" "gonio side"; column-gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: start; }
+}
+.hip3d__stage { grid-area: stage; margin: 0; min-width: 0; }
+.hip3d__gonio { grid-area: gonio; }
+.hip3d__side { grid-area: side; display: grid; gap: 1.5rem; min-width: 0; }
+@media (min-width: 1000px) { .hip3d__side { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+
+/* ---------- Vitrine: caixa escura com luz de baixo, como o balcão de ônix ---------- */
+.hip3d__viewport {
+  position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 12 / 13; border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 46% at 50% 108%, rgba(79,131,174, .30), transparent 70%),
+    radial-gradient(48% 40% at 50% 46%, rgba(220,232,242, .07), transparent 72%),
+    radial-gradient(90% 70% at 15% 0%, rgba(141,180,214, .06), transparent 60%),
+    linear-gradient(180deg, rgba(15,36,54, .55), rgba(7,18,29, .85));
+  box-shadow: inset 0 0 0 1px rgba(213,222,230, .16), inset 0 -60px 80px -60px rgba(79,131,174, .25), 0 40px 80px -50px rgba(0, 0, 0, .9);
+  outline: none;
+}
+@media (max-width: 699px) { .hip3d__viewport { aspect-ratio: 10 / 13; } .hip3d__tools { top: 18px; left: 18px; right: 18px; justify-content: space-between; } .hip3d__views button, .hip3d__reset { min-height: 44px; padding: .3rem .8rem; font-size: .9375rem; } }
+/* filete de titânio por dentro, com cantos marcados */
+.hip3d__viewport::before, .hip3d__viewport::after { content: ""; position: absolute; inset: 12px; pointer-events: none; z-index: 3; border-radius: 6px; }
+.hip3d__viewport::before { border: 1px solid rgba(183,191,196, .28); }
+.hip3d__viewport::after {
+  inset: 7px;
+  background:
+    linear-gradient(var(--brass), var(--brass)) 0 0 / 22px 1px, linear-gradient(var(--brass), var(--brass)) 0 0 / 1px 22px,
+    linear-gradient(var(--brass), var(--brass)) 100% 0 / 22px 1px, linear-gradient(var(--brass), var(--brass)) 100% 0 / 1px 22px,
+    linear-gradient(var(--brass), var(--brass)) 0 100% / 22px 1px, linear-gradient(var(--brass), var(--brass)) 0 100% / 1px 22px,
+    linear-gradient(var(--brass), var(--brass)) 100% 100% / 22px 1px, linear-gradient(var(--brass), var(--brass)) 100% 100% / 1px 22px;
+  background-repeat: no-repeat; opacity: .85;
+}
+.hip3d__viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-cor), 0 40px 80px -50px rgba(0, 0, 0, .9); }
+.hip3d__viewport.is-exploring::before { border-color: var(--mint); box-shadow: 0 0 0 1px rgba(141,180,214, .25), inset 0 0 40px -10px rgba(141,180,214, .25); }
+
+.hip3d__still, .hip3d__still img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hip3d__still img { object-fit: contain; }
+.hip3d__canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; z-index: 1; touch-action: pan-y; }
+.hip3d[data-h-mode="3d"] .hip3d__still, .hip3d[data-h-mode="3d"] .hip3d__spins { opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s; }
+.hip3d:not([data-h-mode="3d"]) .hip3d__canvas { display: none; }
+
+/* Pinos da gravura estática (sem 3D) */
+.hip3d__spins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hip3d__spin {
+  position: absolute; display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  font: italic 400 .9375rem/1 var(--serif); color: var(--champagne); background: rgba(11,27,42, .72); border: 1px solid rgba(183,191,196, .8);
+  transition: background-color .3s, color .3s, transform .3s var(--ease-out), opacity .3s;
+  opacity: 0; /* os números aparecem quando a pessoa percorre a lista ou passa sobre a gravura */
+}
+.hip3d:has(.hip3d__list:hover) .hip3d__spin, .hip3d:has(.hip3d__list:focus-within) .hip3d__spin, .hip3d__viewport:hover .hip3d__spin { opacity: .95; }
+
+/* ---------- Sobreposição do 3D: pinos, linha de chamada e rótulo de atlas ---------- */
+.hip3d__overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hip3d__leader { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .4s; }
+.hip3d__leader polyline { fill: none; stroke: var(--brass); stroke-width: 1; }
+.hip3d__leader circle { fill: var(--mint); stroke: var(--night); stroke-width: 1.5; }
+.hip3d__overlay.has-label .hip3d__leader, .hip3d__overlay.has-label .hip3d__label { opacity: 1; }
+.hip3d__label {
+  position: absolute; left: 0; top: 0; margin: 0; padding: .45rem .8rem .5rem; max-width: min(15rem, 60%);
+  font: 400 1.06rem/1.25 var(--serif); color: var(--on-dark-h); width: max-content; white-space: normal; text-wrap: balance; /* nome longo quebra dentro da caixa (o JS mede depois de escrever) */
+  background: linear-gradient(180deg, rgba(15,36,54, .86), rgba(11,27,42, .9)); border: 1px solid rgba(183,191,196, .55); border-radius: 3px;
+  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, .9); opacity: 0; transition: opacity .4s;
+}
+.hip3d__label-fig { font-style: italic; color: var(--brass-2); }
+.hip3d__label-name { font-style: italic; }
+.hip3d__pins { position: absolute; inset: 0; }
+.hip3d__pin {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .4rem; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 0;
+  justify-content: center; border: 0; background: none; cursor: pointer; color: var(--champagne); will-change: transform;
+}
+.hip3d__pin span {
+  display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
+  font: italic 400 .9375rem/1 var(--serif); background: rgba(11,27,42, .7); border: 1px solid rgba(183,191,196, .75);
+  transition: background-color .3s, color .3s, transform .35s var(--ease-out), opacity .3s;
+}
+.hip3d__pin em {
+  position: absolute; left: 28px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: italic 400 .95rem/1 var(--serif); color: var(--on-dark-h);
+  padding: .3rem .55rem; background: rgba(11,27,42, .82); border: 1px solid rgba(183,191,196, .45); border-radius: 3px; opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.hip3d__pin { transition: opacity var(--dur-m) var(--ease); }
+.hip3d__pin.is-muted { opacity: 0; pointer-events: none; }
+.hip3d__pin:hover span, .hip3d__pin.is-hover span { background: var(--mint); color: var(--night); border-color: var(--mint); transform: scale(1.12); }
+.hip3d__pin:hover em, .hip3d__pin.is-hover em { opacity: 1; }
+.hip3d__pin.is-selected { pointer-events: none; }
+.hip3d__pin { pointer-events: none; }
+.hip3d__pin.is-hover:not(.is-selected) { pointer-events: auto; }
+/* Números do atlas no 3D: em repouso nenhum (como no joelho); só o da estrutura sob o ponteiro, com o nome, e todos com foco de teclado.
+   Os 12 números ficam na gravura estática. */
+.hip3d__pin span { opacity: 0; }
+.hip3d__pin.is-hover span, .hip3d__viewport:focus-visible .hip3d__pin span { opacity: .92; }
+.hip3d__pin.is-selected span { opacity: 0 !important; }
+@media (max-width: 699px) { .hip3d__pin:not(.is-selected) { display: none; } .hip3d__label { font-size: .98rem; } }
+
+/* Ferramentas sobre a vitrine */
+.hip3d__tools { position: absolute; z-index: 4; top: 22px; right: 22px; left: 22px; display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; pointer-events: none; }
+.hip3d__tools[hidden] { display: none; }
+.hip3d__views { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(11,27,42, .66); border: 1px solid rgba(183,191,196, .35); backdrop-filter: blur(6px); pointer-events: auto; }
+.hip3d__views button, .hip3d__reset {
+  min-height: 38px; padding: .35rem .85rem; border: 0; border-radius: 999px; background: none; color: var(--on-dark); cursor: pointer;
+  font: 500 .9375rem/1 var(--sans); letter-spacing: .01em; transition: background-color .25s, color .25s;
+}
+.hip3d__views button:hover, .hip3d__reset:hover { color: #fff; background: rgba(183,191,196, .16); }
+.hip3d__views button[aria-pressed="true"] { background: var(--champagne); color: var(--night); }
+.hip3d__reset { pointer-events: auto; background: rgba(11,27,42, .66); border: 1px solid rgba(183,191,196, .35); backdrop-filter: blur(6px); }
+.hip3d__views button:focus-visible, .hip3d__reset:focus-visible, .hip3d__explore:focus-visible, .hip3d__open:focus-visible, .hip3d__play:focus-visible, .hip3d__clear:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+
+.hip3d__explore, .hip3d__open {
+  position: absolute; z-index: 4; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .55rem;
+  min-height: 46px; padding: .6rem 1.3rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 .9375rem/1 var(--sans); color: var(--night); border: 1px solid rgba(183,191,196, .6);
+  background: radial-gradient(120% 140% at 50% 120%, rgba(220,232,242, .7), transparent 60%), var(--tex-onyx) 0 0 / 320px, var(--onyx);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .9);
+}
+.hip3d__explore[hidden], .hip3d__open[hidden] { display: none; }
+.hip3d__explore::before { content: ""; width: 18px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; border-left-color: transparent; transform: rotate(-30deg); }
+.hip3d__explore[aria-pressed="true"] { background: var(--night); color: var(--mint); border-color: var(--mint); }
+.hip3d__status { position: absolute; z-index: 4; left: 50%; bottom: 1.4rem; transform: translateX(-50%); margin: 0; padding: .45rem 1rem; border-radius: 999px; white-space: nowrap;
+  font: 500 .9375rem/1.3 var(--sans); color: var(--champagne); text-align: center; background: rgba(15,36,54, .82); box-shadow: inset 0 0 0 1px rgba(183,191,196, .35); }
+.hip3d__status:empty { display: none; }
+.hip3d__debug { position: absolute; z-index: 5; left: 20px; bottom: 16px; margin: 0; font: 500 .9375rem/1.3 var(--sans); color: var(--mint); }
+
+.hip3d__caption { margin-top: .9rem; font: italic 400 .98rem/1.45 var(--serif); color: var(--fg-2); }
+.hip3d__plate { font-style: normal; color: var(--brass); margin-right: .35rem; }
+
+/* ---------- Goniômetro ---------- */
+.hip3d__gonio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, .5rem + 2vw, 2rem); align-items: center; padding-top: .25rem; }
+.hip3d__gonio[hidden] { display: none; }
+.hip3d__dial { width: clamp(132px, 26vw, 172px); height: auto; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+.dial__disc { fill: rgba(183,191,196, .07); stroke: rgba(183,191,196, .42); stroke-width: 1; }
+.dial__ring { fill: none; stroke: rgba(183,191,196, .55); stroke-width: .8; }
+.dial__ticks line { stroke: var(--brass); stroke-width: .9; }
+.dial__ticks line.is-major { stroke-width: 1.4; }
+.dial__nums text { fill: var(--champagne); font: italic 400 15px var(--serif); text-anchor: middle; dominant-baseline: central; }
+.dial__sweep { fill: none; stroke: var(--mint); stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(141,180,214, .6)); }
+.dial__arm rect { fill: var(--titanio); stroke: var(--muted-2); stroke-width: .8; }
+.dial__arm--fixed rect { fill: rgba(183,191,196, .55); }
+.dial__arm circle { fill: var(--night); }
+.dial__arm--moving rect { fill: var(--titanio-2); }
+.dial__arm--moving .dial__grip { fill: var(--titanio-2); stroke: var(--muted-2); stroke-width: .8; }
+.dial__arm--moving { cursor: grab; }
+.dial__rivet { fill: var(--titanio-2); stroke: var(--muted-2); }
+.dial__rivet-in { fill: var(--night); }
+.hip3d__gonio-read { display: grid; gap: .55rem; min-width: 0; }
+.hip3d__deg { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .8rem; margin: 0; }
+.hip3d__deg output { font: 300 clamp(2.4rem, 1.8rem + 2vw, 3.2rem)/1 var(--serif); color: var(--heading); font-variant-numeric: tabular-nums; min-width: 3.2ch; }
+.hip3d__deg span { font: italic 400 1.05rem/1.2 var(--serif); color: var(--champagne); }
+.hip3d__range-label { font: 600 var(--fs-micro)/1.3 var(--sans); color: var(--fg-2); letter-spacing: .02em; }
+.hip3d__gonio-note { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--fg-2); max-width: 34rem; }
+
+.hip3d__range { -webkit-appearance: none; appearance: none; width: 100%; max-width: 26rem; height: 44px; background: none; cursor: pointer; margin: 0; }
+.hip3d__range::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--mint) 0 var(--p, 11.5%), rgba(183,191,196, .55) var(--p, 11.5%)); border-radius: 2px; }
+.hip3d__range::-moz-range-track { height: 2px; background: rgba(183,191,196, .55); }
+.hip3d__range::-moz-range-progress { height: 2px; background: var(--mint); }
+.hip3d__range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: var(--titanio-2); border: 1px solid var(--muted-2); box-shadow: inset 0 0 0 5px var(--titanio-2), inset 0 0 0 7px var(--night), 0 4px 10px rgba(0, 0, 0, .5); }
+.hip3d__range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--titanio-2); border: 1px solid var(--muted-2); }
+.hip3d__range:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 4px; border-radius: 4px; }
+
+.hip3d__play {
+  justify-self: start; display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .45rem 1rem .45rem .8rem; border-radius: 999px;
+  border: 1px solid rgba(183,191,196, .6); background: none; color: var(--champagne); cursor: pointer; font: 600 .9375rem/1 var(--sans);
+}
+.hip3d__play[hidden] { display: none; }
+.hip3d__play svg { width: 16px; height: 16px; }
+.hip3d__play:hover { background: rgba(183,191,196, .14); }
+/* Celular: goniômetro compacto, logo abaixo do modelo (dá para dobrar vendo o joelho) */
+@media (max-width: 520px) {
+  .hip3d__gonio { grid-template-columns: 112px minmax(0, 1fr); gap: .9rem; align-items: start; }
+  .hip3d__dial { width: 112px; }
+  .hip3d__deg output { font-size: 2.3rem; }
+  .hip3d__deg span { font-size: .98rem; }
+  .hip3d__gonio-note { font-size: .9375rem; }
+  .hip3d__range { height: 44px; }
+}
+
+/* ---------- Lista de estruturas (legenda do atlas) ---------- */
+.hip3d__list { display: grid; gap: 1.1rem; }
+.hip3d__group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hip3d__group legend { padding: 0; margin-bottom: .35rem; font: italic 400 1.02rem/1.3 var(--serif); color: var(--champagne); }
+.hip3d__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; border-top: 1px solid var(--line); }
+.hip3d__item {
+  position: relative; display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: .4rem .3rem .4rem .1rem; cursor: pointer;
+  border-bottom: 1px solid var(--line); color: var(--fg); font-size: .95rem; line-height: 1.25; transition: color .25s;
+}
+.hip3d__item input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.hip3d__n {
+  display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
+  font: italic 400 .9375rem/1 var(--serif); color: var(--champagne); border: 1px solid rgba(183,191,196, .6); transition: background-color .25s, color .25s, border-color .25s;
+}
+.hip3d__name { min-width: 0; }
+.hip3d__abbr { color: var(--fg-2); font-size: .9375rem; margin-left: .2rem; }
+.hip3d__item:hover { color: var(--heading); }
+.hip3d__item:hover .hip3d__n { border-color: var(--champagne); }
+.hip3d__item:has(input:checked) { color: var(--heading); }
+.hip3d__item:has(input:checked) .hip3d__n { background: var(--mint); color: var(--night); border-color: var(--mint); box-shadow: 0 0 14px rgba(141,180,214, .45); }
+.hip3d__item:has(input:focus-visible) { outline: 2px solid var(--focus-cor); outline-offset: 2px; border-radius: 2px; }
+.hip3d__clear { justify-self: start; min-height: 44px; padding: .3rem 0; border: 0; background: none; color: var(--fg-2); font: 500 .9375rem/1 var(--sans); text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.hip3d__clear[hidden] { display: none; }
+@media (min-width: 1000px) and (max-width: 1199px) { .hip3d__items { grid-template-columns: 1fr; } }
+
+/* ---------- Painel em placa de ônix ---------- */
+.hip3d__panels { min-height: 12rem; }
+.hip3d__panel { display: none; }
+.hip3d__panel.is-active { display: block; animation: hip3d-in .55s var(--ease-out) both; }
+.hip3d:not(:has(.hip3d__list input:checked)) .hip3d__panel[data-h-panel="intro"] { display: block; }
+.hip3d__fig { margin: 0 0 .2rem; font: italic 400 1rem/1.2 var(--serif); color: var(--brass-deep); }
+.hip3d__panel h3 { margin-bottom: .7rem; }
+.hip3d__what { margin: 0 0 .8rem; line-height: 1.6; color: var(--fg); }
+.hip3d__cols { display: grid; gap: 1.1rem 1.6rem; margin: 1.1rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+@media (min-width: 560px) { .hip3d__cols { grid-template-columns: 1.25fr 1fr; } }
+.hip3d__cols .hip3d__sub { margin-bottom: .45rem; font: 600 var(--fs-micro)/1.4 var(--sans); letter-spacing: .02em; color: var(--fg-2); }
+.hip3d__conds, .hip3d__treat { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
+.hip3d__conds strong { font-weight: 600; color: var(--heading); }
+.hip3d__treat li { position: relative; padding-left: 1rem; }
+.hip3d__treat li::before { content: ""; position: absolute; left: 0; top: .78em; width: .6rem; height: 1px; border: 0; background: currentColor; opacity: .4; }
+.hip3d__cta { white-space: normal; text-align: left; }
+@keyframes hip3d-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hip3d__panel.is-active { animation: none; }
+  .hip3d__still, .hip3d__spins, .hip3d__label, .hip3d__leader, .hip3d__pin span { transition: none !important; }
+}
+@media print { .hip3d__tools, .hip3d__explore, .hip3d__open, .hip3d__overlay, .hip3d__gonio { display: none !important; } }
+
+/* Lista recolhível: no computador fica sempre aberta (o título some); no celular vira uma gaveta
+   com a grade de 2 colunas, logo abaixo do modelo, e o painel aparece depois dela. */
+.hip3d__drawer > summary { display: none; }
+@media (max-width: 699px) {
+  .module-slot.hip3d { grid-template-areas: "stage" "side" "gonio"; }
+  .hip3d__side { gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .hip3d__side > * { min-width: 0; }
+  .hip3d__drawer { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .hip3d__drawer > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; cursor: pointer; list-style: none;
+    font: 400 1.15rem/1.2 var(--serif); color: var(--heading);
+  }
+  .hip3d__drawer > summary::-webkit-details-marker { display: none; }
+  .hip3d__drawer > summary span { margin-left: auto; font: 600 .9375rem/1 var(--sans); color: var(--fg-2); }
+  .hip3d__drawer > summary::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+  .hip3d__drawer[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+  .hip3d__drawer .hip3d__list { padding-bottom: 1rem; }
+  .hip3d__group legend { font-size: .95rem; }
+  .hip3d__items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .8rem; }
+  .hip3d__item { font-size: .9375rem; padding-right: 0; }
+  .hip3d__abbr { display: none; }
+  .hip3d:not(:has(.hip3d__list input:checked)) .hip3d__panels { display: none; }
+  .hip3d__panel[data-h-panel="intro"] { display: none !important; }
+  .hip3d__panels { min-height: 0; scroll-margin-top: calc(var(--header-h) + 1rem); scroll-margin-bottom: 6rem; }
+}
+
+/* Desempenho: o que muda a cada quadro fica contido (não recalcula o layout da página inteira) */
+.hip3d__viewport { contain: layout paint style; }
+.hip3d__overlay { contain: strict; }
+.hip3d__gonio, .hip3d__gonio-read, .hip3d__deg { contain: layout style; }
+.hip3d__dial, .hip3d__range, .hip3d__deg { will-change: transform; } /* camadas próprias: repintar o goniômetro não repinta o fundo texturizado */
+
+/* Sem JS: a lista troca a ficha e acende o pino da gravura só com CSS (regras geradas por qa/work-quadril/gen-partial.mjs) */
+.hip3d:has(input[value="pelve"]:checked) [data-h-panel="pelve"],
+.hip3d:has(input[value="acetabulo"]:checked) [data-h-panel="acetabulo"],
+.hip3d:has(input[value="cabeca"]:checked) [data-h-panel="cabeca"],
+.hip3d:has(input[value="colo"]:checked) [data-h-panel="colo"],
+.hip3d:has(input[value="trocanter-maior"]:checked) [data-h-panel="trocanter-maior"],
+.hip3d:has(input[value="trocanter-menor"]:checked) [data-h-panel="trocanter-menor"],
+.hip3d:has(input[value="cartilagem"]:checked) [data-h-panel="cartilagem"],
+.hip3d:has(input[value="labio"]:checked) [data-h-panel="labio"],
+.hip3d:has(input[value="capsula"]:checked) [data-h-panel="capsula"],
+.hip3d:has(input[value="bursa"]:checked) [data-h-panel="bursa"],
+.hip3d:has(input[value="gluteo-medio"]:checked) [data-h-panel="gluteo-medio"],
+.hip3d:has(input[value="iliopsoas"]:checked) [data-h-panel="iliopsoas"] { display: block; }
+.hip3d:has(input[value="pelve"]:checked) [data-h-spin="pelve"],
+.hip3d:has(input[value="acetabulo"]:checked) [data-h-spin="acetabulo"],
+.hip3d:has(input[value="cabeca"]:checked) [data-h-spin="cabeca"],
+.hip3d:has(input[value="colo"]:checked) [data-h-spin="colo"],
+.hip3d:has(input[value="trocanter-maior"]:checked) [data-h-spin="trocanter-maior"],
+.hip3d:has(input[value="trocanter-menor"]:checked) [data-h-spin="trocanter-menor"],
+.hip3d:has(input[value="cartilagem"]:checked) [data-h-spin="cartilagem"],
+.hip3d:has(input[value="labio"]:checked) [data-h-spin="labio"],
+.hip3d:has(input[value="capsula"]:checked) [data-h-spin="capsula"],
+.hip3d:has(input[value="bursa"]:checked) [data-h-spin="bursa"],
+.hip3d:has(input[value="gluteo-medio"]:checked) [data-h-spin="gluteo-medio"],
+.hip3d:has(input[value="iliopsoas"]:checked) [data-h-spin="iliopsoas"] { background: var(--mint); color: var(--night); border-color: var(--mint); opacity: 1; }
+
+/* ---------- Próprio do quadril ---------- */
+/* Régua de rotação: o trecho aceso vai do zero (neutro) até a posição, para dentro ou para fora */
+.hip3d__range-label--rot { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-top: .35rem; }
+.hip3d__range-label--rot output { font: italic 400 1rem/1.2 var(--serif); color: var(--champagne); letter-spacing: 0; }
+.hip3d__range--rot::-webkit-slider-runnable-track { background: linear-gradient(90deg, rgba(183,191,196, .55) 0 var(--a, 57.1%), var(--mint) var(--a, 57.1%) var(--b, 57.1%), rgba(183,191,196, .55) var(--b, 57.1%)); }
+.hip3d__range--rot::-moz-range-progress { background: none; }
+.hip3d__rot-scale { display: flex; justify-content: space-between; max-width: 26rem; margin-top: -.55rem; font: 500 .9375rem/1 var(--sans); color: var(--fg-2); letter-spacing: .02em; }
+.hip3d__rot-scale span:first-child::before, .hip3d__rot-scale span:last-child::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 .35rem 1px; border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
+.hip3d__rot-scale span:last-child::after { transform: rotate(-135deg); }
+.hip3d__gonio-note { transition: color .4s; }
+.hip3d__gonio-note.is-impact { color: var(--champagne); }
+@media (max-width: 520px) { .hip3d__rot-scale { font-size: .9375rem; } }
+
+/* Reserva de altura enquanto o módulo monta (o style.css só reserva o joelho) */
+.js [data-module="hip3d"] { min-height: 58rem; }
+@media (max-width: 699px) { .js [data-module="hip3d"] { min-height: 66rem; } }
+.js [data-module="hip3d"][data-module-state="error"] { min-height: 0; }
+.js [data-module="hip3d"][data-module-state="ready"][data-h-mode="static"] { min-height: 0; } /* sem WebGL: a gravura não precisa da altura do 3D */
+
+/* Cabeçalho centrado sobre a escultura (página /quadril/) */
+.hip-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
+.hip-head h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); font-weight: 270; letter-spacing: -.02em; }
+.hip-head .lede { max-width: 36rem; }
+
+/* ---------- Vitrine da home: o quadril entra no lugar do joelho, só quando a pessoa escolhe ---------- */
+.knee-chapter--vitrine .hip3d__side { display: none; }
+.knee-chapter--vitrine .module-slot.hip3d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "gonio"; max-width: 50rem; margin-inline: auto; row-gap: 1.25rem; }
+.knee-chapter--vitrine .hip3d__gonio { justify-content: center; }
+.js .knee-chapter--vitrine [data-module="hip3d"] { min-height: 0; }
+@media (min-width: 700px) { .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: 16 / 11; } }
+
+/* Correção de layout, rodada 1: alvos de toque de 44 px em telas de toque (tablet incluso), sem mudar o desenho */
+.hip3d__pin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+@media (pointer: coarse) { .hip3d__views button, .hip3d__reset { min-height: 44px; } }
+/* Ícone de "Explorar em 3D": seta de giro com ponta (o anel aberto parecia carregamento) */
+.hip3d__explore::before { border: 0; border-radius: 0; transform: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12a7.5 7.5 0 1 1-2.2-5.3'/%3E%3Cpath d='M19.5 3.5v4h-4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19.5 12a7.5 7.5 0 1 1-2.2-5.3'/%3E%3Cpath d='M19.5 3.5v4h-4'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Celular: barra de vistas opaca, sem o desfoque que deixava uma mancha cinza sobre o osso */
+@media (max-width: 699px) { .hip3d__views, .hip3d__reset { background: rgba(11,27,42, .9); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* Celular (rodada 2 do 3D): goniômetro logo abaixo do modelo, antes da lista; visor quadrado e goniômetro compacto
+   (dial de 92 px ao lado dos dois controles, nota e botão na largura toda): modelo e controles cabem juntos em 844 px. */
+@media (max-width: 699px) {
+  .module-slot.hip3d { grid-template-areas: "stage" "gonio" "side"; row-gap: 1.1rem; align-content: start; }
+  .hip3d__viewport { aspect-ratio: 4 / 5; }
+  .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: 10 / 13; }   /* na vitrine da home, a mesma moldura do joelho */
+  .hip3d__caption { margin-top: .55rem; font-size: .9375rem; line-height: 1.35; }
+  .hip3d__gonio { grid-template-columns: 92px minmax(0, 1fr); gap: .15rem .9rem; align-items: start; padding-top: 0; }
+  .hip3d__gonio-read { display: contents; }
+  .hip3d__dial { width: 92px; grid-row: 1 / span 6; align-self: center; }
+  .hip3d__gonio-read > * { grid-column: 2; }
+  .hip3d__deg { flex-wrap: nowrap; align-items: center; gap: .6rem; }
+  .hip3d__deg output { font-size: 2rem; min-width: 3.4ch; flex: none; }   /* "100°" inteiro: sem encolher sobre a frase da fase */
+  .hip3d__deg span { font-size: .9375rem; line-height: 1.2; }
+  .hip3d__range-label--rot { margin-top: 0; }
+  .hip3d__gonio-read > .hip3d__gonio-note, .hip3d__gonio-read > .hip3d__play { grid-column: 1 / -1; }
+  .hip3d__gonio-note { margin-top: .35rem; font-size: .9375rem; line-height: 1.45; }
+}
+/* Chip "Ver ficha": quando a estrutura é tocada no próprio modelo (celular), leva à ficha sem rolar sozinho */
+.hip3d__chip {
+  position: absolute; z-index: 4; left: 50%; bottom: 84px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 44px; padding: .5rem 1.15rem; border-radius: 999px; border: 1px solid rgba(183,191,196, .6);
+  background: rgba(11,27,42, .9); color: var(--champagne); font: 600 .9375rem/1 var(--sans); cursor: pointer; white-space: nowrap;
+}
+.hip3d__chip[hidden] { display: none; }
+.hip3d__chip:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 3px; }
+
+/* Goniômetro no HTML desde o início, com as réguas desabilitadas até o 3D ficar pronto: o módulo não muda de altura
+   quando o three.js chega. Some sem JS e quando fica a gravura (sem WebGL ou movimento reduzido antes de abrir). */
+html:not(.js) .hip3d__gonio, .hip3d[data-module-state="ready"][data-h-mode="static"] .hip3d__gonio { display: none; }
+.hip3d__range:disabled { opacity: .55; cursor: default; }
+.hip3d__play[hidden] { display: inline-flex; visibility: hidden; }
+
+/* Rodada de material e interação (01/12/2026): o "Dobrar e girar" ocupa o lugar antes do 3D (sem salto quando fica pronto). */
+.hip3d[data-module-state="error"] .hip3d__gonio { display: none; }
+.js .hip3d:not([data-h-mode="3d"]):not([data-module-state="error"]) .hip3d__play[hidden] { display: inline-flex; visibility: hidden; }
+
+/* Rodada 2 da anatomia (01/12/2026). Celular: com a ficha à vista, "Explorar em 3D" e "Ver ficha" numa linha só, nos cantos de baixo, fora
+   do miolo do modelo. Goniômetro: a frase da fase reserva duas linhas (não muda a altura ao trocar o texto). */
+@media (max-width: 699px) {
+  .hip3d:has(.hip3d__chip:not([hidden])) .hip3d__explore { left: 18px; bottom: 12px; transform: none; min-height: 44px; padding: .5rem 1rem; font-size: .9375rem; }   /* centrado como no joelho; vai ao canto só com a ficha à vista */
+  .hip3d__chip { left: auto; right: 12px; bottom: 12px; transform: none; padding: .5rem 1rem; font-size: .9375rem; }
+  .hip3d__deg span { min-height: 2.4em; display: flex; align-items: center; }
+}
+.hip3d__deg span { min-height: 1.2em; }
+/* O "Dobrar e girar" guarda o lugar antes do 3D: o style.css tem [hidden] { display: none !important }, que vencia a
+   reserva acima e fazia o módulo crescer 53 px quando o botão aparecia (salto de layout). */
+.js .hip3d:not([data-module-state="error"]):not([data-h-mode="static"][data-module-state="ready"]) .hip3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
+
+/* Grão da página com um furo no visor do 3D (o módulo põe body.grain-hole e as medidas; ver grainHole no JS) */
+@property --gh-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --gh-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --gh-w { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --gh-h { syntax: "<length>"; inherits: false; initial-value: 0px; }
+body.grain-hole::after {
+  --gh-x: inherit; --gh-y: inherit; --gh-w: inherit; --gh-h: inherit;
+  -webkit-mask: linear-gradient(#000 0 0), linear-gradient(#000 0 0) var(--gh-x) var(--gh-y) / var(--gh-w) var(--gh-h) no-repeat;
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* Números sempre visíveis (02/12/2026): os pinos numerados aparecem em repouso, no desktop e no celular,
+   e continuam clicáveis. O pino da estrutura escolhida dá lugar ao rótulo; nos modos que destacam poucas
+   estruturas, os outros números ficam apagados em vez de sumir. */
+.hip3d__pin { pointer-events: auto; }
+.hip3d__pin span { opacity: .92; }
+.hip3d__pin.is-selected { pointer-events: none; }
+.hip3d__pin.is-selected span { opacity: 0 !important; }
+.hip3d__overlay.has-label .hip3d__pin:not(.is-selected):not(.is-hover) span { opacity: .6; }
+.hip3d__pin.is-muted { opacity: .35; pointer-events: none; }
+@media (max-width: 699px) {
+  .hip3d__pin:not(.is-selected) { display: flex; }
+  .hip3d__pin { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+  .hip3d__pin span { width: 18px; height: 18px; font-size: .9375rem; }
+  .hip3d__pin em { display: none; }
+}
+
+/* Regras globais da origem (texto "Como usar" sem WebGL e a nota educativa), presas ao módulo */
+.hip3d .m3d-static { display: none; }
+html:not(.js) .hip3d .m3d-gl, [data-module-state="ready"][data-h-mode="static"] .m3d-gl { display: none; }
+html:not(.js) .hip3d .m3d-static, [data-module-state="ready"][data-h-mode="static"] .m3d-static { display: block; }
+.hip3d .note--edu { display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); line-height: 1.55; color: var(--fg-2); }
+
+/* ===== Pacote 6 (03/12/2026): letra mínima, pinos de 44 px, espera do modelo e "Comece pelo que você sente" ===== */
+
+/* Comece pelo que você sente: botões grandes, de frase curta, que escolhem a estrutura da lista */
+.hip3d__sint { display: grid; gap: .75rem; min-width: 0; }
+.hip3d__sint-t { margin: 0; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+.hip3d__sint-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .5rem; }
+.hip3d__sint-b {
+  display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; min-height: 52px; padding: .6rem .9rem .6rem .8rem; text-align: left;
+  border: 1px solid rgba(183,191,196, .45); border-radius: 10px; background: rgba(11,27,42, .35); color: var(--fg); cursor: pointer;
+  font: 500 1rem/1.3 var(--sans); transition: border-color .25s, background-color .25s, color .25s;
+}
+.hip3d__sint-b::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--champagne); transition: background-color .25s, border-color .25s, box-shadow .25s; }
+.hip3d__sint-b:hover { border-color: var(--champagne); color: var(--heading); }
+.hip3d__sint-b[aria-pressed="true"] { border-color: var(--mint); color: var(--heading); background: rgba(79,131,174, .14); }
+.hip3d__sint-b[aria-pressed="true"]::before { background: var(--mint); border-color: var(--mint); box-shadow: 0 0 10px rgba(141,180,214, .5); }
+.hip3d__sint-b:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+html:not(.js) .hip3d__sint { display: none; }   /* sem JS a lista fica aberta e troca a ficha só com CSS */
+
+/* A lista anatômica numa gaveta "Ver todas as estruturas", em todas as larguras (antes o título só existia no celular) */
+.module-slot.hip3d .hip3d__drawer { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.module-slot.hip3d .hip3d__drawer > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; cursor: pointer; list-style: none;
+  font: 500 1.0625rem/1.25 var(--sans); color: var(--heading);
+}
+.module-slot.hip3d .hip3d__drawer > summary::-webkit-details-marker { display: none; }
+.module-slot.hip3d .hip3d__drawer > summary span { margin-left: auto; font: 600 .9375rem/1 var(--sans); color: var(--fg-2); }
+.module-slot.hip3d .hip3d__drawer > summary::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.module-slot.hip3d .hip3d__drawer[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.module-slot.hip3d .hip3d__drawer > summary:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+.module-slot.hip3d .hip3d__drawer .hip3d__list { padding: .5rem 0 1rem; }
+
+/* Letra mínima para o público 60+: frases de 1rem a 1.0625rem; rótulos curtos e números com .875rem no mínimo */
+.module-slot.hip3d .hip3d__item { font-size: 1.0625rem; }
+@media (min-width: 1000px) { .module-slot.hip3d .hip3d__item { font-size: 1.0625rem; } }
+.module-slot.hip3d .hip3d__n { width: 26px; height: 26px; font-size: .9375rem; }
+.module-slot.hip3d .hip3d__abbr { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__group legend { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__clear { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__conds, .module-slot.hip3d .hip3d__treat { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__cols .hip3d__sub { font-size: .9375rem; }
+.module-slot.hip3d .note--edu { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__caption { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__gonio-note { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__deg span { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__range-label { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__rot-scale { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__play { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__views button, .module-slot.hip3d .hip3d__reset { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__explore, .module-slot.hip3d .hip3d__open, .module-slot.hip3d .hip3d__chip { font-size: .9375rem; }
+.module-slot.hip3d:has(.hip3d__chip:not([hidden])) .hip3d__explore { font-size: .9375rem; }
+.module-slot.hip3d .hip3d__spin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: .9375rem; }
+.module-slot.hip3d .hip3d__label { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__status { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__cta { font-size: 1rem; }
+.module-slot.hip3d .dial__nums text { font-size: 21px; }
+@media (min-width: 1000px) { .module-slot.hip3d .dial__nums text { font-size: 17px; } }   /* dial de 172 px: 14,6 px */
+@media (max-width: 699px) { .module-slot.hip3d .dial__nums { display: none; } }          /* dial de 92 a 112 px: o número grande ao lado já dá o ângulo */
+@media (max-width: 699px) {
+  .module-slot.hip3d .hip3d__item { font-size: 1.0625rem; }
+  .module-slot.hip3d .hip3d__group legend { font-size: 1.0625rem; }
+  .module-slot.hip3d .hip3d__caption { font-size: 1.0625rem; }
+  .module-slot.hip3d .hip3d__gonio-note { font-size: 1.0625rem; }
+  .module-slot.hip3d .hip3d__deg span { font-size: 1rem; }
+  .module-slot.hip3d .hip3d__rot-scale { font-size: .9375rem; }
+  .module-slot.hip3d .hip3d__views button, .module-slot.hip3d .hip3d__reset { font-size: .9375rem; padding: .3rem .7rem; }
+  .module-slot.hip3d .hip3d__status { white-space: normal; width: max-content; max-width: calc(100% - 48px); }
+}
+
+/* Pinos do 3D com alvo de 44 px ou mais: um anel invisível de 10 px em volta (o JS manda o toque ao pino mais próximo quando dois anéis se cruzam) */
+.module-slot.hip3d .hip3d__pin::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+.module-slot.hip3d .hip3d__pin span { width: 24px; height: 24px; font-size: .9375rem; }
+@media (max-width: 699px) {
+  .module-slot.hip3d .hip3d__pin { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .module-slot.hip3d .hip3d__pin span { width: 24px; height: 24px; font-size: .9375rem; }
+  .module-slot.hip3d .hip3d__pin.is-muted { display: none; }
+}
+
+/* Espera do modelo: a gravura fica de fundo até o 3D estar pronto, e o canvas entra por cima dela (cross-fade),
+   já desenhado no enquadramento final. Antes o canvas aparecia de uma vez, com as peças entrando aos poucos. */
+.hip3d:not([data-h-mode="3d"]) .hip3d__canvas { display: block; }
+.hip3d:not([data-h-mode="3d"]) .hip3d__overlay { visibility: hidden; }
+.hip3d:not([data-h-mode="3d"]) .hip3d__explore { visibility: hidden; }   /* a pílula "Montando o modelo 3D" fica no mesmo lugar */
+/* Explorar e Abrir: texto claro sobre azul-noite (o --onyx é escuro e o texto escuro sumia) */
+.module-slot.hip3d .hip3d__explore:not([aria-pressed="true"]), .module-slot.hip3d .hip3d__open { background: rgba(11,27,42, .9); color: var(--champagne); }
+.hip3d__canvas { opacity: 0; visibility: hidden; transition: opacity .7s var(--ease), visibility 0s .7s; }
+.hip3d[data-h-mode="3d"] .hip3d__canvas { opacity: 1; visibility: visible; transition: opacity .7s var(--ease); }
+.hip3d[data-h-mode="3d"] .hip3d__still, .hip3d[data-h-mode="3d"] .hip3d__spins { transition: opacity .6s var(--ease) .35s, visibility 0s .95s; }
+@media (prefers-reduced-motion: reduce) {
+  .hip3d__canvas, .hip3d[data-h-mode="3d"] .hip3d__canvas, .hip3d[data-h-mode="3d"] .hip3d__still, .hip3d[data-h-mode="3d"] .hip3d__spins { transition: none; }
+}
+
+/* Celular deitado (QA 03/12/2026): a moldura do 3D cabe na altura da tela, abaixo do topo, como na mão. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hip3d__viewport, .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
+}
+
+/* Letra (QA 03/12/2026, público 60+): frases com 1.0625rem; botões, contadores e rótulos curtos com 1rem no mínimo. */
+.module-slot.hip3d .hip3d__sint-b, .module-slot.hip3d .hip3d__gonio-note, .module-slot.hip3d .note--edu { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__views button, .module-slot.hip3d .hip3d__reset { font-size: 1rem; }
+.module-slot.hip3d .hip3d__drawer > summary span, .module-slot.hip3d .hip3d__n, .module-slot.hip3d .hip3d__abbr, .module-slot.hip3d .hip3d__range-label { font-size: 1rem; }

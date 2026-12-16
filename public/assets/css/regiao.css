@@ -49,7 +49,7 @@
 
 /* ---------- abertura: título longo em menos linhas ---------- */
 body.rgp .pg-hero h1{text-wrap:balance}
-body.rgp--tornozelo .pg-hero h1,body.rgp--ombro .pg-hero h1,body.rgp--cotovelo .pg-hero h1{font-size:clamp(42px,1.5rem + 3.3vw,72px);line-height:1}
+body.rgp--tornozelo .pg-hero h1,body.rgp--ombro .pg-hero h1,body.rgp--cotovelo .pg-hero h1,body.rgp--joelho .pg-hero h1,body.rgp--quadril .pg-hero h1,body.rgp--coluna .pg-hero h1,body.rgp--mao .pg-hero h1,body.rgp--tratamentos .pg-hero h1{font-size:clamp(42px,1.5rem + 3.3vw,72px);line-height:1}
 body.rgp .pg-hero__fig--map>.figcap{margin:12px 2px 0;font-size:16px}
 body.rgp .pg-hero__fig--studio{padding:10px}
 body.rgp .pg-hero__fig--studio .studio>img{object-position:50% 16.5%;transform:scale(1.18);transform-origin:50% 0}

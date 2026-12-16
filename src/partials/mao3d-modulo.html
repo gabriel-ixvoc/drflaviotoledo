@@ -1,0 +1,78 @@
+<!-- Módulo da mão 3D (veio do site da clínica, recolorido para o azul do Dr.). JS /assets/js/mao3d.js, CSS /assets/css/mao3d.css.
+     A página envolve com <section class="sec sec--navy m3d-cap" id="modelo"> e põe "css":["mao3d"] na meta.
+     Antes de montar (e sem JS, sem WebGL ou se o módulo falhar): gravura 2D, a lista com links para as fichas estáticas e as fichas (.m3d-todas).
+     Montado: a lista vira controle do 3D, a ficha de cima mostra a condição escolhida e as fichas estáticas somem. -->
+<!-- PENDENTE: anatomia esquemática a conferir pelo Dr. Flávio -->
+<div class="module-slot mao3d m3d" data-module="mao3d" data-module-src="/assets/js/mao3d.js?v={{v:assets/js/mao3d.js}}" data-module-css="/assets/css/mao3d.css?v={{v:assets/css/mao3d.css}}">
+<div class="m3d-corpo">
+  <figure class="m3d-palco">
+    <div class="m3d-quadro">
+      <img class="m3d-gravura" src="/assets/img/mao3d/mao-fallback.svg" width="280" height="430" alt="Gravura esquemática da mão em vista palmar, com a região do punho marcada." loading="lazy" decoding="async">
+      <div class="m3d-cena"></div>
+      <div class="m3d-marcas" aria-hidden="true"></div>
+      <div class="m3d-rotulos" aria-hidden="true"></div>
+      <div class="m3d-ctrl" role="group" aria-label="Vista da mão" hidden><button type="button" class="m3d-vista" data-vista="palma" aria-pressed="true">Palma</button><button type="button" class="m3d-vista" data-vista="dorso" aria-pressed="false">Dorso</button></div>
+      <button type="button" class="m3d-dentro" data-m3d-dentro aria-pressed="false" hidden>Ver por dentro</button>
+      <p class="m3d-dica" hidden>Arraste para girar<span class="m3d-dica__mais"> · toque numa região</span></p>
+    </div>
+    <figcaption class="m3d-legenda">Fig. 2. A mão em vista palmar. Ilustração esquemática, fora de escala.</figcaption>
+  </figure>
+  <div class="m3d-painel">
+    <div class="m3d-ficha" aria-live="polite">
+      <p class="m3d-ficha__regiao">Seis queixas, seis lugares</p>
+      <h3 class="m3d-ficha__titulo">Onde costuma doer</h3>
+      <p class="m3d-ficha__texto">Cada condição aparece num lugar da mão (a 6, no dorso). Escolha uma para ver o que é e os tratamentos possíveis. Conteúdo educativo; a avaliação considera o seu caso.</p>
+      <div class="m3d-ficha__trat" hidden><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"></ul></div>
+      <div class="m3d-ficha__acoes"><button type="button" class="m3d-ficha__dentro" data-m3d-dentro aria-pressed="false" hidden>Ver por dentro</button><a class="btn btn--primary btn--sm m3d-ficha__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a mão em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a></div>
+    </div>
+    <ol class="m3d-lista" aria-label="Condições por região da mão">
+      <li><a class="m3d-item" href="#m3d-f-tunel-do-carpo" data-slug="tunel-do-carpo"><span class="m3d-item__n" aria-hidden="true">1</span><span class="m3d-item__nome">Túnel do carpo</span><span class="m3d-item__onde">punho, lado da palma</span></a></li>
+      <li><a class="m3d-item" href="#m3d-f-de-quervain" data-slug="de-quervain"><span class="m3d-item__n" aria-hidden="true">2</span><span class="m3d-item__nome">De Quervain</span><span class="m3d-item__onde">punho, lado do polegar</span></a></li>
+      <li><a class="m3d-item" href="#m3d-f-rizartrose" data-slug="rizartrose"><span class="m3d-item__n" aria-hidden="true">3</span><span class="m3d-item__nome">Rizartrose</span><span class="m3d-item__onde">base do polegar</span></a></li>
+      <li><a class="m3d-item" href="#m3d-f-dedo-em-gatilho" data-slug="dedo-em-gatilho"><span class="m3d-item__n" aria-hidden="true">4</span><span class="m3d-item__nome">Dedo em gatilho</span><span class="m3d-item__onde">base do dedo, na palma</span></a></li>
+      <li><a class="m3d-item" href="#m3d-f-dupuytren" data-slug="dupuytren"><span class="m3d-item__n" aria-hidden="true">5</span><span class="m3d-item__nome">Dupuytren</span><span class="m3d-item__onde">palma, rumo ao anelar</span></a></li>
+      <li><a class="m3d-item" href="#m3d-f-cisto-sinovial" data-slug="cisto-sinovial"><span class="m3d-item__n" aria-hidden="true">6</span><span class="m3d-item__nome">Cisto sinovial</span><span class="m3d-item__onde">dorso do punho</span></a></li>
+    </ol>
+    <p class="m3d-nota">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
+  </div>
+</div>
+<div class="m3d-todas">
+  <article class="m3d-ficha" id="m3d-f-tunel-do-carpo" aria-labelledby="m3d-f-tunel-do-carpo-t">
+    <p class="m3d-ficha__regiao">1. Punho, lado da palma</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-tunel-do-carpo-t">Túnel do carpo</h3>
+    <p class="m3d-ficha__texto">O nervo mediano passa por um canal estreito no punho. Quando fica apertado, a mão pode formigar, principalmente à noite.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Órtese de punho para usar à noite</li><li>Medicação para a dor, quando indicada</li><li>Fisioterapia e reabilitação</li><li>Infiltração, quando indicada</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <article class="m3d-ficha" id="m3d-f-de-quervain" aria-labelledby="m3d-f-de-quervain-t">
+    <p class="m3d-ficha__regiao">2. Punho, lado do polegar</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-de-quervain-t">De Quervain</h3>
+    <p class="m3d-ficha__texto">A bainha de dois tendões do polegar inflama e engrossa na lateral do punho. Costuma doer ao segurar, torcer ou pegar um bebê no colo.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Órtese que apoia o polegar e o punho</li><li>Medicação para a dor, quando indicada</li><li>Fisioterapia e reabilitação</li><li>Infiltração, quando indicada</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <article class="m3d-ficha" id="m3d-f-rizartrose" aria-labelledby="m3d-f-rizartrose-t">
+    <p class="m3d-ficha__regiao">3. Base do polegar</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-rizartrose-t">Rizartrose</h3>
+    <p class="m3d-ficha__texto">Desgaste da articulação na base do polegar. A dor aparece ao fazer pinça, abrir potes ou girar uma chave.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Órtese para a base do polegar</li><li>Medicação para a dor, quando indicada</li><li>Fisioterapia, com orientação para poupar a articulação</li><li>Infiltração, quando indicada</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <article class="m3d-ficha" id="m3d-f-dedo-em-gatilho" aria-labelledby="m3d-f-dedo-em-gatilho-t">
+    <p class="m3d-ficha__regiao">4. Base do dedo, na palma</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-dedo-em-gatilho-t">Dedo em gatilho</h3>
+    <p class="m3d-ficha__texto">O tendão que dobra o dedo engrossa e prende na entrada da polia, um anel na base do dedo. O dedo trava ou estala ao abrir.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Órtese e repouso do dedo</li><li>Medicação para a dor, quando indicada</li><li>Infiltração, quando indicada</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <article class="m3d-ficha" id="m3d-f-dupuytren" aria-labelledby="m3d-f-dupuytren-t">
+    <p class="m3d-ficha__regiao">5. Palma, rumo ao anelar</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-dupuytren-t">Dupuytren</h3>
+    <p class="m3d-ficha__texto">Um espessamento do tecido da palma forma nódulos e cordões que, com o tempo, podem puxar o dedo para dentro.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Acompanhamento, medindo quanto o dedo deixa de esticar</li><li>Fisioterapia depois de um procedimento, quando indicada</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <article class="m3d-ficha" id="m3d-f-cisto-sinovial" aria-labelledby="m3d-f-cisto-sinovial-t">
+    <p class="m3d-ficha__regiao">6. Dorso do punho</p>
+    <h3 class="m3d-ficha__titulo" id="m3d-f-cisto-sinovial-t">Cisto sinovial</h3>
+    <p class="m3d-ficha__texto">Um caroço com líquido, mais comum no dorso do punho. Nem todo cisto precisa de tratamento; muitas vezes é só acompanhado.</p>
+    <div class="m3d-ficha__trat"><p class="m3d-sub">Tratamentos possíveis</p><ul class="m3d-trat"><li>Acompanhamento</li><li>Órtese e medicação nas fases de dor, quando indicadas</li><li>Encaminhamento para cirurgia, quando indicada</li></ul></div>
+  </article>
+  <p class="m3d-nota"><a class="btn btn--primary btn--sm m3d-ficha__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a mão em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a></p>
+</div>
+</div>

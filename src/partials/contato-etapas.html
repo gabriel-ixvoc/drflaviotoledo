@@ -1,0 +1,97 @@
+<!-- Contato em etapas (/consultorios/): três passos montam a mensagem no navegador e abrem o WhatsApp da unidade escolhida.
+     Lógica em contato.js (carregado pelo main.js perto da tela, via data-module); estilo em contato.css (meta "css" da página).
+     data-quiz="contato" só faz o formulário contar como "Agendar" na regra do main.js (nunca dois na tela); quiz.js o ignora.
+     Sem JS, o formulário some (html:not(.js)) e ficam os três links de unidade do <noscript>.
+     ?regiao=ombro|cotovelo|joelho|quadril|coluna|mao|tornozelo|outro já chega com o chip marcado. -->
+<section class="sec sec--paper ct" id="mensagem" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div class="ct__head">
+      <h2 class="h2" id="ct-h">Escreva a sua <em>mensagem</em></h2>
+      <p class="lede">Marque o que sente e escolha o consultório. A mensagem sai pronta para o WhatsApp, e a equipe responde com os horários.</p>
+    </div>
+    <noscript>
+      <div class="ct-nojs">
+        <p>Para agendar, fale com a equipe pelo WhatsApp do consultório que preferir:</p>
+        <ul>
+          <li><a class="btn" href="{{wa:alphaville|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo em Alphaville.}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Alphaville</a></li>
+          <li><a class="btn" href="{{wa:jardins|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo nos Jardins.}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Jardins</a></li>
+          <li><a class="btn" href="{{wa:vila|Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo na Vila Clementino.}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Vila Clementino</a></li>
+        </ul>
+      </div>
+    </noscript>
+    <div class="ct__mod" data-module="contato" data-module-src="/assets/js/contato.js?v={{v:assets/js/contato.js}}" data-module-css="/assets/css/contato.css?v={{v:assets/css/contato.css}}">
+      <form class="ct-form" data-ct-form data-quiz="contato" novalidate aria-labelledby="ct-h">
+        <div class="ct-form__passos">
+          <fieldset class="ct-step">
+            <legend class="ct-step__t"><span class="ct-step__n" aria-hidden="true">1</span>O que você sente</legend>
+            <fieldset class="ct-chips" data-ct-grupo="regiao">
+              <legend>Onde dói?</legend>
+              <div class="ct-chips__list">
+                <label class="ct-chip"><input type="radio" name="regiao" value="ombro" required aria-describedby="ct-erro-regiao"><span>Ombro</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="cotovelo"><span>Cotovelo</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="joelho"><span>Joelho</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="quadril"><span>Quadril</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="coluna"><span>Coluna</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="mao"><span>Mão ou punho</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="tornozelo"><span>Tornozelo ou pé</span></label>
+                <label class="ct-chip"><input type="radio" name="regiao" value="outro"><span>Outro lugar</span></label>
+              </div>
+              <p class="ct-erro" id="ct-erro-regiao" hidden>Escolha onde dói.</p>
+            </fieldset>
+            <fieldset class="ct-chips">
+              <legend>Há quanto tempo?</legend>
+              <div class="ct-chips__list">
+                <label class="ct-chip"><input type="radio" name="tempo" value="há menos de um mês"><span>Menos de um mês</span></label>
+                <label class="ct-chip"><input type="radio" name="tempo" value="há entre um e seis meses"><span>De 1 a 6 meses</span></label>
+                <label class="ct-chip"><input type="radio" name="tempo" value="há mais de seis meses"><span>Mais de 6 meses</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="ct-chips">
+              <legend>Tem exames?</legend>
+              <div class="ct-chips__list">
+                <label class="ct-chip"><input type="radio" name="exames" value="sim"><span>Sim, tenho</span></label>
+                <label class="ct-chip"><input type="radio" name="exames" value="nao"><span>Ainda não</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="ct-step">
+            <legend class="ct-step__t"><span class="ct-step__n" aria-hidden="true">2</span>Quem escreve</legend>
+            <div class="ct-campo">
+              <label for="ct-nome">Seu nome</label>
+              <input id="ct-nome" name="nome" autocomplete="name" maxlength="80" required aria-describedby="ct-erro-nome">
+              <p class="ct-erro" id="ct-erro-nome" hidden>Escreva o seu nome.</p>
+            </div>
+            <div class="ct-campo">
+              <label for="ct-queixa">Quer contar mais? <span class="ct-opc">(opcional)</span></label>
+              <textarea id="ct-queixa" name="queixa" rows="3" maxlength="600" placeholder="Ex.: dói mais ao levantar o braço"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="ct-step">
+            <legend class="ct-step__t"><span class="ct-step__n" aria-hidden="true">3</span>Onde prefere ser atendido?</legend>
+            <fieldset class="ct-chips ct-chips--un" data-ct-grupo="unidade">
+              <legend class="sr-only">Consultório</legend>
+              <div class="ct-chips__list">
+                <label class="ct-chip"><input type="radio" name="unidade" value="alphaville" required aria-describedby="ct-erro-unidade"><span><b>Alphaville</b><small>COE, Clínica de Ortopedia e Esporte</small></span></label>
+                <label class="ct-chip"><input type="radio" name="unidade" value="jardins"><span><b>Jardins</b><small>ON Evolução Corporal</small></span></label>
+                <label class="ct-chip"><input type="radio" name="unidade" value="vila"><span><b>Vila Clementino</b><small>Gravi Saúde</small></span></label>
+              </div>
+              <p class="ct-erro" id="ct-erro-unidade" hidden>Escolha o consultório: é ele que define o WhatsApp que vai receber a mensagem.</p>
+            </fieldset>
+          </fieldset>
+        </div>
+
+        <div class="ct-envio">
+          <div class="ct-previa">
+            <p class="ct-previa__t" id="ct-previa-t">Sua mensagem</p>
+            <p class="ct-previa__msg" data-ct-msg aria-live="polite" aria-labelledby="ct-previa-t">Olá! Gostaria de agendar uma consulta com o Dr. Flávio Toledo.</p>
+            <p class="ct-previa__para" data-ct-para>Escolha o consultório para definir o WhatsApp.</p>
+          </div>
+          <a class="btn btn--lg ct-enviar" data-ct-send href="{{wa:alphaville|}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Abrir no WhatsApp</a>
+          <p class="ct-nota">A mensagem é montada aqui no seu navegador e abre no seu WhatsApp para você revisar e enviar. Nada é enviado a este site nem guardado.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -13,6 +13,10 @@
 //                               "({{termo:x}}" junta o "(" e o botão em <span class="termo__nw"> (sem quebra).
 //   {{glossario:id1,id2,…}}     lista <dl class="pal"> com os verbetes do glossário (fonte única; /duvidas/ usa)
 //   {{site:chave}}              valor de SITE abaixo
+//   {{v:arquivo}}               versão (mtime) de src/static/arquivo, para quebrar cache (?v=)
+//   {{current:chave}}           ' aria-current="page"' quando a meta "current" da página é a chave
+// Meta "css":["knee3d"]: cada nome vira <link rel="stylesheet" href="/assets/css/nome.css?v=…"> no marcador
+//   {{page:headCss|}} do layout (depois de premium.css e completo.css). O build falha se o arquivo não existir.
 // Variável de ambiente BUILD_OUT=pasta: gera em outra pasta no lugar de public/ (testes em paralelo).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -106,8 +110,17 @@ for (const f of pages) {
   if (!m) throw new Error('página sem meta: ' + f);
   const page = JSON.parse(m[1]);
   page.canonical = SITE.domain + page.path;
+  if (page.css != null) {
+    if (!Array.isArray(page.css)) throw new Error(f + ': meta "css" precisa ser uma lista de nomes, como ["knee3d"]');
+    page.headCss = page.css.map((n) => {
+      const rel = 'assets/css/' + n + '.css';
+      if (!/^[\w-]+$/.test(n) || !fs.existsSync(path.join(SRC, 'static', rel))) throw new Error(f + ': meta "css" pede ' + rel + ', que não existe em src/static/');
+      return '<link rel="stylesheet" href="/' + rel + '?v=' + ver(rel) + '">';
+    }).join('\n');
+  }
   page.content = render(raw.slice(m[0].length), page);
-  const html = render(partials.layout, page);
+  // comentários HTML (notas internas, <!-- PENDENTE … -->) ficam só no fonte: nunca saem no site publicado
+  const html = render(partials.layout, page).replace(/<!--(?!\[if)[\s\S]*?-->[ \t]*(\r?\n)?/g, '');
   const left = html.match(/\{\{[^}]*\}\}/g);
   if (left) throw new Error(f + ': marcadores não resolvidos ' + left.join(' '));
   const out = page.path === '/404' ? path.join(OUT, '404.html') : path.join(OUT, page.path, 'index.html');

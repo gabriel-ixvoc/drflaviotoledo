@@ -24,13 +24,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css?v=h9.kt9">
-<link rel="stylesheet" href="/assets/css/regiao.css?v=h8.kt9">
-<link rel="stylesheet" href="/assets/css/home.css?v=h6.klo">
-<link rel="stylesheet" href="/assets/css/inst.css?v=h6.klo">
-<link rel="stylesheet" href="/assets/css/premium.css?v=kq5.0v">
+<link rel="stylesheet" href="/assets/css/regiao.css?v=ep.qca">
+<link rel="stylesheet" href="/assets/css/home.css?v=kd.v6m">
+<link rel="stylesheet" href="/assets/css/inst.css?v=zpe.bh">
+<link rel="stylesheet" href="/assets/css/premium.css?v=e5m.mk">
+<link rel="stylesheet" href="/assets/css/completo.css?v=xd.qrs">
+
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco em ombro, cotovelo, tornozelo e pé e em lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
+{"@context":"https://schema.org","@type":"Physician","name":"Dr. Flávio Pinto de Toledo","url":"https://DOMINIO/","image":"https://DOMINIO/assets/img/dr-jaleco-1080.webp","medicalSpecialty":"Orthopedic","description":"Ortopedista e traumatologista com foco no ombro. Atende também cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, e lesões do esporte.","identifier":"CRM-SP 81621","knowsLanguage":["pt-BR","en"],"sameAs":["https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo"],
 "memberOf":[{"@type":"MedicalOrganization","name":"Sociedade Brasileira de Cirurgia do Ombro e Cotovelo"},{"@type":"MedicalOrganization","name":"Sociedade Brasileira de Ortopedia e Traumatologia"}],
 "location":[
 {"@type":"MedicalClinic","name":"COE Alphaville, Clínica de Ortopedia e Esporte","telephone":"+55 11 99465-4185","address":{"@type":"PostalAddress","streetAddress":"Alameda Grajaú, 614, cj 1003/1004","addressLocality":"Barueri","addressRegion":"SP","postalCode":"06455-050","addressCountry":"BR"}},
@@ -70,9 +72,19 @@
       <span class="brand__txt"><span class="brand__name"><i>Dr.</i> Flávio Toledo</span><span class="brand__desc">Ortopedia e Traumatologia</span></span>
     </a>
     <nav class="hdr__nav" aria-label="Principal">
-      <a href="/ombro/">Ombro</a>
-      <a href="/cotovelo/">Cotovelo</a>
-      <a href="/tornozelo-e-pe/">Tornozelo e pé</a>
+      <div class="hdr__grupo" data-regioes>
+        <button class="hdr__grupo-btn" type="button" aria-expanded="false" aria-controls="regioes-lista">Regiões<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        <ul class="hdr__grupo-lista" id="regioes-lista">
+          <li><a href="/ombro/">Ombro</a></li>
+          <li><a href="/cotovelo/">Cotovelo</a></li>
+          <li><a href="/joelho/">Joelho</a></li>
+          <li><a href="/quadril/">Quadril</a></li>
+          <li><a href="/coluna/">Coluna</a></li>
+          <li><a href="/mao-e-punho/">Mão e punho</a></li>
+          <li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li>
+        </ul>
+      </div>
+      <a href="/tratamentos/">Tratamentos</a>
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/" aria-current="page">O médico</a>
       <a href="/consultorios/">Consultórios</a>
@@ -87,9 +99,17 @@
       <a class="link" href="https://www.doctoralia.com.br/flavio-toledo/ortopedista-traumatologista/sao-paulo" target="_blank" rel="noopener">Prefere online? Ver horários no Doctoralia</a>
     </div>
     <nav class="menu__nav" aria-label="Menu">
-      <a href="/ombro/">Ombro</a>
-      <a href="/cotovelo/">Cotovelo</a>
-      <a href="/tornozelo-e-pe/">Tornozelo e pé</a>
+      <p class="menu__grupo" id="menu-regioes-t">Regiões</p>
+      <ul class="menu__regioes" aria-labelledby="menu-regioes-t">
+        <li><a href="/ombro/">Ombro</a></li>
+        <li><a href="/cotovelo/">Cotovelo</a></li>
+        <li><a href="/joelho/">Joelho</a></li>
+        <li><a href="/quadril/">Quadril</a></li>
+        <li><a href="/coluna/">Coluna</a></li>
+        <li><a href="/mao-e-punho/">Mão e punho</a></li>
+        <li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li>
+      </ul>
+      <a href="/tratamentos/">Tratamentos</a>
       <a href="/esporte/">Esporte</a>
       <a href="/dr-flavio-toledo/" aria-current="page">O médico</a>
       <a href="/consultorios/">Consultórios</a>
@@ -105,7 +125,7 @@
     <div class="pg-hero__txt">
       <ol class="crumbs" aria-label="Você está em"><li><a href="/">Início</a></li><li>O médico</li></ol>
       <h1 id="pg-h">Dr. Flávio Pinto de Toledo</h1>
-      <p class="pg-hero__sub">Ortopedista e traumatologista formado em 1994, com foco em ombro, cotovelo, tornozelo e pé. Formou residentes, chefia uma equipe de ortopedia hospitalar e acompanha famílias inteiras, algumas há mais de 20 anos.</p>
+      <p class="pg-hero__sub">Ortopedista e traumatologista formado em 1994, com foco no ombro. Atende também cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, e lesões do esporte. Formou residentes, chefia uma equipe de ortopedia hospitalar e acompanha famílias inteiras, algumas há mais de 20 anos.</p>
       <p class="pg-hero__sub pg-hero__reg">CRM-SP 81.621 · RQE 63344 · Título de especialista SBOT nº 6804</p>
       <div class="pg-hero__acts">
         <a class="btn btn--light btn--lg" href="/consultorios/#agendar" data-book><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
@@ -123,7 +143,7 @@
       <div class="prose">
         <p class="drop">O Dr. Flávio se formou em Medicina pela Faculdade de Medicina do ABC em 1994. O trabalho de conclusão de curso já era sobre o ombro: uma revisão da artroscopia diagnóstica do ombro.</p>
         <p>Fez residência em Ortopedia e Traumatologia no Hospital Geral de Vila Penteado e recebeu o título de especialista da SBOT em 1998. Especializou-se em artroscopia no Instituto de Ortopedia e Traumatologia do Hospital das Clínicas da USP.</p>
-        <p>No Hospital do Servidor Público Municipal <span class="termo__nw">(<button type="button" class="termo" popovertarget="t-hspm-1">HSPM</button></span><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-hspm-1" popover role="note"><b>HSPM</b> Hospital do Servidor Público Municipal de São Paulo.</span><span class="termo__par" aria-hidden="true">)</span>), foi assistente de traumatologia e de pé e tornozelo e preceptor da residência médica. Desde 2007 integra o grupo de ombro e cotovelo do hospital e é chefe de equipe de ortopedia do Hospital Adventista de São Paulo.</p>
+                <p>No Hospital do Servidor Público Municipal <span class="termo__nw">(<button type="button" class="termo" popovertarget="t-hspm-1">HSPM</button></span><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-hspm-1" popover role="note"><b>HSPM</b> Hospital do Servidor Público Municipal de São Paulo.</span><span class="termo__par" aria-hidden="true">)</span>), foi assistente de traumatologia e de pé e tornozelo e preceptor da residência médica. Desde 2007 integra o grupo de ombro e cotovelo do hospital e é chefe de equipe de ortopedia do Hospital Adventista de São Paulo.</p>
         <p>Em 2016 abriu a própria clínica em Alphaville, onde a consulta dura cerca de uma hora: tempo para ouvir, examinar e explicar cada imagem.</p>
       </div>
       <nav class="inst-areas" aria-labelledby="areas-h">
@@ -152,7 +172,7 @@
       <li><span>1998</span><div><b>Título de especialista SBOT nº 6804</b><p>Sociedade Brasileira de Ortopedia e Traumatologia.</p></div></li>
       <li><span>1998–2006</span><div><b>Hospital do Servidor Público Municipal</b><p>Assistente de traumatologia e de pé e tornozelo, e preceptor da residência médica.</p></div></li>
       <li><span>Desde 2007</span><div><b>Chefe de equipe de ortopedia</b><p>Hospital Adventista de São Paulo.</p></div></li>
-      <li><span>Desde 2007</span><div><b>Grupo de ombro e cotovelo</b><p>Hospital do Servidor Público Municipal.</p></div></li>
+            <li><span>Desde 2007</span><div><b>Grupo de ombro e cotovelo</b><p>Hospital do Servidor Público Municipal.</p></div></li>
       <li><span>2014</span><div><b>Membro internacional da <button type="button" class="termo" popovertarget="t-aaos-2">AAOS</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-aaos-2" popover role="note"><b>AAOS</b> American Academy of Orthopaedic Surgeons, a academia norte-americana de cirurgiões ortopédicos.</span><span class="termo__par" aria-hidden="true">)</span></b><p>American Academy of Orthopaedic Surgeons.</p></div></li>
       <li><span>Hoje</span><div><b>Membro titular da <button type="button" class="termo" popovertarget="t-sbcoc-3">SBCOC</button><span class="termo__par" aria-hidden="true"> (</span><span class="termo__def" id="t-sbcoc-3" popover role="note"><b>SBCOC</b> Sociedade Brasileira de Cirurgia do Ombro e Cotovelo.</span><span class="termo__par" aria-hidden="true">)</span></b><p>Sociedade Brasileira de Cirurgia do Ombro e Cotovelo.</p></div></li>
     </ol>
@@ -179,7 +199,7 @@
     <div class="facts">
       <div class="fact"><b>Consultórios</b><span>COE em Alphaville (clínica própria), ON Evolução Corporal nos Jardins e Gravi Saúde na Vila Clementino.</span></div>
       <div class="fact"><b>Hospitais</b><span>Hospital Adventista de São Paulo, onde é chefe de equipe de ortopedia, e outros hospitais de São Paulo e Alphaville, informados na consulta.</span></div>
-      <div class="fact"><b>Idiomas</b><span>Atendimento em português e em inglês.</span></div>
+            <div class="fact"><b>Idiomas</b><span>Atendimento em português e em inglês.</span></div>
     </div>
   </div>
 </section>
@@ -252,12 +272,12 @@
         <span class="brand__rule" aria-hidden="true"></span>
         <span class="brand__txt"><span class="brand__name"><i>Dr.</i> Flávio Toledo</span><span class="brand__desc">Ortopedia e Traumatologia</span></span>
       </a>
-      <p class="foot__lede">Ombro, cotovelo, tornozelo e pé, e lesões do esporte. Consultórios em Alphaville, nos Jardins e na Vila Clementino.</p>
+      <p class="foot__lede">Ortopedia com foco no ombro; atende também cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, e lesões do esporte. Consultórios em Alphaville, nos Jardins e na Vila Clementino.</p>
       <p class="foot__reg">Dr. Flávio Pinto de Toledo<br>CRM-SP 81.621 · RQE 63344<br>Título de especialista SBOT nº 6804</p>
     </div>
-    <nav class="foot__col" aria-label="Tratamentos">
-      <h2>Tratamentos</h2>
-      <ul><li><a href="/ombro/">Ombro</a></li><li><a href="/cotovelo/">Cotovelo</a></li><li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li><li><a href="/esporte/">Esporte</a></li></ul>
+    <nav class="foot__col foot__col--regioes" aria-label="Regiões e tratamentos">
+      <h2>Regiões</h2>
+      <ul><li><a href="/ombro/">Ombro</a></li><li><a href="/cotovelo/">Cotovelo</a></li><li><a href="/joelho/">Joelho</a></li><li><a href="/quadril/">Quadril</a></li><li><a href="/coluna/">Coluna</a></li><li><a href="/mao-e-punho/">Mão e punho</a></li><li><a href="/tornozelo-e-pe/">Tornozelo e pé</a></li><li class="foot__sep"><a href="/tratamentos/">Tratamentos</a></li><li><a href="/esporte/">Esporte</a></li></ul>
     </nav>
     <nav class="foot__col" aria-label="Site">
       <h2>Site</h2>
@@ -297,11 +317,11 @@
   </div>
 </dialog>
 
-<script src="/assets/js/main.js?v=0hu.gq" defer></script>
-<script src="/assets/js/regiao.js?v=0hv.gq" defer></script>
+<script src="/assets/js/main.js?v=jrj.pe" defer></script>
+<script src="/assets/js/regiao.js?v=a8u.2s" defer></script>
 <script src="/assets/js/onde-doi.js?v=qao.kr" defer></script>
-<script src="/assets/js/quiz.js?v=ap.ksm" defer></script>
-<script src="/assets/js/esporte-abas.js?v=ht.gqr" defer></script>
+<script src="/assets/js/quiz.js?v=rx.9fi" defer></script>
+<script src="/assets/js/esporte-abas.js?v=aj.49s" defer></script>
 <script src="/assets/js/premium.js?v=0hv.gq" defer></script>
 </body>
 </html>

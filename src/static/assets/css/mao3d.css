@@ -1,0 +1,165 @@
+/* Mão 3D (módulo data-module="mao3d"; HTML em src/partials/mao3d-modulo.html, JS em assets/js/mao3d.js).
+   Prancha sobre azul-noite: fundo var(--fundo), azul claro (--campo-cl) para a luz e o foco, titânio só nos filetes,
+   texto claro. Usa os tokens do premium.css. Tudo com prefixo .m3d-. */
+.m3d{
+  --m3d-fundo:var(--fundo); --m3d-tinta:var(--tinta); --m3d-grafite:var(--tinta-2);
+  --m3d-osso:var(--on-dark-h); --m3d-campo:var(--campo); --m3d-luz:var(--campo-cl); --m3d-titanio:var(--titanio-2);
+  --m3d-texto:var(--on-dark); --m3d-suave:var(--on-dark-2);
+  --m3d-fio:rgba(183,191,196,.22); --m3d-fio-forte:rgba(183,191,196,.42); --m3d-fio-neutro:rgba(213,222,230,.10);
+  --m3d-ease:var(--ease);
+  container-type:inline-size; position:relative; color:var(--m3d-texto); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+.m3d *,.m3d *::before,.m3d *::after{ box-sizing:border-box }
+.m3d [hidden]{ display:none !important }
+.m3d button{ font-family:inherit; font-size:.9375rem; line-height:1.2; color:inherit; -webkit-tap-highlight-color:transparent }
+.m3d :focus-visible{ outline:2px solid var(--m3d-luz); outline-offset:3px }
+
+.m3d-corpo{ display:grid; gap:24px }
+@container (min-width:860px){ .m3d-corpo{ grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); align-items:start; gap:40px } }
+/* Um só "Ver por dentro" por vez: com a ficha ao lado do palco, o da ficha; com a ficha abaixo, o do palco. */
+@container (min-width:860px){ .m3d-dentro{ display:none } }
+@container (max-width:859.98px){ .m3d-ficha__dentro{ display:none } }
+
+/* ---------- palco ---------- */
+.m3d-palco{ margin:0; min-width:0 }
+.m3d-quadro{ position:relative; isolation:isolate; width:100%; aspect-ratio:4/5; max-height:min(78vh,760px); margin:0 auto; overflow:hidden; border-radius:var(--radius-lg);
+  background:radial-gradient(60% 55% at 50% 40%,rgba(79,131,174,.13) 0%,rgba(79,131,174,0) 62%),radial-gradient(80% 70% at 50% 45%,var(--tinta) 0%,var(--m3d-fundo) 72%);
+  border:1px solid var(--m3d-fio) }
+/* filete interno em titânio */
+.m3d-quadro::after{ content:""; position:absolute; inset:7px; border:1px solid var(--m3d-fio); border-radius:calc(var(--radius-lg) - 4px); pointer-events:none; z-index:4 }
+@container (max-width:599px){ .m3d-quadro{ aspect-ratio:auto; height:clamp(320px,68vh,560px); max-height:none } }
+@media (orientation:landscape) and (max-height:500px){ .m3d-quadro{ aspect-ratio:auto; height:max(300px,86vh); max-height:none } }
+.m3d-gravura{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:6% 10%; transition:opacity .6s var(--m3d-ease) }
+.m3d-cena{ position:absolute; inset:0; opacity:0; transition:opacity .6s var(--m3d-ease) }
+.m3d-cena:focus-visible{ outline-offset:-6px }
+.m3d-cena canvas{ display:block; width:100%; height:100%; touch-action:pan-y; cursor:grab }
+.m3d-cena canvas.m3d-sobre{ cursor:pointer }
+.m3d-cena canvas:active{ cursor:grabbing }
+.m3d--pronto .m3d-cena{ opacity:1 }
+.m3d--pronto .m3d-gravura{ opacity:0; visibility:hidden }
+
+.m3d-ctrl{ position:absolute; left:16px; top:16px; z-index:3; display:flex; border:1px solid var(--m3d-fio-forte); border-radius:999px; overflow:hidden; background:rgba(11,27,42,.74) }
+.m3d-vista{ min-height:44px; padding:0 16px; background:none; border:0; font-family:var(--display); font-weight:500; font-size:.9375rem; letter-spacing:.02em; color:var(--m3d-texto); cursor:pointer;
+  transition:color .2s,background-color .2s }
+.m3d-vista+.m3d-vista{ border-left:1px solid var(--m3d-fio-forte) }
+.m3d-vista[aria-pressed="true"]{ color:var(--m3d-luz); background:rgba(79,131,174,.16) }
+.m3d-vista:hover:not([aria-pressed="true"]){ color:var(--m3d-osso) }
+.m3d--dentro .m3d-ctrl{ display:none }
+.m3d-dentro{ position:absolute; right:16px; top:16px; z-index:3; min-height:44px; padding:0 18px; border:1px solid var(--m3d-campo); border-radius:999px; background:rgba(11,27,42,.8);
+  font-family:var(--display); font-weight:500; font-size:.9375rem; letter-spacing:.02em; color:var(--m3d-luz); cursor:pointer; transition:background-color .2s,color .2s }
+.m3d-dentro:hover{ background:rgba(79,131,174,.14) }
+.m3d-dentro[aria-pressed="true"]{ background:rgba(79,131,174,.2); box-shadow:inset 0 0 0 1px var(--m3d-luz) }
+.m3d-dica{ position:absolute; left:0; right:0; bottom:16px; margin:0; padding:0 16px; text-align:center; font-size:.9375rem; line-height:1.45; color:var(--m3d-suave);
+  pointer-events:none; transition:opacity .4s }
+.m3d-dica.m3d-some{ opacity:0 }
+@container (max-width:599px){
+  .m3d-ctrl{ top:auto; bottom:16px; left:50%; transform:translateX(-50%) }
+  .m3d-quadro:has(.m3d-dentro:not([hidden])) .m3d-ctrl{ left:16px; transform:none }
+  .m3d-dentro{ top:auto; bottom:16px }
+  .m3d-dica{ bottom:auto; top:18px }
+}
+@container (max-width:419px){
+  .m3d-ctrl{ bottom:12px } .m3d-quadro:has(.m3d-dentro:not([hidden])) .m3d-ctrl{ left:12px }
+  .m3d-dentro{ right:12px; bottom:12px; padding:0 13px }
+  .m3d-vista{ padding:0 12px }
+}
+.m3d-legenda{ margin:12px 0 0; text-align:center; font-family:var(--serif); font-style:italic; font-size:1.0625rem; line-height:1.35; color:var(--m3d-suave) }
+.m3d-debug{ position:absolute; right:12px; bottom:12px; z-index:5; padding:6px 8px; background:rgba(0,0,0,.78); font:400 15px/1.4 ui-monospace,monospace; color:var(--m3d-luz); white-space:pre; pointer-events:none }
+
+/* ---------- marcas das regiões (ponteiro; a lista é o controle acessível) ---------- */
+.m3d-marcas,.m3d-rotulos{ position:absolute; inset:0; pointer-events:none; z-index:2 }
+.m3d-marca{ position:absolute; left:0; top:0; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:none; pointer-events:auto; cursor:pointer; transition:opacity .25s var(--m3d-ease) }
+.m3d-marca::before{ content:""; position:absolute; left:50%; top:50%; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; border:1px solid var(--m3d-luz);
+  background:rgba(11,27,42,.76); box-shadow:0 0 0 4px rgba(79,131,174,.12); transition:transform .2s var(--m3d-ease),background-color .2s }
+.m3d-marca span{ position:relative; display:block; font-family:var(--display); font-weight:600; font-size:15px; line-height:44px; color:var(--m3d-luz); text-align:center }
+.m3d-marca b{ position:absolute; left:36px; top:50%; transform:translateY(-50%); white-space:nowrap; padding:4px 10px; font-family:var(--sans); font-weight:500; font-size:15px; line-height:1.2;
+  color:var(--m3d-osso); background:rgba(11,27,42,.86); border-left:1px solid var(--m3d-titanio); opacity:0; transition:opacity .2s; pointer-events:none }
+.m3d-marca--esq b{ left:auto; right:36px; border-left:0; border-right:1px solid var(--m3d-titanio) }
+.m3d-marca:hover::before,.m3d-marca.m3d-ativa::before{ transform:scale(1.15); background:var(--m3d-campo); border-color:var(--m3d-luz) }
+.m3d-marca:hover span,.m3d-marca.m3d-ativa span{ color:#fff }
+.m3d-marca.m3d-ativa b,.m3d-marca:hover b{ opacity:1 }
+.m3d-marca.m3d-atras{ opacity:0; pointer-events:none }
+@container (max-width:599px){ .m3d-marca b{ display:none } }
+
+/* ---------- rótulos das estruturas (por dentro) ---------- */
+.m3d-rotulo{ position:absolute; left:0; top:0; opacity:0; will-change:transform; transition:opacity .25s var(--m3d-ease) }
+.m3d-rotulo i{ position:absolute; left:-3px; top:-3px; width:6px; height:6px; border-radius:50%; background:var(--m3d-luz); box-shadow:0 0 0 2px rgba(11,27,42,.6) }
+.m3d-rotulo b{ position:absolute; top:0; transform:translateY(-50%); white-space:nowrap; padding:3px 8px; font-family:var(--sans); font-weight:500; font-size:15px; line-height:1.2;
+  color:var(--m3d-osso); background:rgba(11,27,42,.8) }
+.m3d-rotulo b::before{ content:""; position:absolute; top:50%; width:22px; border-top:1px solid var(--m3d-titanio) }
+.m3d-rotulo--d b{ left:28px } .m3d-rotulo--d b::before{ right:100% }
+.m3d-rotulo--e b{ right:28px } .m3d-rotulo--e b::before{ left:100% }
+.m3d-rotulo--a b,.m3d-rotulo--b b{ left:0; transform:translateX(-50%) }
+.m3d-rotulo--a b{ top:auto; bottom:16px } .m3d-rotulo--b b{ top:16px }
+.m3d-rotulo--a b::before,.m3d-rotulo--b b::before{ left:50%; width:0; height:11px; border-top:0; border-left:1px solid var(--m3d-titanio) }
+.m3d-rotulo--a b::before{ top:100% } .m3d-rotulo--b b::before{ top:auto; bottom:100% }
+.m3d-rotulos--estreito .m3d-rotulo b{ font-size:15px; padding:2px 6px }
+.m3d-rotulos--estreito .m3d-rotulo--d b{ left:18px } .m3d-rotulos--estreito .m3d-rotulo--e b{ right:18px }
+.m3d-rotulos--estreito .m3d-rotulo b::before{ width:13px }
+
+/* ---------- painel: ficha e lista ---------- */
+.m3d-painel{ min-width:0 }
+.m3d-ficha{ position:relative; min-height:236px; padding:24px 24px 26px; background:rgba(255,255,255,.03); border:1px solid var(--m3d-fio-neutro); border-radius:var(--radius-lg) }
+.m3d-ficha::before{ content:""; position:absolute; left:24px; top:0; width:48px; height:2px; background:var(--m3d-titanio) }
+.m3d-ficha__regiao{ margin:0; font-family:var(--display); font-weight:500; font-size:.9375rem; letter-spacing:0; color:var(--m3d-luz) }
+.m3d-ficha__titulo{ margin:10px 0 12px; font-family:var(--display); font-weight:500; font-size:clamp(1.5rem,1.2rem + 1vw,1.875rem); line-height:1.12; letter-spacing:-.02em; color:var(--m3d-osso) }
+.m3d-ficha__texto{ margin:0; max-width:52ch; font-size:1.0625rem; line-height:1.6; color:var(--m3d-texto) }
+.m3d-ficha__trat{ margin:18px 0 0; padding-top:16px; border-top:1px solid var(--m3d-fio-neutro) }
+.m3d-sub{ margin:0 0 8px; font-family:var(--display); font-weight:500; font-size:.9375rem; letter-spacing:0; color:var(--m3d-titanio) }
+.m3d-trat{ list-style:none; margin:0; padding:0; display:grid; gap:6px }
+.m3d-trat li{ position:relative; padding-left:18px; font-size:1rem; line-height:1.5; color:var(--m3d-osso) }
+.m3d-trat li::before{ content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; border-radius:50%; border:1.5px solid var(--m3d-campo) }
+.m3d-ficha__acoes{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:20px }
+.m3d-ficha__acoes:not(:has(> :not([hidden]))){ display:none }
+.m3d-ficha__dentro{ min-height:44px; padding:0 18px; border:1px solid rgba(213,222,230,.3); border-radius:999px; background:none; font-family:var(--display); font-weight:500; font-size:.9375rem; color:var(--m3d-osso); cursor:pointer;
+  transition:border-color .2s,background-color .2s,color .2s }
+.m3d-ficha__dentro:hover{ border-color:var(--m3d-luz); color:var(--m3d-luz) }
+.m3d-ficha__dentro[aria-pressed="true"]{ background:rgba(79,131,174,.16); color:var(--m3d-luz); border-color:var(--m3d-luz) }
+.m3d-ficha__cta{ margin:0 }
+
+.m3d-lista{ list-style:none; margin:18px 0 0; padding:0; border-top:1px solid var(--m3d-fio) }
+.m3d-lista li{ border-bottom:1px solid var(--m3d-fio-neutro) }
+.m3d-item{ display:grid; grid-template-columns:34px 1fr; column-gap:12px; width:100%; min-height:58px; margin:0; padding:10px 8px; background:none; border:0; border-radius:6px; text-align:left; text-decoration:none;
+  color:inherit; cursor:pointer; transition:background-color .2s }
+.m3d-item:hover{ background:rgba(255,255,255,.04) }
+.m3d-item[aria-pressed="true"]{ background:rgba(79,131,174,.12); box-shadow:inset 2px 0 0 var(--m3d-campo) }
+.m3d-item__n{ grid-row:span 2; align-self:center; justify-self:start; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; border:1px solid var(--m3d-fio-forte);
+  font-family:var(--display); font-weight:600; font-size:.9375rem; line-height:1; color:var(--m3d-titanio) }
+.m3d-item[aria-pressed="true"] .m3d-item__n{ border-color:var(--m3d-luz); background:var(--m3d-campo); color:#fff }
+.m3d-item__nome{ font-family:var(--display); font-weight:500; font-size:1.0625rem; line-height:1.2; letter-spacing:-.01em; color:var(--m3d-osso) }
+.m3d-item__onde{ font-size:.9375rem; line-height:1.45; color:var(--m3d-suave) }
+
+.m3d-nota{ margin:16px 0 0; font-size:.9375rem; line-height:1.5; color:var(--m3d-suave) }
+
+/* ---------- fichas estáticas: a alternativa sem JS, sem WebGL ou se o módulo falhar ---------- */
+.m3d-todas{ display:none; margin-top:32px; gap:16px; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)) }
+html:not(.js) .m3d-todas,.m3d--sem3d .m3d-todas,[data-module-state="error"] .m3d-todas,[data-module-state="missing"] .m3d-todas{ display:grid }
+.m3d-todas .m3d-ficha{ min-height:0; scroll-margin-top:calc(var(--header-h) + 16px) }
+.m3d-todas .m3d-ficha:target{ border-color:var(--m3d-campo) }
+/* sem 3D, a ficha de cima vira só a apresentação, sem o botão do "por dentro" */
+.m3d--sem3d [data-m3d-dentro]{ display:none }
+
+@media (prefers-reduced-motion:reduce){ .m3d *{ transition-duration:0s !important } }
+html.reduce .m3d *{ transition-duration:0s !important }
+
+/* ===== Pacote 6 (03/12/2026): letra mínima para o público 60+ (frases de 1rem a 1.0625rem; rótulos e números com .875rem no mínimo) ===== */
+.m3d .m3d-vista, .m3d .m3d-dentro { font-size: .9375rem; }
+.m3d .m3d-dica { font-size: 1.0625rem; }
+.m3d .m3d-ficha__regiao, .m3d .m3d-sub, .m3d .m3d-item__n { font-size: .9375rem; }
+.m3d .m3d-item__onde { font-size: 1rem; }
+.m3d .m3d-nota { font-size: 1rem; }
+.m3d .m3d-marca span { font-size: 15px; }
+.m3d .m3d-rotulos--estreito .m3d-rotulo b { font-size: 15px; }
+
+/* Letra (QA 03/12/2026, público 60+): botões e rótulos curtos com 1rem no mínimo. */
+.m3d .m3d-vista, .m3d .m3d-dentro, .m3d .m3d-ficha__regiao, .m3d .m3d-sub, .m3d .m3d-item__n { font-size: 1rem; }
+.m3d .m3d-nota { font-size: 1.0625rem; }
+/* Quadro estreito (320 px): a dica fica numa linha só, mais no alto, para não cobrir as pontas dos dedos.
+   Os números das regiões já mostram que dá para tocar. */
+@container (max-width:419px){ .m3d .m3d-dica{ top:10px; line-height:1.3 } .m3d-dica__mais{ display:none } }
+
+/* movimento reduzido: a gravura fica e o 3D só abre por este botão */
+.m3d-abrir{ position:absolute; left:50%; bottom:20px; z-index:5; transform:translateX(-50%); min-height:44px; padding:0 20px; border:1px solid var(--m3d-fio-forte); border-radius:999px;
+  background:rgba(11,27,42,.9); color:var(--m3d-osso); font-family:var(--sans); font-weight:600; font-size:.9375rem; cursor:pointer; white-space:nowrap }
+.m3d-abrir:hover{ border-color:var(--m3d-luz); color:var(--m3d-luz) }

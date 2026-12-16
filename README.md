@@ -8,6 +8,8 @@ Versões anteriores, guardadas em `../_arquivo/`:
 
 **Visual premium "Folha editorial" (07/12/2026):** spec, decisões e o que ficou da revisão final em [docs/visual-premium.md](docs/visual-premium.md).
 
+**Site completo (16/12/2026, branch `site-completo-coe`):** os 3D, as páginas de joelho, quadril, coluna, mão e punho e tratamentos, as esculturas do esporte e o contato em etapas vieram do site da COE, recoloridos para o azul do Dr. Spec, correções e pendências do cliente em [docs/site-completo.md](docs/site-completo.md). Esta rodada substitui o "sem 3D por enquanto" acima e acrescenta páginas à tabela abaixo.
+
 ## Páginas
 | Endereço | Conteúdo |
 |---|---|

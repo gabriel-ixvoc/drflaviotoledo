@@ -1,5 +1,8 @@
-/* Abas de esporte (partial sport-picker.html, na home e em /esporte/).
-   Os painéis já estão no HTML; aqui só se mostra o escolhido. ?esporte=<slug> seleciona ao abrir, sem rolar. */
+/* Abas de esporte: sport-picker.html (home, 6 esportes) e sport-esculturas.html (/esporte/, 8 esportes com as esculturas).
+   As duas usam o mesmo contrato: [data-sport] > [role="tablist"] (botões com data-slug) + [role="tabpanel"].
+   Os painéis já estão no HTML; aqui só se mostra o escolhido. ?esporte=<slug> seleciona ao abrir, sem rolar.
+   Nas esculturas, as imagens são loading="lazy": só a do painel visível é baixada. Antes deste script, o esporte.css
+   mostra só o painel do data-want (gravado por um script curto na partial a partir de ?esporte=) ou o tênis. */
 (function () {
   'use strict';
   var FT = window.FT;
@@ -23,6 +26,7 @@
     t.buttons.forEach(function (b, i) { if (b.getAttribute('aria-selected') === 'true') cur = i; });
     show(cur, t.buttons[cur], false);
     box.classList.add('is-ready');
+    box.removeAttribute('data-want');
     FT.refreshBook();
     /* atalhos da abertura de /esporte/ (prancha da pista, [data-sport-go]): escolhem a aba e rolam até a seção, sem recarregar */
     FT.$$('[data-sport-go]').forEach(function (a) {
