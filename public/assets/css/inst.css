@@ -249,6 +249,10 @@ body.pg-404 .e404 b{font-size:clamp(132px,6rem + 10vw,280px);font-weight:200;lin
 body.pg-404 .e404 b::after{content:"";display:block;width:min(240px,60%);height:21px;margin:clamp(28px,3vw,40px) auto 0;background:radial-gradient(circle at 50% 50%,var(--campo) 0 4.5px,var(--osso) 5px 10.5px,transparent 11px) 50% 50%/21px 21px no-repeat,linear-gradient(90deg,transparent,var(--titanio-2) 18%,var(--titanio-2) 82%,transparent) 0 50%/100% 1px no-repeat}
 body.pg-404 .e404 .h2{margin-top:28px}
 body.pg-404 .e404 p{margin:18px auto 36px;font-family:var(--serif);font-size:var(--fs-lede);line-height:1.5;color:var(--grafite)}
+/* pontes para as regiões e os tratamentos, abaixo das ações */
+body.pg-404 .e404__pontes{margin-top:clamp(44px,5vw,64px);padding-top:28px;border-top:1px solid var(--line)}
+body.pg-404 .e404__pontes .pontes__rot{margin:0 auto;max-width:none;font-family:var(--mono);font-size:15px;line-height:1.4;letter-spacing:.04em;color:var(--muted)}
+body.pg-404 .e404__pontes .pontes{justify-content:center;margin-top:16px}
 
 /* ---------- home: consultórios (partial sec-consultorios): díptico Fig. 3/4 + três linhas de unidade ---------- */
 @media (min-width:1024px){

@@ -1,16 +1,18 @@
 /* Questionário "Antes da consulta" (partial quiz.html). Funciona com várias instâncias na mesma página.
    - Fechado: abre pelo [data-quiz-open] da mesma seção; a região inicial vem da aba ativa do Onde dói.
    - Aberto: [data-quiz-aberto] no próprio [data-quiz] ou num elemento que o envolve (sem abrir nem fechar).
-   O texto mostrado na prévia sai do mesmo link que o botão abre (FT.wa), então os dois são sempre iguais. */
+   O texto mostrado na prévia sai do mesmo link que o botão abre (FT.wa), então os dois são sempre iguais.
+   O formulário de contato (contato-etapas.html) também leva data-quiz="contato", só para contar como "Agendar"
+   na regra do main.js (nunca dois na tela); a lógica dele mora em contato.js, então fica de fora daqui. */
 (function () {
   'use strict';
   var FT = window.FT;
   if (!FT) return;
   var $ = FT.$, $$ = FT.$$;
-  var NO = { ombro: 'no ombro', cotovelo: 'no cotovelo', punho: 'no punho e na mão', coluna: 'na coluna', quadril: 'no quadril', joelho: 'no joelho', tornozelo: 'no tornozelo e no pé' };
+  var NO = { ombro: 'no ombro', cotovelo: 'no cotovelo', punho: 'na mão e no punho', coluna: 'na coluna', quadril: 'no quadril', joelho: 'no joelho', tornozelo: 'no tornozelo e no pé' };
   var UNITS = ['alphaville', 'jardins', 'vila'];
 
-  $$('[data-quiz]').forEach(function (quiz, n) {
+  $$('[data-quiz]:not([data-quiz="contato"])').forEach(function (quiz, n) {
     var steps = $$('[data-step]', quiz), last = steps.length - 1;
     var bars = $$('.quiz__progress li', quiz), back = $('[data-quiz-back]', quiz), i = 0;
     var aberto = !!quiz.closest('[data-quiz-aberto]');

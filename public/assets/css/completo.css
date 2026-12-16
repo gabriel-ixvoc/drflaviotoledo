@@ -1,0 +1,160 @@
+/* Dr. Flávio Toledo · site completo (rodada de 16/12/2026; spec em docs/site-completo.md)
+   Global, carregado depois de premium.css. Só tokens do premium.css.
+   1 topo seguro dos módulos · 2 ponte de cores do capítulo 3D (.m3d-cap) · 3 aliases (.sr-only, .btn--primary)
+   4 sinais · 5 pontes (chips de região) · 6 caminho do cuidado · 7 grupo "Regiões" (cabeçalho e menu) · 8 outras regiões · 9 rodapé */
+
+/* ---------- 1. topo seguro: os módulos 3D descontam o cabeçalho (e o "Nesta página" abaixo de 1280 px) ---------- */
+:root{--header-h:var(--hdr)}
+@media (max-width:1279px){:root{--header-h:calc(var(--hdr) + var(--toc-m-h,0px))}}
+
+/* ---------- 2. ponte de cores: os módulos vieram com os nomes de papéis da origem; aqui viram os tokens do Dr.
+   A página envolve o módulo com <section class="sec sec--navy m3d-cap" id="modelo">. ---------- */
+.m3d-cap{
+  --brass:var(--titanio-2); --brass-2:var(--titanio); --brass-deep:var(--titanio);
+  --champagne:var(--on-dark-h);
+  --mint:var(--campo-cl); --focus-cor:var(--campo-cl); --coe-luz:var(--campo-cl); --coe:var(--campo);
+  --night:var(--fundo); --laca:var(--fundo); --laca-2:var(--tinta); --latao:var(--titanio);
+  --onyx:var(--tinta); --tex-onyx:none;
+  --fg:var(--on-dark-h); --heading:var(--on-dark-h); --fg-2:var(--on-dark-2); --on-night:var(--on-dark-2);
+  --line:var(--line-d);
+  --fs-micro:15px; --display:var(--serif); --radius-lg:3px; --ease-out:var(--ease);
+  color:var(--on-dark)
+}
+.m3d-cap .wrap>.h2+.lede,.m3d-cap .wrap>.lede{max-width:40em}
+.m3d-cap .module-slot{margin-top:clamp(32px,4vw,56px)}
+/* placas sobre o escuro: sem passe-partout, sem sombra e sem o filete interno das pranchas claras */
+.m3d-cap .plate{padding:clamp(18px,2.4vw,28px);background:rgba(255,255,255,.03);border:1px solid var(--line-d);box-shadow:none}
+.m3d-cap .plate::after{content:none}
+.m3d-cap .link{color:var(--campo-cl);text-decoration-color:var(--line-d2)}
+.m3d-cap :focus-visible{outline-color:var(--campo-cl)}
+
+/* ---------- 2b. pele dos controles 3D: sem vidro e sem pílula; raio 3 e alvo de 44 px, como os botões do site ---------- */
+.m3d-cap .shoulder3d__views,.m3d-cap .knee3d__views,.m3d-cap .hip3d__views,.m3d-cap .spine3d__views,.m3d-cap .shoulder3d__reset,.m3d-cap .knee3d__reset,.m3d-cap .hip3d__reset,.m3d-cap .spine3d__reset,.m3d-cap .shoulder3d__status,.m3d-cap .knee3d__status,.m3d-cap .hip3d__status,.m3d-cap .spine3d__status{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(11,27,42,.86)!important;border-radius:var(--r-btn)!important}
+.m3d-cap .shoulder3d__views button,.m3d-cap .knee3d__views button,.m3d-cap .hip3d__views button,.m3d-cap .spine3d__views button,.m3d-cap .shoulder3d__reset,.m3d-cap .knee3d__reset,.m3d-cap .hip3d__reset,.m3d-cap .spine3d__reset,.m3d-cap .shoulder3d__explore,.m3d-cap .knee3d__explore,.m3d-cap .hip3d__explore,.m3d-cap .spine3d__explore,.m3d-cap .shoulder3d__open,.m3d-cap .knee3d__open,.m3d-cap .hip3d__open,.m3d-cap .spine3d__open,.m3d-cap .shoulder3d__play,.m3d-cap .knee3d__play,.m3d-cap .hip3d__play,.m3d-cap .spine3d__play,.m3d-cap .shoulder3d__chip,.m3d-cap .knee3d__chip,.m3d-cap .hip3d__chip,.m3d-cap .spine3d__chip,.m3d-cap .shoulder3d__sint-b,.m3d-cap .knee3d__sint-b,.m3d-cap .hip3d__sint-b,.m3d-cap .spine3d__sint-b,.m3d-cap .spine3d__cond-row button,.m3d-cap .vitrine-swap,.m3d-cap .vitrine-swap__b{border-radius:var(--r-btn)!important}
+.m3d-cap .shoulder3d__views button,.m3d-cap .knee3d__views button,.m3d-cap .hip3d__views button,.m3d-cap .spine3d__views button,.m3d-cap .shoulder3d__reset,.m3d-cap .knee3d__reset,.m3d-cap .hip3d__reset,.m3d-cap .spine3d__reset{min-height:44px!important}
+.m3d-cap .m3d-ctrl,.m3d-cap .m3d-dentro,.m3d-cap .m3d-ficha__dentro,.m3d-cap .m3d-abrir{border-radius:var(--r-btn)}
+.m3d-cap [class$="__rot-scale"] span{white-space:nowrap}
+/* títulos das fichas na voz de título do site (Spectral), como na mão */
+.m3d-cap .shoulder3d__panel h3,.m3d-cap .knee3d__panel h3,.m3d-cap .hip3d__panel h3,.m3d-cap .spine3d__panel h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em;color:var(--on-dark-h)}
+/* pinos numerados: no celular e em paisagem baixa o palco é pequeno e eles se amontoam; a escolha fica pela lista e por "Ver ficha" */
+@media (max-width:699px),(max-height:500px){.m3d-cap .shoulder3d__pin:not(.is-selected),.m3d-cap .knee3d__pin:not(.is-selected),.m3d-cap .hip3d__pin:not(.is-selected),.m3d-cap .spine3d__pin:not(.is-selected){display:none!important}}
+
+/* ---------- 3. aliases ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* .btn já é o botão principal (tinta); sobre azul-noite ele vira claro, como o .btn--light */
+.sec--navy .btn--primary,.m3d-cap .btn--primary{background-color:var(--osso-cl);color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 18px 34px -20px rgba(0,0,0,.8)}
+.sec--navy .btn--primary:hover,.m3d-cap .btn--primary:hover{background-color:#fff}
+.btn--primary svg{flex:none}
+
+/* ---------- 4. sinais que pedem avaliação: <ul class="sinais"><li><strong>Título</strong><span>texto</span></li>…</ul>
+   opcional: <p class="sinais__cta"><a class="link" …>…</a></p> ---------- */
+.sinais{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:clamp(28px,3vw,44px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.sinais>li{position:relative;display:grid;align-content:start;gap:4px;padding:18px 0 18px 30px;border-bottom:1px solid var(--line)}
+.sinais>li::before{content:"";position:absolute;left:4px;top:calc(18px + .55em);width:9px;height:9px;border-radius:50%;background:var(--campo);box-shadow:0 0 0 4px var(--osso)}
+.sinais strong{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.1rem + .3vw,23px);line-height:1.25;color:var(--tinta)}
+.sinais span{font-size:17px;line-height:1.55;color:var(--muted)}
+@media (min-width:760px){.sinais{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}}
+.sinais__cta{margin-top:24px;font-size:17px}
+.sec--paper .sinais>li::before{box-shadow:0 0 0 4px var(--prancha)}
+.sec--mist .sinais>li::before{box-shadow:0 0 0 4px var(--nevoa)}
+.sec--navy .sinais{border-top-color:var(--line-d2)}
+.sec--navy .sinais>li{border-bottom-color:var(--line-d)}
+.sec--navy .sinais>li::before{background:var(--campo-cl);box-shadow:0 0 0 4px var(--tinta)}
+.sec--navy .sinais strong{color:var(--on-dark-h)}
+.sec--navy .sinais span{color:var(--on-dark-2)}
+
+/* ---------- 5. pontes: <p class="pontes"><span class="pontes__rot">Onde é mais usado</span><a href="/ombro/">Ombro</a>…</p> ---------- */
+.pontes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 0;padding:0;list-style:none}
+.pontes__rot{flex-basis:100%;font-family:var(--mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pontes a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--r-btn);border:1px solid var(--line-2);color:var(--tinta);font-size:16px;line-height:1.2;text-decoration:none;transition:border-color var(--dur-s) var(--ease),background-color var(--dur-s) var(--ease)}
+.pontes a:hover{border-color:var(--tinta);background:none}
+.pontes a[aria-current]{border-color:var(--campo);color:var(--campo-esc)}
+.sec--navy .pontes__rot{color:var(--on-dark-2)}
+.sec--navy .pontes a{border-color:var(--line-d2);color:var(--on-dark-h)}
+.sec--navy .pontes a:hover{border-color:var(--campo-cl);color:var(--campo-cl);background:transparent}
+
+/* ---------- 6. caminho do cuidado (partial sec-caminho): trilho de 4 nós ligados por um fio ---------- */
+.caminho__head{display:grid;gap:16px;max-width:44em}
+.caminho__passos{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none;counter-reset:none}
+.caminho__passo{position:relative;padding:0 0 28px 64px}
+.caminho__passo:last-child{padding-bottom:0}
+/* fio vertical entre os nós (celular) */
+.caminho__passo::before{content:"";position:absolute;left:19.5px;top:40px;bottom:0;width:1px;background:var(--line-2)}
+.caminho__passo:last-child::before{content:none}
+.caminho__n{position:absolute;left:0;top:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--osso-cl);font-family:var(--mono);font-size:15px;color:var(--tinta)}
+.caminho__passo:first-child .caminho__n{border-color:var(--campo);color:var(--campo-esc)}
+.caminho__passo h3{margin:6px 0 8px;font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1.2;color:var(--tinta)}
+.caminho__passo p{margin:0;font-size:17px;line-height:1.6;color:var(--grafite)}
+.caminho__passo p .link{display:inline;min-height:0;padding-block:12px;margin-block:-12px;font-size:inherit;font-weight:600;line-height:inherit;text-underline-offset:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.caminho__mais{margin-top:clamp(28px,3vw,40px);font-size:17px}
+.caminho__mais .link{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.caminho__mais svg{width:18px;height:18px}
+@media (min-width:900px){
+  .caminho__passos{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px)}
+  .caminho__passo{padding:64px 0 0}
+  /* fio horizontal: do centro de um nó ao próximo */
+  .caminho__passo::before{left:40px;right:calc(-1 * clamp(20px,2.4vw,40px));top:19.5px;bottom:auto;width:auto;height:1px}
+}
+.sec--navy .caminho__n{background:var(--tinta);border-color:var(--line-d2);color:var(--on-dark-h)}
+.sec--navy .caminho__passo::before{background:var(--line-d2)}
+.sec--navy .caminho__passo h3{color:var(--on-dark-h)}
+.sec--navy .caminho__passo p{color:var(--on-dark)}
+
+/* ---------- 7. grupo "Regiões" ---------- */
+.hdr__grupo{position:relative;display:flex;align-items:center}
+.hdr__grupo-btn{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;border:0;border-radius:0;background:none;font-family:var(--sans);font-size:16px;font-weight:500;line-height:1;color:var(--grafite);cursor:pointer;transition:color var(--dur-s)}
+.hdr__grupo-btn svg{width:12px;height:12px;transition:transform var(--dur-s) var(--ease)}
+.hdr__grupo-btn:hover,.hdr__grupo-btn[aria-expanded="true"]{color:var(--tinta)}
+.hdr__grupo-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.hdr__grupo-btn::after{content:"";position:absolute;left:11px;right:29px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.hdr__grupo:has([aria-current]) .hdr__grupo-btn{color:var(--tinta)}
+.hdr__grupo:has([aria-current]) .hdr__grupo-btn::after,.hdr__grupo-btn:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr__grupo-lista{position:absolute;top:calc(100% + 6px);left:0;z-index:60;display:grid;min-width:232px;margin:0;padding:8px 0;list-style:none;background:var(--osso-cl) var(--tex-papel) 0 0/420px 420px;border-radius:var(--r-sheet);box-shadow:var(--sh-sheet)}
+.js .hdr__grupo:not(.is-open) .hdr__grupo-lista{display:none}
+html:not(.js) .hdr__grupo:not(:hover,:focus-within) .hdr__grupo-lista{display:none}
+.hdr__nav .hdr__grupo-lista a{display:flex;align-items:center;min-height:44px;padding:0 20px;font-size:16px;font-weight:500;color:var(--grafite);white-space:nowrap}
+.hdr__nav .hdr__grupo-lista a::after{content:none}
+.hdr__nav .hdr__grupo-lista a:hover{color:var(--tinta);background:rgba(79,131,174,.08)}
+.hdr__nav .hdr__grupo-lista a[aria-current]{color:var(--tinta);font-weight:600;box-shadow:inset 2px 0 0 var(--campo)}
+@media (min-width:1121px) and (max-width:1300px){.hdr__grupo-btn{padding:0 7px}.hdr__grupo-btn::after{left:7px;right:25px}}
+
+/* menu em tela cheia: regiões em 2 colunas; o Agendar fica preso embaixo, sempre visível */
+.menu__grupo{margin:10px 0 2px;font-family:var(--mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.menu__regioes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin:0;padding:0 0 6px;list-style:none;border-bottom:1px solid var(--line)}
+.menu__nav .menu__regioes a{min-height:44px;padding:4px 0;border-bottom:0;font-size:22px;line-height:1.15}
+.menu__nav>a{min-height:52px;font-size:28px}
+.menu__reg{order:2}
+.menu__foot{order:3;position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));z-index:2;margin:20px calc(-1 * var(--g)) calc(-24px - env(safe-area-inset-bottom,0px));padding:12px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--osso) var(--tex-papel) 0 0/420px 420px;border-top:1px solid var(--line);gap:2px}
+.menu__foot .link{display:inline-flex;align-items:center;min-height:44px}
+@media (max-height:700px){
+  .menu__nav>a{min-height:46px;font-size:24px;padding:4px 0}
+  .menu__nav .menu__regioes a{font-size:20px}
+  .menu__grupo{margin-top:4px}
+  .menu__reg{padding-top:14px}
+}
+@media (max-width:359px){.menu__nav .menu__regioes a{font-size:19px}}
+/* paisagem baixa: botão e link lado a lado, para a faixa presa ocupar menos altura */
+@media (orientation:landscape) and (max-height:500px){.menu__foot{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;padding-top:8px}.menu__foot .link{justify-self:end}}
+@media (prefers-reduced-motion:reduce){.hdr__grupo-btn svg,.hdr__grupo-btn::after{transition:none}}
+
+/* ---------- 8. outras regiões: 9 itens (a página atual some); duas colunas no computador ---------- */
+@media (min-width:1024px){
+  .outras__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}
+  .outras__list a{grid-template-columns:minmax(0,1fr) 44px;column-gap:16px;min-height:108px}
+  .outras__list b{font-size:clamp(30px,1.3rem + 1.2vw,42px)}
+  .outras__list span{grid-column:1;grid-row:2;margin-top:4px}
+  .outras__list svg{grid-column:2;grid-row:1/3}
+}
+
+/* ---------- 9. rodapé: a coluna "Regiões" tem 9 links; Tratamentos e Esporte depois de um filete ---------- */
+@media (min-width:600px){.foot__col--regioes .foot__sep{margin-top:6px;padding-top:6px;border-top:1px solid var(--line-d)}}
+
+/* ---------- 10. índice lateral sobre capítulo azul-noite: regiao.js põe .is-dark enquanto o índice está sobre a tinta ---------- */
+@media (min-width:1280px){
+  .rg>.toc{transition:opacity .25s var(--ease),visibility 0s,background-color .3s var(--ease),box-shadow .3s var(--ease)}
+  .rg>.toc.is-dark{background:var(--fundo);box-shadow:0 0 0 1px var(--line-d)}
+  .rg>.toc.is-dark p{color:var(--on-dark-2);border-bottom-color:var(--line-d2)}
+  .rg>.toc.is-dark a{color:var(--on-dark-2);border-bottom-color:var(--line-d)}
+  .rg>.toc.is-dark a:hover,.rg>.toc.is-dark a.on{color:var(--on-dark-h)}
+  .rg>.toc.is-dark a.on{background:none;box-shadow:inset 2px 0 0 var(--campo-cl)}
+}

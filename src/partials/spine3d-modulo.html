@@ -1,0 +1,217 @@
+<!-- Módulo da coluna lombar 3D (veio do site da clínica, recolorido para o azul do Dr.). JS /assets/js/spine3d.js, CSS /assets/css/spine3d.css.
+     A página envolve com <section class="sec sec--navy m3d-cap" id="modelo"> e põe "css":["spine3d"] na meta.
+     Sem JS ou sem WebGL: gravura estática do próprio modelo + lista de estruturas (rádios) que troca a ficha só com CSS. -->
+<div class="module-slot spine3d" data-module="spine3d" data-module-src="/assets/js/spine3d.js?v={{v:assets/js/spine3d.js}}" data-module-css="/assets/css/spine3d.css?v={{v:assets/css/spine3d.css}}" data-s-mode="static">
+  <figure class="spine3d__stage">
+    <div class="spine3d__viewport" data-s-viewport role="group" aria-roledescription="modelo 3D" aria-label="Modelo da coluna lombar. Arraste para girar ou use as setas do teclado; escolha as estruturas na lista." tabindex="-1">
+      <picture class="spine3d__still">
+        <source type="image/avif" srcset="/assets/img/spine3d/coluna-gravura-720.avif 720w, /assets/img/spine3d/coluna-gravura-1200.avif 1200w" sizes="(min-width: 1000px) 52vw, 100vw">
+        <img src="/assets/img/spine3d/coluna-gravura-1200.webp" srcset="/assets/img/spine3d/coluna-gravura-720.webp 720w, /assets/img/spine3d/coluna-gravura-1200.webp 1200w" sizes="(min-width: 1000px) 52vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Gravura da coluna lombar, vista de lado e um pouco por trás: as vértebras L1 a L5 com a curva da lordose, os discos entre elas, as facetas articulares, as raízes nervosas saindo pelos forames, o sacro e o começo do cóccix.">
+      </picture>
+      <div class="spine3d__spins" aria-hidden="true"><span class="spine3d__spin" data-s-spin="corpo" style="left:68.07%;top:35.38%">1</span><span class="spine3d__spin" data-s-spin="disco" style="left:67.69%;top:40.85%">2</span><span class="spine3d__spin" data-s-spin="facetas" style="left:54.87%;top:49.07%">3</span><span class="spine3d__spin" data-s-spin="raiz" style="left:59.81%;top:49.24%">4</span><span class="spine3d__spin" data-s-spin="ligamento-amarelo" style="left:54.36%;top:40%">5</span><span class="spine3d__spin" data-s-spin="musculos" style="left:51.16%;top:36.42%">6</span></div>
+      <div class="spine3d__overlay" data-s-overlay aria-hidden="true"></div>
+      <div class="spine3d__tools" data-s-tools hidden>
+        <div class="spine3d__views" role="group" aria-label="Vista">
+          <button type="button" data-s-view="front" aria-pressed="false">Frente</button>
+          <button type="button" data-s-view="side" aria-pressed="false">Lado</button>
+          <button type="button" data-s-view="back" aria-pressed="false">Trás</button>
+        </div>
+        <button type="button" class="spine3d__reset" data-s-reset>Ver inteiro</button>
+      </div>
+      <button type="button" class="spine3d__explore" data-s-explore hidden aria-pressed="false"><span data-s-explore-label>Explorar em 3D</span></button>
+      <button type="button" class="spine3d__open" data-s-open hidden>Abrir o modelo 3D</button>
+      <p class="spine3d__status" data-s-status role="status"></p>
+    </div>
+    <figcaption class="spine3d__caption"><span class="spine3d__plate">Fig. 2</span> Coluna lombar e sacro, vista de lado. Ilustração esquemática, fora de escala.</figcaption>
+  </figure>
+
+  <noscript><style>.spine3d__gonio { display: none; }</style></noscript>
+  <div class="spine3d__gonio" data-s-gonio>
+    <svg class="spine3d__dial" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-s-dial>
+      <circle class="dial__disc" cx="100" cy="100" r="74"/>
+      <circle class="dial__ring" cx="100" cy="100" r="68"/>
+      <g class="dial__ticks"><line x1="80.50" y1="46.44" x2="76.06" y2="34.22" class="is-major"/><line x1="83.95" y1="40.11" x2="81.88" y2="32.39"/><line x1="89.23" y1="38.94" x2="87.84" y2="31.06"/><line x1="94.60" y1="38.24" x2="93.90" y2="30.27"/><line x1="100.00" y1="43.00" x2="100.00" y2="30.00" class="is-major"/><line x1="105.40" y1="38.24" x2="106.10" y2="30.27"/><line x1="110.77" y1="38.94" x2="112.16" y2="31.06"/><line x1="114.75" y1="44.94" x2="118.12" y2="32.39" class="is-major"/><line x1="121.21" y1="41.74" x2="123.94" y2="34.22"/><line x1="126.20" y1="43.81" x2="129.58" y2="36.56"/><line x1="128.50" y1="50.64" x2="135.00" y2="39.38" class="is-major"/><line x1="135.56" y1="49.21" x2="140.15" y2="42.66"/><line x1="139.85" y1="52.51" x2="145.00" y2="46.38"/><line x1="140.31" y1="59.69" x2="149.50" y2="50.50" class="is-major"/></g>
+      <g class="dial__nums"><text x="71.27" y="21.07">−20</text><text x="100.00" y="16.00">0</text><text x="121.74" y="18.86">15</text><text x="142.00" y="27.25">30</text><text x="159.40" y="40.60">45</text></g>
+      <path class="dial__sweep" d="M100 36" data-s-sweep/>
+      <g class="dial__arm dial__arm--fixed"><rect x="94" y="96" width="12" height="100" rx="6"/><circle cx="100" cy="186" r="2.6"/></g>
+      <g class="dial__arm dial__arm--moving" data-s-arm transform="rotate(0 100 100)"><rect x="94" y="4" width="12" height="100" rx="6"/><circle class="dial__grip" cx="100" cy="16" r="9"/><circle cx="100" cy="16" r="2.6"/></g>
+      <circle class="dial__rivet" cx="100" cy="100" r="9"/><circle class="dial__rivet-in" cx="100" cy="100" r="3"/>
+    </svg>
+    <div class="spine3d__gonio-read">
+      <p class="spine3d__deg"><output for="s-flex" data-s-deg>0°</output><span data-s-phase>Em pé, coluna neutra</span></p>
+      <label class="spine3d__range-label" for="s-flex">Inclinar o tronco</label>
+      <input class="spine3d__range" id="s-flex" type="range" min="-20" max="45" step="1" value="0" data-s-range disabled aria-valuetext="0 graus, em pé, coluna neutra">
+      <div class="spine3d__rot-scale" aria-hidden="true"><span>Para trás</span><span>Para a frente</span></div>
+      <fieldset class="spine3d__conds-pick">
+        <legend>Ver uma condição no modelo</legend>
+        <div class="spine3d__cond-row">
+          <button type="button" data-s-cond="hernia" aria-pressed="false" disabled>Hérnia de disco</button>
+          <button type="button" data-s-cond="facetas" aria-pressed="false" disabled>Desgaste das facetas</button>
+          <button type="button" data-s-cond="estenose" aria-pressed="false" disabled>Estenose do canal</button>
+          <button type="button" data-s-cond="lombalgia" aria-pressed="false" disabled>Lombalgia muscular</button>
+        </div>
+      </fieldset>
+      <p class="spine3d__gonio-note" data-s-note>Cada segmento entre duas vértebras se move um pouco; somados, dão o movimento da coluna lombar.</p>
+      <button type="button" class="spine3d__play" data-s-play hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Dobrar e esticar</button>
+    </div>
+  </div>
+
+  <div class="spine3d__side">
+    <div class="spine3d__sint" role="group" aria-labelledby="s-sint-t">
+      <p class="spine3d__sint-t" id="s-sint-t">Comece pelo que você sente</p>
+      <ul class="spine3d__sint-lista">
+        <li><button type="button" class="spine3d__sint-b" data-s-sint="raiz" aria-controls="s-raiz" aria-pressed="false">Dor que desce para a perna</button></li>
+        <li><button type="button" class="spine3d__sint-b" data-s-sint="musculos" aria-controls="s-musculos" aria-pressed="false">Dor lombar depois de um esforço</button></li>
+        <li><button type="button" class="spine3d__sint-b" data-s-sint="facetas" aria-controls="s-facetas" aria-pressed="false">Dor ao inclinar o tronco para trás</button></li>
+        <li><button type="button" class="spine3d__sint-b" data-s-sint="corpo" aria-controls="s-corpo" aria-pressed="false">Dor que piora com carga e movimento</button></li>
+      </ul>
+    </div>
+    <details class="spine3d__drawer" open data-s-drawer>
+    <summary class="spine3d__drawer-t">Ver todas as estruturas <span>6</span></summary>
+    <div class="spine3d__list">
+    <fieldset class="spine3d__group">
+      <legend>Ossos</legend>
+      <div class="spine3d__items">
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="corpo" aria-controls="s-corpo"><span class="spine3d__n">1</span><span class="spine3d__name">Corpo vertebral <span class="spine3d__abbr">L1 a L5</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="spine3d__group">
+      <legend>Disco e articulações</legend>
+      <div class="spine3d__items">
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="disco" aria-controls="s-disco"><span class="spine3d__n">2</span><span class="spine3d__name">Disco intervertebral <span class="spine3d__abbr">anel e núcleo</span></span></label>
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="facetas" aria-controls="s-facetas"><span class="spine3d__n">3</span><span class="spine3d__name">Facetas articulares <span class="spine3d__abbr">articulações de trás</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="spine3d__group">
+      <legend>Nervos e ligamentos</legend>
+      <div class="spine3d__items">
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="raiz" aria-controls="s-raiz"><span class="spine3d__n">4</span><span class="spine3d__name">Raiz nervosa <span class="spine3d__abbr">forame</span></span></label>
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="ligamento-amarelo" aria-controls="s-ligamento-amarelo"><span class="spine3d__n">5</span><span class="spine3d__name">Ligamento amarelo <span class="spine3d__abbr">de lâmina a lâmina</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="spine3d__group">
+      <legend>Músculos</legend>
+      <div class="spine3d__items">
+        <label class="spine3d__item"><input type="radio" name="spine-structure" value="musculos" aria-controls="s-musculos"><span class="spine3d__n">6</span><span class="spine3d__name">Músculos paravertebrais <span class="spine3d__abbr">eretores e multífidos</span></span></label>
+      </div>
+    </fieldset>
+      <button type="button" class="spine3d__clear" data-s-clear hidden>Limpar seleção</button>
+    </div>
+    </details>
+    <script>document.currentScript.previousElementSibling.open = false</script>
+    <div class="spine3d__panels plate plate--pad">
+    <article class="spine3d__panel" data-s-panel="intro" aria-labelledby="s-intro-t">
+      <p class="spine3d__fig">Como usar</p>
+      <h3 id="s-intro-t">Escolha uma estrutura</h3>
+      <p class="spine3d__what m3d-static">Toque num nome da lista para ver o que a estrutura faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="spine3d__what m3d-gl">Escolha o que você sente, um nome da lista ou uma parte do modelo. A estrutura acende em azul, o modelo gira até ela e aqui aparecem o que ela faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="spine3d__what m3d-gl">No controle, você inclina o tronco de 20° para trás a 45° para a frente. Os botões de condição mostram no modelo a hérnia de disco, o desgaste das facetas, a estenose e a lombalgia muscular.</p>
+    </article>
+    <article class="spine3d__panel spine3d__panel--cond" data-s-panel="cond" aria-labelledby="s-cond-t">
+      <p class="spine3d__fig">Condição no modelo</p>
+      <h3 id="s-cond-t" data-s-cond-title>Hérnia de disco</h3>
+      <p class="spine3d__what" data-s-cond-text></p>
+      <p class="spine3d__cond-key"><span class="spine3d__swatch" aria-hidden="true"></span><span data-s-cond-key></span></p>
+      <p class="spine3d__cond-hint" data-s-cond-hint></p>
+      <button type="button" class="spine3d__clear spine3d__cond-off" data-s-cond-off>Sair da condição</button>
+    </article>
+    <article class="spine3d__panel" id="s-corpo" data-s-panel="corpo" aria-labelledby="s-corpo-t">
+      <p class="spine3d__fig">Estrutura 1</p>
+      <h3 id="s-corpo-t">Corpo vertebral</h3>
+      <p class="spine3d__what">É o bloco da frente de cada vértebra, que sustenta o peso do tronco. As cinco vértebras lombares, de L1 a L5, são as maiores da coluna. Embaixo delas fica o sacro, que liga a coluna à bacia, e a ponta do cóccix.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Estenose do canal:</strong> com os anos, as bordas dos corpos e dos discos mudam e, junto com as facetas e o ligamento amarelo, podem estreitar o espaço dos nervos.</li><li><strong>Dor lombar mecânica:</strong> dor que piora com a carga e o movimento e alivia com outros movimentos.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor lombar</a>
+    </article>
+    <article class="spine3d__panel" id="s-disco" data-s-panel="disco" aria-labelledby="s-disco-t">
+      <p class="spine3d__fig">Estrutura 2</p>
+      <h3 id="s-disco-t">Disco intervertebral</h3>
+      <p class="spine3d__what">Fica entre dois corpos vertebrais e amortece a carga. Por fora, um anel firme de fibras em camadas; por dentro, um núcleo gelatinoso. Ao dobrar o tronco para a frente, a frente do disco é apertada e o núcleo tende a ir para trás.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Hérnia de disco:</strong> parte do núcleo passa por uma fissura do anel e pode encostar numa raiz nervosa. Ter hérnia de disco não significa precisar de cirurgia: a conduta é definida caso a caso.</li><li><strong>Dor que desce para a perna:</strong> quando a hérnia irrita a raiz, a dor pode descer pela perna e vir com formigamento.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e atividade orientada, quando indicadas</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li><li>Encaminhamento para avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre hérnia de disco</a>
+    </article>
+    <article class="spine3d__panel" id="s-facetas" data-s-panel="facetas" aria-labelledby="s-facetas-t">
+      <p class="spine3d__fig">Estrutura 3</p>
+      <h3 id="s-facetas-t">Facetas articulares</h3>
+      <p class="spine3d__what">São as pequenas articulações atrás do canal, duas em cada nível, onde a vértebra de cima se apoia na de baixo. Guiam o movimento e impedem que uma vértebra escorregue sobre a outra. Como toda articulação, têm cartilagem e cápsula.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Desgaste das facetas:</strong> a cartilagem afina e as bordas formam bicos de osso. Pode causar dor lombar, que costuma piorar ao inclinar o tronco para trás.</li><li><strong>Estenose do canal:</strong> facetas aumentadas podem estreitar o espaço dos nervos.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li><li>Encaminhamento para avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor nas costas</a>
+    </article>
+    <article class="spine3d__panel" id="s-raiz" data-s-panel="raiz" aria-labelledby="s-raiz-t">
+      <p class="spine3d__fig">Estrutura 4</p>
+      <h3 id="s-raiz-t">Raiz nervosa</h3>
+      <p class="spine3d__what">Os nervos descem pelo canal vertebral. Em cada nível, um par de raízes sai pelo forame intervertebral, a janela entre duas vértebras, e segue para a perna levando sensibilidade e força. Aqui as raízes aparecem como fios claros.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Dor que irradia para a perna:</strong> quando uma raiz é comprimida ou irritada, por uma hérnia de disco ou pela estenose, a dor desce pela perna e pode vir com formigamento.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e atividade orientada, quando indicadas</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li><li>Encaminhamento para avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na perna</a>
+    </article>
+    <article class="spine3d__panel" id="s-ligamento-amarelo" data-s-panel="ligamento-amarelo" aria-labelledby="s-ligamento-amarelo-t">
+      <p class="spine3d__fig">Estrutura 5</p>
+      <h3 id="s-ligamento-amarelo-t">Ligamento amarelo</h3>
+      <p class="spine3d__what">Liga a lâmina de uma vértebra à da vértebra de baixo, por dentro, e forma a parede de trás do canal vertebral. É elástico e tem tom amarelado, daí o nome.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Estenose do canal:</strong> com os anos, o ligamento pode engrossar e dobrar para dentro do canal, estreitando o espaço dos nervos.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li><li>Encaminhamento para avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre estenose</a>
+    </article>
+    <article class="spine3d__panel" id="s-musculos" data-s-panel="musculos" aria-labelledby="s-musculos-t">
+      <p class="spine3d__fig">Estrutura 6</p>
+      <h3 id="s-musculos-t">Músculos paravertebrais</h3>
+      <p class="spine3d__what">Correm dos dois lados da coluna, do sacro para cima. Seguram a postura e controlam o tronco ao inclinar, girar e levantar peso. No modelo, ficam translúcidos para deixar ver os ossos.</p>
+      <div class="spine3d__cols">
+        <div>
+          <p class="spine3d__sub">Condições ligadas</p>
+          <ul class="spine3d__conds"><li><strong>Lombalgia muscular:</strong> dor por sobrecarga ou contratura, comum depois de um esforço, de muito tempo na mesma postura ou de um treino.</li><li><strong>Sobrecarga no treino:</strong> aumento rápido de carga, volume ou técnica sem preparo.</li></ul>
+        </div>
+        <div>
+          <p class="spine3d__sub">Tratamentos possíveis</p>
+          <ul class="spine3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e atividade orientada, quando indicadas</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e exercícios específicos</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm spine3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi a coluna em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor lombar</a>
+    </article>
+    </div>
+    <p class="note note--edu">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
+  </div>
+</div>

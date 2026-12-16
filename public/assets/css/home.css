@@ -2,7 +2,7 @@
    Visual "Folha editorial" (docs/visual-premium.md). Carrega ANTES de inst.css e premium.css: onde o premium.css já
    estiliza o mesmo seletor, as regras daqui levam a classe da seção na frente (ex.: .od .h2) para vencer.
    Piso de 15 px (conferido no build: só px em font-size) e alvos de toque de 44 px.
-   1 capa · 2 onde dói · 3 questionário · 4 prancha do ombro · 5 cada exame · 6 avaliações · 7 esporte · 8 dúvidas · 9 movimento */
+   1 capa · 2 onde dói · 3 questionário · 4 prancha do ombro · 5 cada exame · 6 avaliações · 7 esporte · 7b as regiões (vitrine) · 8 dúvidas · 9 movimento */
 
 /* ---------- 1. capa (o grosso está em premium.css, seção 7) ---------- */
 .hero__reg-m{display:none}
@@ -343,6 +343,29 @@ html:not(.js) .sport__pick{grid-template-columns:minmax(0,1fr)}
   .sec--navy .sport__card .btn{align-self:stretch}
   .is-home .sport .sport__more{justify-self:center}
 }
+
+/* ---------- 7b. as regiões: faixa enxuta de chamadas (7 páginas + tratamentos), linhas de índice em 4 colunas ---------- */
+.vit .vit__head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 48px;align-items:end}
+.vit .vit__head .lede{margin:0;max-width:30em}
+.vit__list{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(28px,3vw,44px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.vit__list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-rows:auto auto;column-gap:16px;align-content:center;min-height:76px;height:100%;padding:16px 2px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.vit__list a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--tinta);transform:scaleX(0);transform-origin:right;transition:transform var(--dur-m) var(--ease)}
+.vit__list a:hover::after{transform:scaleX(1);transform-origin:left}
+.vit__list b{grid-column:1;font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.15;letter-spacing:-.01em;color:var(--tinta);transition:color var(--dur-s)}
+.vit__list span{grid-column:1;margin-top:4px;font-size:17px;line-height:1.45;color:var(--muted)}
+.vit__list svg{grid-column:2;grid-row:1/3;align-self:center;width:20px;height:20px;color:var(--campo-esc);transition:transform var(--dur-s) var(--ease)}
+.vit__list a:hover b{color:var(--campo-esc)}
+.vit__list a:hover svg{transform:translateX(5px)}
+.vit__list a:focus-visible{outline-offset:-2px}
+@media (min-width:640px){.vit__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}}
+@media (min-width:1024px){
+  .vit .vit__head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .vit .vit__head .lede{justify-self:end;padding-bottom:.4em}
+  .vit__list{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vit__list a{align-content:start;min-height:132px;padding:22px 4px 22px 0}
+}
+@media (max-width:1023px){.vit .vit__head{text-align:center}.vit .vit__head .lede{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.vit__list a::after,.vit__list svg{transition:none}}
 
 /* ---------- 8. dúvidas: a introdução acompanha a lista no desktop ---------- */
 @media (min-width:1024px) and (min-height:700px){.faq .faq__grid>div:first-child{position:sticky;top:calc(var(--hdr) + 40px)}}

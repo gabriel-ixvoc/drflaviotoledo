@@ -1,0 +1,297 @@
+<!-- Módulo do joelho 3D (veio do site da clínica, recolorido para o azul do Dr.). JS /assets/js/knee3d.js, CSS /assets/css/knee3d.css.
+     A página envolve com <section class="sec sec--navy m3d-cap" id="modelo"> e põe "css":["knee3d"] na meta.
+     Sem JS ou sem WebGL: gravura estática do próprio modelo + lista de estruturas (rádios) que troca o painel só com CSS. -->
+<div class="module-slot knee3d" data-module="knee3d" data-module-src="/assets/js/knee3d.js?v={{v:assets/js/knee3d.js}}" data-module-css="/assets/css/knee3d.css?v={{v:assets/css/knee3d.css}}" data-k-mode="static">
+  <figure class="knee3d__stage">
+    <div class="knee3d__viewport" data-k-viewport role="group" aria-roledescription="modelo 3D" aria-label="Modelo do joelho direito. Arraste para girar ou use as setas do teclado; escolha as estruturas na lista." tabindex="-1">
+      <picture class="knee3d__still">
+        <source type="image/avif" srcset="/assets/img/knee3d/joelho-gravura-v2-720.avif 720w, /assets/img/knee3d/joelho-gravura-v2-1200.avif 1200w" sizes="(min-width: 1000px) 52vw, 100vw">
+        <img src="/assets/img/knee3d/joelho-gravura-v2-1200.webp" srcset="/assets/img/knee3d/joelho-gravura-v2-720.webp 720w, /assets/img/knee3d/joelho-gravura-v2-1200.webp 1200w" sizes="(min-width: 1000px) 52vw, 100vw" width="1200" height="1300" loading="lazy" decoding="async" alt="Gravura do joelho direito, vista de frente e um pouco de lado: fêmur, patela, tíbia e fíbula, com a cartilagem, os meniscos, os ligamentos e o tendão patelar.">
+      </picture>
+      <div class="knee3d__spins" aria-hidden="true"><span class="knee3d__spin" data-k-spin="femur" style="left:53.28%;top:30.38%">1</span><span class="knee3d__spin" data-k-spin="tibia" style="left:52.66%;top:81.01%">2</span><span class="knee3d__spin" data-k-spin="fibula" style="left:33.37%;top:76.92%">3</span><span class="knee3d__spin" data-k-spin="patela" style="left:58.03%;top:53.18%">4</span><span class="knee3d__spin" data-k-spin="cartilagem" style="left:54.9%;top:56.49%">5</span><span class="knee3d__spin" data-k-spin="menisco-medial" style="left:63.42%;top:61.89%">6</span><span class="knee3d__spin" data-k-spin="menisco-lateral" style="left:38%;top:63.71%">7</span><span class="knee3d__spin" data-k-spin="lca" style="left:47.68%;top:59.11%">8</span><span class="knee3d__spin" data-k-spin="lcp" style="left:50.08%;top:58.71%">9</span><span class="knee3d__spin" data-k-spin="lcm" style="left:62.69%;top:62.43%">10</span><span class="knee3d__spin" data-k-spin="lcl" style="left:32.83%;top:59.26%">11</span><span class="knee3d__spin" data-k-spin="tendao-patelar" style="left:53.89%;top:66.76%">12</span></div>
+      <div class="knee3d__overlay" data-k-overlay aria-hidden="true"></div>
+      <div class="knee3d__tools" data-k-tools hidden>
+        <div class="knee3d__views" role="group" aria-label="Vista">
+          <button type="button" data-k-view="front" aria-pressed="false">Frente</button>
+          <button type="button" data-k-view="side" aria-pressed="false">Lado</button>
+          <button type="button" data-k-view="back" aria-pressed="false">Trás</button>
+        </div>
+        <button type="button" class="knee3d__reset" data-k-reset>Ver inteiro</button>
+      </div>
+      <button type="button" class="knee3d__explore" data-k-explore hidden aria-pressed="false"><span data-k-explore-label>Explorar em 3D</span></button>
+      <button type="button" class="knee3d__open" data-k-open hidden>Abrir o modelo 3D</button>
+      <p class="knee3d__status" data-k-status role="status"></p>
+    </div>
+    <figcaption class="knee3d__caption"><span class="knee3d__plate">Fig. 2</span> Joelho direito. Ilustração esquemática, fora de escala.</figcaption>
+  </figure>
+
+  <div class="knee3d__gonio" data-k-gonio>
+    <svg class="knee3d__dial" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-k-dial>
+        <circle class="dial__disc" cx="100" cy="100" r="74"/>
+        <circle class="dial__ring" cx="100" cy="100" r="68"/>
+        <g class="dial__ticks"><line x1="100.00" y1="157.00" x2="100.00" y2="170.00" class="is-major"/><line x1="94.60" y1="161.76" x2="93.90" y2="169.73"/><line x1="90.10" y1="156.13" x2="87.84" y2="168.94" class="is-major"/><line x1="83.95" y1="159.89" x2="81.88" y2="167.61"/><line x1="80.50" y1="153.56" x2="76.06" y2="165.78" class="is-major"/><line x1="73.80" y1="156.19" x2="70.42" y2="163.44"/><line x1="71.50" y1="149.36" x2="65.00" y2="160.62" class="is-major"/><line x1="64.44" y1="150.79" x2="59.85" y2="157.34"/><line x1="63.36" y1="143.66" x2="55.00" y2="153.62" class="is-major"/><line x1="56.16" y1="143.84" x2="50.50" y2="149.50"/><line x1="56.34" y1="136.64" x2="46.38" y2="145.00" class="is-major"/><line x1="49.21" y1="135.56" x2="42.66" y2="140.15"/><line x1="50.64" y1="128.50" x2="39.38" y2="135.00" class="is-major"/><line x1="43.81" y1="126.20" x2="36.56" y2="129.58"/><line x1="46.44" y1="119.50" x2="34.22" y2="123.94" class="is-major"/><line x1="40.11" y1="116.05" x2="32.39" y2="118.12"/><line x1="43.87" y1="109.90" x2="31.06" y2="112.16" class="is-major"/><line x1="38.24" y1="105.40" x2="30.27" y2="106.10"/><line x1="43.00" y1="100.00" x2="30.00" y2="100.00" class="is-major"/><line x1="38.24" y1="94.60" x2="30.27" y2="93.90"/><line x1="43.87" y1="90.10" x2="31.06" y2="87.84" class="is-major"/><line x1="40.11" y1="83.95" x2="32.39" y2="81.88"/><line x1="46.44" y1="80.50" x2="34.22" y2="76.06" class="is-major"/><line x1="43.81" y1="73.80" x2="36.56" y2="70.42"/><line x1="50.64" y1="71.50" x2="39.38" y2="65.00" class="is-major"/><line x1="49.21" y1="64.44" x2="42.66" y2="59.85"/><line x1="56.34" y1="63.36" x2="46.38" y2="55.00" class="is-major"/></g>
+        <g class="dial__nums"><text x="57.00" y="174.48">30</text><text x="25.52" y="143.00">60</text><text x="14.00" y="100.00">90</text><text x="25.52" y="57.00">120</text></g>
+        <path class="dial__sweep" d="M100 164 A64 64 0 0 1 100 164" data-k-sweep/>
+        <g class="dial__arm dial__arm--fixed"><rect x="94" y="4" width="12" height="100" rx="6"/><circle cx="100" cy="14" r="2.6"/></g>
+        <g class="dial__arm dial__arm--moving" data-k-arm><rect x="94" y="96" width="12" height="100" rx="6"/><circle class="dial__grip" cx="100" cy="184" r="9"/><circle cx="100" cy="184" r="2.6"/></g>
+        <circle class="dial__rivet" cx="100" cy="100" r="9"/><circle class="dial__rivet-in" cx="100" cy="100" r="3"/>
+      </svg>
+    <div class="knee3d__gonio-read">
+      <p class="knee3d__deg"><output for="k-flex" data-k-deg>15°</output><span data-k-phase>Leve flexão</span></p>
+      <label class="knee3d__range-label" for="k-flex">Flexão do joelho</label>
+      <input class="knee3d__range" id="k-flex" type="range" min="0" max="130" step="1" value="15" data-k-range disabled aria-valuetext="15 graus, leve flexão">
+      <p class="knee3d__gonio-note">Ao dobrar, o fêmur rola e desliza sobre a tíbia. A patela desce pelo sulco da tróclea.</p>
+      <button type="button" class="knee3d__play" data-k-play hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Dobrar e esticar</button>
+    </div>
+  </div>
+
+  <div class="knee3d__side">
+    <div class="knee3d__sint" role="group" aria-labelledby="k-sint-t">
+      <p class="knee3d__sint-t" id="k-sint-t">Comece pelo que você sente</p>
+      <ul class="knee3d__sint-lista">
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="patela" aria-controls="k-patela" aria-pressed="false">Dor na frente do joelho ao subir escada</button></li>
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="tendao-patelar" aria-controls="k-tendao-patelar" aria-pressed="false">Dor logo abaixo da patela</button></li>
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="menisco-medial" aria-controls="k-menisco-medial" aria-pressed="false">Joelho que trava ou incha</button></li>
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="lca" aria-controls="k-lca" aria-pressed="false">Joelho que falseia</button></li>
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="cartilagem" aria-controls="k-cartilagem" aria-pressed="false">Dor e rigidez ao caminhar</button></li>
+        <li><button type="button" class="knee3d__sint-b" data-k-sint="lcm" aria-controls="k-lcm" aria-pressed="false">Dor do lado de dentro após torção</button></li>
+      </ul>
+    </div>
+    <details class="knee3d__drawer" open data-k-drawer>
+    <summary class="knee3d__drawer-t">Ver todas as estruturas <span>12</span></summary>
+    <div class="knee3d__list">
+    <fieldset class="knee3d__group">
+      <legend>Ossos</legend>
+      <div class="knee3d__items">
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="femur" aria-controls="k-femur"><span class="knee3d__n">1</span><span class="knee3d__name">Fêmur</span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="tibia" aria-controls="k-tibia"><span class="knee3d__n">2</span><span class="knee3d__name">Tíbia</span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="fibula" aria-controls="k-fibula"><span class="knee3d__n">3</span><span class="knee3d__name">Fíbula</span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="patela" aria-controls="k-patela"><span class="knee3d__n">4</span><span class="knee3d__name">Patela</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="knee3d__group">
+      <legend>Cartilagem e meniscos</legend>
+      <div class="knee3d__items">
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="cartilagem" aria-controls="k-cartilagem"><span class="knee3d__n">5</span><span class="knee3d__name">Cartilagem articular</span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="menisco-medial" aria-controls="k-menisco-medial"><span class="knee3d__n">6</span><span class="knee3d__name">Menisco medial</span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="menisco-lateral" aria-controls="k-menisco-lateral"><span class="knee3d__n">7</span><span class="knee3d__name">Menisco lateral</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="knee3d__group">
+      <legend>Ligamentos e tendão</legend>
+      <div class="knee3d__items">
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="lca" aria-controls="k-lca"><span class="knee3d__n">8</span><span class="knee3d__name">Ligamento cruzado anterior <span class="knee3d__abbr">LCA</span></span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="lcp" aria-controls="k-lcp"><span class="knee3d__n">9</span><span class="knee3d__name">Ligamento cruzado posterior <span class="knee3d__abbr">LCP</span></span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="lcm" aria-controls="k-lcm"><span class="knee3d__n">10</span><span class="knee3d__name">Ligamento colateral medial <span class="knee3d__abbr">LCM</span></span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="lcl" aria-controls="k-lcl"><span class="knee3d__n">11</span><span class="knee3d__name">Ligamento colateral lateral <span class="knee3d__abbr">LCL</span></span></label>
+        <label class="knee3d__item"><input type="radio" name="knee-structure" value="tendao-patelar" aria-controls="k-tendao-patelar"><span class="knee3d__n">12</span><span class="knee3d__name">Tendão patelar</span></label>
+      </div>
+    </fieldset>
+      <button type="button" class="knee3d__clear" data-k-clear hidden>Limpar seleção</button>
+    </div>
+    </details>
+    <script>document.currentScript.previousElementSibling.open = false</script>
+    <div class="knee3d__panels plate plate--pad">
+    <article class="knee3d__panel" data-k-panel="intro" aria-labelledby="k-intro-t">
+      <p class="knee3d__fig">Como usar</p>
+      <h3 id="k-intro-t">Escolha uma estrutura</h3>
+      <p class="knee3d__what m3d-static">Toque num nome da lista para ver o que a estrutura faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="knee3d__what m3d-gl">Escolha o que você sente, um nome da lista ou uma parte do modelo. A estrutura acende em azul, o modelo gira até ela e aqui aparecem o que ela faz, as condições ligadas a ela e os tratamentos possíveis.</p>
+      <p class="knee3d__what m3d-gl">No goniômetro, você dobra o joelho de 0° a 130° e vê a tíbia e a patela se moverem.</p>
+    </article>
+    <article class="knee3d__panel" id="k-femur" data-k-panel="femur" aria-labelledby="k-femur-t">
+      <p class="knee3d__fig">Estrutura 1</p>
+      <h3 id="k-femur-t">Fêmur</h3>
+      <p class="knee3d__what">É o osso da coxa. Embaixo, ele termina em dois côndilos arredondados, o medial e o lateral, que rolam e deslizam sobre a tíbia a cada passo. Na frente, entre os côndilos, fica a tróclea, o sulco por onde a patela corre.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Artrose:</strong> desgaste da cartilagem que reveste os côndilos, com dor e rigidez.</li><li><strong>Osteonecrose:</strong> uma área do osso perde a circulação e enfraquece.</li><li><strong>Fraturas:</strong> em quedas e acidentes.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração com ácido hialurônico, quando indicada</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no joelho</a>
+    </article>
+    <article class="knee3d__panel" id="k-tibia" data-k-panel="tibia" aria-labelledby="k-tibia-t">
+      <p class="knee3d__fig">Estrutura 2</p>
+      <h3 id="k-tibia-t">Tíbia</h3>
+      <p class="knee3d__what">É o osso da canela e o que mais carrega peso na perna. No alto, o platô tibial é a superfície quase plana onde os côndilos do fêmur se apoiam. Logo abaixo, na frente, a tuberosidade da tíbia recebe o tendão patelar.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Artrose:</strong> desgaste da cartilagem que cobre o platô, com dor ao caminhar e ao ficar em pé.</li><li><strong>Fratura do platô tibial:</strong> em quedas e acidentes.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração com ácido hialurônico, quando indicada</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre artrose do joelho</a>
+    </article>
+    <article class="knee3d__panel" id="k-fibula" data-k-panel="fibula" aria-labelledby="k-fibula-t">
+      <p class="knee3d__fig">Estrutura 3</p>
+      <h3 id="k-fibula-t">Fíbula</h3>
+      <p class="knee3d__what">É o osso fino do lado de fora da perna, ao lado da tíbia. Carrega pouco peso, mas a cabeça da fíbula, logo abaixo do joelho, serve de ancoragem para o ligamento colateral lateral e para o tendão do bíceps da coxa.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão do ligamento colateral lateral:</strong> o ligamento se prende na cabeça da fíbula. A lesão costuma vir de pancada ou torção.</li><li><strong>Fraturas:</strong> em geral por pancada direta ou torção.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#conservador">Imobilização, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre uma lesão no joelho</a>
+    </article>
+    <article class="knee3d__panel" id="k-patela" data-k-panel="patela" aria-labelledby="k-patela-t">
+      <p class="knee3d__fig">Estrutura 4</p>
+      <h3 id="k-patela-t">Patela</h3>
+      <p class="knee3d__what">É a rótula. Fica dentro do tendão do quadríceps e corre pela tróclea do fêmur quando o joelho dobra. Funciona como uma alavanca que aumenta a força para esticar a perna.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Condropatia patelar:</strong> amolecimento ou desgaste da cartilagem atrás da patela, com dor na frente do joelho ao subir escada, agachar ou ficar muito tempo sentado.</li><li><strong>Instabilidade da patela:</strong> quando ela tende a sair do sulco da tróclea.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na frente do joelho</a>
+    </article>
+    <article class="knee3d__panel" id="k-cartilagem" data-k-panel="cartilagem" aria-labelledby="k-cartilagem-t">
+      <p class="knee3d__fig">Estrutura 5</p>
+      <h3 id="k-cartilagem-t">Cartilagem articular</h3>
+      <p class="knee3d__what">É a camada lisa e branca que reveste as pontas do fêmur e da tíbia e a parte de trás da patela. Ela deixa um osso deslizar sobre o outro com muito pouco atrito. Como não tem vasos sanguíneos, tem pouca capacidade de se recuperar sozinha.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Artrose:</strong> desgaste progressivo da cartilagem, com dor, inchaço e rigidez.</li><li><strong>Condropatia:</strong> amolecimento ou fissuras numa área da cartilagem.</li><li><strong>Lesão de cartilagem:</strong> por trauma ou torção.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração com ácido hialurônico, quando indicada</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre artrose ou condropatia</a>
+    </article>
+    <article class="knee3d__panel" id="k-menisco-medial" data-k-panel="menisco-medial" aria-labelledby="k-menisco-medial-t">
+      <p class="knee3d__fig">Estrutura 6</p>
+      <h3 id="k-menisco-medial-t">Menisco medial</h3>
+      <p class="knee3d__what">Fica do lado de dentro do joelho, entre o fêmur e a tíbia. É uma almofada de fibrocartilagem em forma de C que distribui o peso, absorve impacto e ajuda a dar estabilidade à articulação.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão de menisco:</strong> pode vir de uma torção com o pé apoiado, comum no esporte, ou do desgaste com a idade. Causa dor na linha da articulação, inchaço e, às vezes, travamento.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão de menisco</a>
+    </article>
+    <article class="knee3d__panel" id="k-menisco-lateral" data-k-panel="menisco-lateral" aria-labelledby="k-menisco-lateral-t">
+      <p class="knee3d__fig">Estrutura 7</p>
+      <h3 id="k-menisco-lateral-t">Menisco lateral</h3>
+      <p class="knee3d__what">Fica do lado de fora do joelho. É mais fechado que o medial, quase em forma de O. Ele se move mais quando o joelho dobra e, como o medial, distribui o peso e protege a cartilagem.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão de menisco:</strong> em torções no esporte, às vezes junto com a lesão do ligamento cruzado anterior. Causa dor do lado de fora, inchaço e, às vezes, travamento.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão de menisco</a>
+    </article>
+    <article class="knee3d__panel" id="k-lca" data-k-panel="lca" aria-labelledby="k-lca-t">
+      <p class="knee3d__fig">Estrutura 8</p>
+      <h3 id="k-lca-t">Ligamento cruzado anterior</h3>
+      <p class="knee3d__what">Fica no centro do joelho e liga a tíbia ao fêmur, cruzando com o ligamento cruzado posterior. Impede que a tíbia escorregue para a frente e controla a rotação nas mudanças de direção, nos saltos e nas freadas.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão do ligamento cruzado anterior:</strong> costuma acontecer numa torção com o pé apoiado, no futebol, no vôlei, no basquete ou no esqui. O joelho incha e pode ficar instável, com sensação de falseio.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão do LCA</a>
+    </article>
+    <article class="knee3d__panel" id="k-lcp" data-k-panel="lcp" aria-labelledby="k-lcp-t">
+      <p class="knee3d__fig">Estrutura 9</p>
+      <h3 id="k-lcp-t">Ligamento cruzado posterior</h3>
+      <p class="knee3d__what">Também fica no centro do joelho, atrás do LCA. É mais grosso que ele. Impede que a tíbia vá para trás em relação ao fêmur.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão do ligamento cruzado posterior:</strong> costuma vir de uma pancada na frente da perna com o joelho dobrado, como em quedas ou acidentes de trânsito.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#conservador">Imobilização, quando indicada</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão de ligamento</a>
+    </article>
+    <article class="knee3d__panel" id="k-lcm" data-k-panel="lcm" aria-labelledby="k-lcm-t">
+      <p class="knee3d__fig">Estrutura 10</p>
+      <h3 id="k-lcm-t">Ligamento colateral medial</h3>
+      <p class="knee3d__what">É uma faixa larga do lado de dentro do joelho, do fêmur até a tíbia. Segura o joelho quando uma força o empurra para dentro.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Entorse ou lesão do ligamento colateral medial:</strong> em pancadas na parte de fora do joelho ou em torções. Causa dor do lado de dentro.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#conservador">Imobilização, quando indicada</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão de ligamento</a>
+    </article>
+    <article class="knee3d__panel" id="k-lcl" data-k-panel="lcl" aria-labelledby="k-lcl-t">
+      <p class="knee3d__fig">Estrutura 11</p>
+      <h3 id="k-lcl-t">Ligamento colateral lateral</h3>
+      <p class="knee3d__what">É um cordão do lado de fora do joelho, do fêmur até a cabeça da fíbula. Segura o joelho quando uma força o empurra para fora.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Lesão do ligamento colateral lateral:</strong> em pancadas na parte de dentro do joelho, às vezes junto com lesões de outros ligamentos. Causa dor do lado de fora.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão de ligamento</a>
+    </article>
+    <article class="knee3d__panel" id="k-tendao-patelar" data-k-panel="tendao-patelar" aria-labelledby="k-tendao-patelar-t">
+      <p class="knee3d__fig">Estrutura 12</p>
+      <h3 id="k-tendao-patelar-t">Tendão patelar</h3>
+      <p class="knee3d__what">Liga a ponta de baixo da patela à tuberosidade da tíbia. Leva a força do quadríceps até a perna para esticar o joelho em cada passo, salto e agachamento.</p>
+      <div class="knee3d__cols">
+        <div>
+          <p class="knee3d__sub">Condições ligadas</p>
+          <ul class="knee3d__conds"><li><strong>Tendinite patelar</strong> (também chamada de joelho do saltador): dor logo abaixo da patela, comum em quem salta, corre ou agacha com carga.</li><li><strong>Tendinopatia:</strong> quando a dor no tendão se arrasta por meses.</li></ul>
+        </div>
+        <div>
+          <p class="knee3d__sub">Tratamentos possíveis</p>
+          <ul class="knee3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li></ul>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm knee3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o joelho em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre tendinite patelar</a>
+    </article>
+    </div>
+    <p class="note note--edu">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
+  </div>
+</div>

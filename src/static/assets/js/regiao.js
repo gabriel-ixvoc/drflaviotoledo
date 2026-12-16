@@ -1,4 +1,4 @@
-/* Dr. Flávio Toledo · páginas de região (ombro, cotovelo, tornozelo e pé, esporte)
+/* Dr. Flávio Toledo · páginas de região (ombro, cotovelo, joelho, quadril, coluna, mão e punho, tornozelo e pé, esporte, tratamentos)
    Usa window.FT (main.js). Sem JS, as condições ficam abertas e os dois índices funcionam como links comuns.
    - Índice "Nesta página": marca a seção atual (.on e aria-current="true") no índice lateral (.toc, a partir de 1280 px)
      e no recolhível (.toc-m, abaixo de 1280 px), e escreve o nome dela no <summary> do .toc-m.
@@ -103,6 +103,35 @@
       toc.classList.toggle('is-off', shown.size > 0);
     });
     ends.forEach(function (el) { endIo.observe(el); });
+  }
+
+  /* sobre um capítulo azul-noite (3D, esporte), o índice lateral troca para a variante escura (.is-dark, completo.css) */
+  var navys = toc ? $$('.rg__main > .sec--navy') : [];
+  if (navys.length) {
+    var darkRaf = 0;
+    var darkChk = function () {
+      darkRaf = 0;
+      if (!toc.offsetParent) return;
+      var r = toc.getBoundingClientRect(), y = r.top + Math.min(r.height, 240) / 2;
+      toc.classList.toggle('is-dark', navys.some(function (s) { var b = s.getBoundingClientRect(); return b.top <= y && b.bottom >= y; }));
+    };
+    var darkAsk = function () { if (!darkRaf) darkRaf = requestAnimationFrame(darkChk); };
+    window.addEventListener('scroll', darkAsk, { passive: true });
+    window.addEventListener('resize', darkAsk);
+    darkChk();
+  }
+
+  /* altura da faixa "Nesta página" (só o <summary>, que fica preso sob o cabeçalho) em --toc-m-h no :root:
+     completo.css soma ao --header-h, o topo seguro dos módulos 3D. Some (0) quando o .toc-m não aparece (1280 px ou mais). */
+  if (tocM) {
+    var tocSum = $('summary', tocM), lastTocH = -1;
+    var pubToc = function () {
+      var h = tocSum && tocSum.offsetParent ? Math.round(tocSum.getBoundingClientRect().height) : 0;
+      if (h !== lastTocH) { lastTocH = h; document.documentElement.style.setProperty('--toc-m-h', h + 'px'); }
+    };
+    pubToc();
+    window.addEventListener('resize', pubToc);
+    if ('ResizeObserver' in window && tocSum) new ResizeObserver(pubToc).observe(tocSum);
   }
 
   /* índice recolhível: fecha com Esc e ao tocar fora */
