@@ -193,8 +193,8 @@
 .spine3d__play:hover { background: rgba(183,191,196, .14); }
 /* O "Dobrar e esticar" guarda o lugar antes do 3D (o style.css tem [hidden] { display: none !important }): sem salto quando aparece */
 .spine3d__play[hidden] { display: none; }
-.js .spine3d:not([data-module-state="error"]):not([data-s-mode="static"][data-module-state="ready"]) .spine3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
-html:not(.js) .spine3d__gonio, .spine3d[data-module-state="ready"][data-s-mode="static"] .spine3d__gonio, .spine3d[data-module-state="error"] .spine3d__gonio { display: none; }
+.js .spine3d:not([data-module-state="error"]):not([data-s-mode="static"][data-module-state="ready"]):not([data-module-state="lite"]) .spine3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
+html:not(.js) .spine3d__gonio, .spine3d[data-module-state="ready"][data-s-mode="static"] .spine3d__gonio, .spine3d[data-module-state="lite"] .spine3d__gonio, .spine3d[data-module-state="error"] .spine3d__gonio { display: none; }
 
 @media (max-width: 520px) {
   .spine3d__gonio { grid-template-columns: 112px minmax(0, 1fr); gap: .9rem; align-items: start; }
@@ -235,17 +235,10 @@ html:not(.js) .spine3d__gonio, .spine3d[data-module-state="ready"][data-s-mode="
 .spine3d__panel { display: none; }
 .spine3d__panel.is-active { display: block; animation: spine3d-in .55s var(--ease-out) both; }
 .spine3d:not(:has(.spine3d__list input:checked)) .spine3d__panel[data-s-panel="intro"] { display: block; }
-.spine3d__fig { margin: 0 0 .2rem; font: italic 400 1rem/1.2 var(--serif); color: var(--brass-deep); }
+
 .spine3d__panel h3 { margin-bottom: .7rem; }
 .spine3d__what { margin: 0 0 .8rem; line-height: 1.6; color: var(--fg); }
-.spine3d__cols { display: grid; gap: 1.1rem 1.6rem; margin: 1.1rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-@media (min-width: 560px) { .spine3d__cols { grid-template-columns: 1.25fr 1fr; } }
-.spine3d__cols .spine3d__sub { margin-bottom: .45rem; font: 600 var(--fs-micro)/1.4 var(--sans); letter-spacing: .02em; color: var(--fg-2); }
-.spine3d__conds, .spine3d__treat { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
-.spine3d__conds strong { font-weight: 600; color: var(--heading); }
-.spine3d__treat li { position: relative; padding-left: 1rem; }
-.spine3d__treat li::before { content: ""; position: absolute; left: 0; top: .78em; width: .6rem; height: 1px; border: 0; background: currentColor; opacity: .4; }
-.spine3d__cta { white-space: normal; text-align: left; }
+
 /* Condição ligada sem estrutura escolhida: a ficha ao lado do modelo mostra a condição (o que se vê e o que está em destaque) */
 .spine3d[data-s-cond]:not([data-s-cond=""]):not(:has(.spine3d__list input:checked)) .spine3d__panel[data-s-panel="intro"] { display: none; }
 .spine3d[data-s-cond]:not([data-s-cond=""]):not(:has(.spine3d__list input:checked)) .spine3d__panel[data-s-panel="cond"] { display: block; animation: spine3d-in .55s var(--ease-out) both; }
@@ -320,9 +313,6 @@ html:not(.js) .spine3d__gonio, .spine3d[data-module-state="ready"][data-s-mode="
 .js [data-module="spine3d"][data-s-mode="3d"], .js [data-module="spine3d"][data-module-state="error"], .js [data-module="spine3d"][data-module-state="ready"][data-s-mode="static"] { min-height: 0; }
 
 /* Cabeçalho centrado sobre a escultura (página /coluna/) */
-.spine-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.spine-head h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); font-weight: 270; letter-spacing: -.02em; }
-.spine-head .lede { max-width: 36rem; }
 
 /* Grão da página com um furo no visor do 3D (o módulo põe body.grain-hole e as medidas; ver grainHole no JS).
    Mesmas regras do hip3d.css: as duas folhas podem estar na mesma página sem conflito. */
@@ -353,8 +343,6 @@ body.grain-hole::after {
 /* >HAS */
 
 /* Textos "só sem 3D" e "só com 3D" da ficha de abertura: o style.css cobre o joelho e o quadril (data-k-mode, data-h-mode) */
-[data-module-state="ready"][data-s-mode="static"] .m3d-gl { display: none; }
-[data-module-state="ready"][data-s-mode="static"] .m3d-static { display: block; }
 
 /* Números sempre visíveis (02/12/2026): os pinos numerados aparecem em repouso, no desktop e no celular,
    e continuam clicáveis. O pino da estrutura escolhida dá lugar ao rótulo; nos modos que destacam poucas
@@ -374,16 +362,12 @@ body.grain-hole::after {
 .spine3d[data-s-cond]:not([data-s-cond=""]) .spine3d__pin:not(.is-selected) { opacity: .35; pointer-events: none; }
 
 /* Regras globais da origem (texto "Como usar" sem WebGL e a nota educativa), presas ao módulo */
-.spine3d .m3d-static { display: none; }
-html:not(.js) .spine3d .m3d-gl, [data-module-state="ready"][data-s-mode="static"] .m3d-gl { display: none; }
-html:not(.js) .spine3d .m3d-static, [data-module-state="ready"][data-s-mode="static"] .m3d-static { display: block; }
-.spine3d .note--edu { display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); line-height: 1.55; color: var(--fg-2); }
 
 /* ===== Pacote 6 (03/12/2026): letra mínima, pinos de 44 px, espera do modelo e "Comece pelo que você sente" ===== */
 
 /* Comece pelo que você sente: botões grandes, de frase curta, que escolhem a estrutura da lista */
 .spine3d__sint { display: grid; gap: .75rem; min-width: 0; }
-.spine3d__sint-t { margin: 0; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+
 .spine3d__sint-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .5rem; }
 .spine3d__sint-b {
   display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; min-height: 52px; padding: .6rem .9rem .6rem .8rem; text-align: left;
@@ -417,9 +401,7 @@ html:not(.js) .spine3d__sint { display: none; }   /* sem JS a lista fica aberta 
 .module-slot.spine3d .spine3d__abbr { font-size: .9375rem; }
 .module-slot.spine3d .spine3d__group legend { font-size: 1.0625rem; }
 .module-slot.spine3d .spine3d__clear { font-size: .9375rem; }
-.module-slot.spine3d .spine3d__conds, .module-slot.spine3d .spine3d__treat { font-size: 1.0625rem; }
-.module-slot.spine3d .spine3d__cols .spine3d__sub { font-size: .9375rem; }
-.module-slot.spine3d .note--edu { font-size: 1.0625rem; }
+
 .module-slot.spine3d .spine3d__caption { font-size: 1.0625rem; }
 .module-slot.spine3d .spine3d__gonio-note { font-size: 1.0625rem; }
 .module-slot.spine3d .spine3d__deg span { font-size: 1.0625rem; }
@@ -432,7 +414,7 @@ html:not(.js) .spine3d__sint { display: none; }   /* sem JS a lista fica aberta 
 .module-slot.spine3d .spine3d__spin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: .9375rem; }
 .module-slot.spine3d .spine3d__label { font-size: 1.0625rem; }
 .module-slot.spine3d .spine3d__status { font-size: 1.0625rem; }
-.module-slot.spine3d .spine3d__cta { font-size: 1rem; }
+
 .module-slot.spine3d .dial__nums text { font-size: 21px; }
 @media (min-width: 1000px) { .module-slot.spine3d .dial__nums text { font-size: 17px; } }   /* dial de 172 px: 14,6 px */
 @media (max-width: 699px) { .module-slot.spine3d .dial__nums { display: none; } }          /* dial de 92 a 112 px: o número grande ao lado já dá o ângulo */
@@ -480,12 +462,61 @@ html:not(.js) .spine3d__sint { display: none; }   /* sem JS a lista fica aberta 
 
 /* Celular deitado (QA 03/12/2026): a moldura do 3D cabe na altura da tela, abaixo do topo, como na mão. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .spine3d__viewport, .knee-chapter--vitrine .spine3d__viewport { aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
+  .spine3d__viewport{ aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
 }
 
 /* Letra (QA 03/12/2026, público 60+): frases com 1.0625rem; botões, contadores e rótulos curtos com 1rem no mínimo. */
-.module-slot.spine3d .spine3d__sint-b, .module-slot.spine3d .spine3d__gonio-note, .module-slot.spine3d .note--edu { font-size: 1.0625rem; }
+.module-slot.spine3d .spine3d__sint-b,.module-slot.spine3d .spine3d__gonio-note{ font-size: 1.0625rem; }
 .module-slot.spine3d .spine3d__views button, .module-slot.spine3d .spine3d__reset { font-size: 1rem; }
 .module-slot.spine3d .spine3d__drawer > summary span, .module-slot.spine3d .spine3d__n, .module-slot.spine3d .spine3d__abbr, .module-slot.spine3d .spine3d__range-label { font-size: 1rem; }
 .module-slot.spine3d .spine3d__cond-row button, .module-slot.spine3d .spine3d__conds-pick legend { font-size: 1rem; }
 .module-slot.spine3d .spine3d__cond-key, .module-slot.spine3d .spine3d__cond-hint { font-size: 1.0625rem; }
+
+/* ===== Rodada site-enxuto (17/12/2026, docs/site-enxuto.md §4) =====
+   Fichas com nome e 1 a 2 frases (sem colunas de condições e tratamentos, sem agendar); números da lista em itálico,
+   sem círculo; o controle de movimento fica atrás de "Medir o movimento" no celular (o spine3d.js abre no computador). */
+.spine3d__medir { grid-area: gonio; min-width: 0; }
+.spine3d__medir > .spine3d__gonio { grid-area: auto; }
+.spine3d__medir-t { display: none; }
+@media (max-width: 699px) {
+  .spine3d__medir { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .spine3d__medir-t {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; cursor: pointer; list-style: none;
+    font: 400 1.15rem/1.2 var(--serif); color: var(--heading);
+  }
+  .spine3d__medir-t::-webkit-details-marker { display: none; }
+  .spine3d__medir-t::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+  .spine3d__medir[open] > .spine3d__medir-t::after { transform: translateY(2px) rotate(-135deg); }
+  .spine3d__medir-t:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+  .spine3d__medir[open] > .spine3d__gonio { padding-bottom: 1rem; }
+}
+html:not(.js) .spine3d__medir, .spine3d[data-module-state="ready"][data-s-mode="static"] .spine3d__medir, .spine3d[data-module-state="lite"] .spine3d__medir, .spine3d[data-module-state="error"] .spine3d__medir { display: none; }
+.module-slot.spine3d .spine3d__n { width: auto; min-width: 1.1em; height: auto; border: 0; border-radius: 0; background: none; box-shadow: none; font: italic 400 1.0625rem/1 var(--serif); color: var(--fg-2); }
+.module-slot.spine3d .spine3d__item:has(input:checked) .spine3d__n { background: none; box-shadow: none; color: var(--mint); }
+.spine3d__panel h3 { margin-bottom: .6rem; }
+.spine3d__what { margin-bottom: 0; max-width: 52ch; }
+.spine3d__panel .spine3d__what + .spine3d__what { margin-top: .6rem; }
+
+/* Ordem: no celular, o modelo, depois "Comece pelo que você sente" (e a ficha) e, por último, "Medir o movimento";
+   no computador, o controle de movimento vai para a coluna da direita, abaixo da ficha: o capítulo fica com ~1 tela de altura. */
+@media (max-width: 699px) {
+  .module-slot.spine3d { grid-template-areas: "stage" "side" "gonio"; }
+  .spine3d__medir { border-top: 0; margin-top: -1.1rem; }   /* emenda no filete de baixo de "Ver todas as estruturas" */
+  .spine3d__medir-t { font: 500 1.0625rem/1.25 var(--sans); }
+  .spine3d:has(.spine3d__list input:checked) .spine3d__medir { margin-top: 0; border-top: 1px solid var(--line); }   /* com a ficha aberta, volta o filete */
+}
+@media (min-width: 1000px) {
+  .module-slot.spine3d { grid-template-areas: "stage side" "stage gonio"; grid-template-rows: auto 1fr; row-gap: 2.25rem; }
+  .spine3d__side { position: static; }
+  .spine3d__medir { align-self: start; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .spine3d__medir .spine3d__gonio { gap: 1.5rem; align-items: start; }
+}
+/* condições no modelo: links de texto em linha (sem chip, como no joelho e no quadril); a escolhida fica sublinhada */
+.module-slot.spine3d .spine3d__cond-row { column-gap: 22px; row-gap: 0; }
+.module-slot.spine3d .spine3d__cond-row button { padding: 0; border: 0; border-radius: 0; background: none; color: var(--fg); text-decoration: underline 1px; text-decoration-color: rgba(183,191,196, .45); text-underline-offset: 6px; }
+.module-slot.spine3d .spine3d__cond-row button:hover:not(:disabled) { background: none; color: var(--heading); text-decoration-color: currentColor; }
+.module-slot.spine3d .spine3d__cond-row button[aria-pressed="true"] { background: none; color: var(--heading); text-decoration-color: var(--champagne); text-decoration-thickness: 2px; }
+/* sem estrutura escolhida, a ficha não ocupa lugar (o estado vazio "Escolha uma estrutura" saiu: o lede já diz o que fazer) */
+.spine3d:not(:has(.spine3d__list input:checked)) .spine3d__panels { display: none; }
+/* 3D leve (docs/site-enxuto.md): gravura com "Ver em 3D" (PC sem placa de vídeo ou lento). Os controles do 3D não aparecem. */
+.spine3d[data-module-state="lite"] .spine3d__tools, .spine3d[data-module-state="lite"] .spine3d__chip { display: none !important; }

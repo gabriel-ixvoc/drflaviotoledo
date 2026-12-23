@@ -1,16 +1,18 @@
+<!-- Chamada final. Metas da página: "ctaTitle" (a pergunta curta, ex.: "Dor no <em>joelho?</em>"),
+     "ctaMsg" (mensagem do WhatsApp) e, opcional, "ctaLede" (a frase; não repetir o verbo do título).
+     Um botão só (data-book abre a folha das unidades). Sem CRM aqui: ele fica na abertura e no rodapé. -->
 <section class="cta" aria-labelledby="cta-h">
   <div class="wrap cta__grid">
     <div class="cta__txt">
       <h2 class="cta__h" id="cta-h">{{page:ctaTitle|Vamos entender o seu <em>caso?</em>}}</h2>
-      <p class="lede">Conte o que está sentindo pelo WhatsApp. A equipe marca a consulta no consultório mais perto de você.</p>
+      <p class="lede">{{page:ctaLede|A equipe marca a consulta pelo WhatsApp, no consultório mais perto de você.}}</p>
       <div class="cta__acts">
         <a class="btn btn--lg" href="/consultorios/#agendar" data-book data-msg="{{page:ctaMsg|}}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar consulta</a>
-        <a class="link" href="{{site:doctoralia}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários no Doctoralia</a>
       </div>
     </div>
     <figure class="cta__dr">
       <div class="print pm-rv"><img src="/assets/img/dr-retrato-640.webp" srcset="/assets/img/dr-retrato-640.webp 640w, /assets/img/dr-retrato-1080.webp 1080w" sizes="(min-width:1024px) 400px, 74vw" width="1080" height="1350" alt="Dr. Flávio Toledo, de terno e gravata azul, sorrindo no consultório." loading="lazy" decoding="async"></div>
-      <figcaption class="figcap figcap--dr"><b>Dr. Flávio Pinto de Toledo</b><span class="mono">{{site:crm}} · {{site:rqe}}</span></figcaption>
+      <figcaption class="figcap figcap--dr"><b>Dr. Flávio Pinto de Toledo</b></figcaption>
     </figure>
   </div>
 </section>

@@ -1,6 +1,5 @@
-/* Dr. Flávio Toledo · /tratamentos/ (meta "css":["tratamentos"]). Usa o template de região (regiao.css) e as pontes de completo.css.
-   Só o que a página tem de próprio: o parágrafo de fecho dentro de uma condição (.cond__mais) e o respiro das pontes. */
-body.rgp--tratamentos .cond__mais{margin-top:28px;max-width:38em;font-size:17px;line-height:1.6;color:var(--grafite)}
-body.rgp--tratamentos .cond__mais .link{display:inline-flex;align-items:center;min-height:44px}
-body.rgp--tratamentos .cond__body>.pontes{margin-top:28px}
-body.rgp--tratamentos .cond__body>.path+.pontes{margin-top:32px}
+/* Dr. Flávio Toledo · /tratamentos/ (meta "css":["tratamentos"]). Rodada site-enxuto.
+   A página usa o molde comum: a "lista que abre" (details.cond, regiao.css), as pontes em linha de texto e o caminho
+   (completo.css). Aqui fica só o que é dela: o respiro das pontes dentro de um tratamento. */
+body.rgp--tratamentos .cond__body>.pontes{margin-top:8px;margin-bottom:-8px}
+/* desktop: título à esquerda e a lista à direita vêm do molde comum (regiao.css, .conds>.wrap) */

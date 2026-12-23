@@ -3,7 +3,7 @@
    O HTML (src/partials/mao3d-modulo.html) já traz o conteúdo: a gravura 2D (img/mao3d/mao-fallback.svg), a ficha,
    a lista das seis condições (links para as fichas estáticas) e as fichas estáticas (.m3d-todas), que são a
    alternativa sem JS ou sem WebGL. Montado, a lista vira botões de seleção (aria-pressed), a ficha (aria-live)
-   mostra o texto, os tratamentos possíveis e o WhatsApp, e o palco (.m3d-cena, foco pelo Tab) gira com as setas;
+   mostra o lugar, o nome e o texto (rodada site-enxuto: sem tratamentos e sem WhatsApp na ficha), e o palco (.m3d-cena, foco pelo Tab) gira com as setas;
    Esc volta à pele. Three.js r170 local (assets/vendor/three-r170/, com MarchingCubes, BufferGeometryUtils e
    OrbitControls em three-addons/). A parte "por dentro" fica em mao3d-dentro.js (import relativo, mesma pasta).
    Movimento reduzido (window.COE.reduceMotion(), o shim do main.js, ou prefers-reduced-motion): sem balanço, sem pulso, transições instantâneas.
@@ -17,23 +17,17 @@ const ORDEM = ['tunel-do-carpo', 'de-quervain', 'rizartrose', 'dedo-em-gatilho',
 /* ---------- Conteúdo (CFM: texto educativo, sem promessa de resultado). Igual às fichas estáticas do partial. ---------- */
 const CONDICOES = {
   'tunel-do-carpo': { n: 1, nome: 'Túnel do carpo', onde: 'Punho, lado da palma',
-    texto: 'O nervo mediano passa por um canal estreito no punho. Quando fica apertado, a mão pode formigar, principalmente à noite.',
-    trat: ['Órtese de punho para usar à noite', 'Medicação para a dor, quando indicada', 'Fisioterapia e reabilitação', 'Infiltração, quando indicada', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'O nervo mediano passa por um canal estreito no punho. Quando fica apertado, a mão pode formigar, principalmente à noite.' },
   'de-quervain': { n: 2, nome: 'De Quervain', onde: 'Punho, lado do polegar',
-    texto: 'A bainha de dois tendões do polegar inflama e engrossa na lateral do punho. Costuma doer ao segurar, torcer ou pegar um bebê no colo.',
-    trat: ['Órtese que apoia o polegar e o punho', 'Medicação para a dor, quando indicada', 'Fisioterapia e reabilitação', 'Infiltração, quando indicada', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'A bainha de dois tendões do polegar inflama e engrossa na lateral do punho. Costuma doer ao segurar, torcer ou pegar um bebê no colo.' },
   'rizartrose': { n: 3, nome: 'Rizartrose', onde: 'Base do polegar',
-    texto: 'Desgaste da articulação na base do polegar. A dor aparece ao fazer pinça, abrir potes ou girar uma chave.',
-    trat: ['Órtese para a base do polegar', 'Medicação para a dor, quando indicada', 'Fisioterapia, com orientação para poupar a articulação', 'Infiltração, quando indicada', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'Desgaste da articulação na base do polegar. A dor aparece ao fazer pinça, abrir potes ou girar uma chave.' },
   'dedo-em-gatilho': { n: 4, nome: 'Dedo em gatilho', onde: 'Base do dedo, na palma',
-    texto: 'O tendão que dobra o dedo engrossa e prende na entrada da polia, um anel na base do dedo. O dedo trava ou estala ao abrir.',
-    trat: ['Órtese e repouso do dedo', 'Medicação para a dor, quando indicada', 'Infiltração, quando indicada', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'O tendão que dobra o dedo engrossa e prende na entrada da polia, um anel na base do dedo. O dedo trava ou estala ao abrir.' },
   'dupuytren': { n: 5, nome: 'Dupuytren', onde: 'Palma, rumo ao anelar',
-    texto: 'Um espessamento do tecido da palma forma nódulos e cordões que, com o tempo, podem puxar o dedo para dentro.',
-    trat: ['Acompanhamento, medindo quanto o dedo deixa de esticar', 'Fisioterapia depois de um procedimento, quando indicada', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'Um espessamento do tecido da palma forma nódulos e cordões que, com o tempo, podem puxar o dedo para dentro.' },
   'cisto-sinovial': { n: 6, nome: 'Cisto sinovial', onde: 'Dorso do punho',
-    texto: 'Um caroço com líquido, mais comum no dorso do punho. Nem todo cisto precisa de tratamento; muitas vezes é só acompanhado.',
-    trat: ['Acompanhamento', 'Órtese e medicação nas fases de dor, quando indicadas', 'Encaminhamento para cirurgia, quando indicada'] },
+    texto: 'Um caroço com líquido, mais comum no dorso do punho. Nem todo cisto precisa de tratamento; muitas vezes é só acompanhado.' },
 };
 /* ponto aproximado (canônico) e direção para fora; o JS projeta o ponto na superfície */
 const REGIOES = [
@@ -466,7 +460,8 @@ function montaCena(raiz, el, opts, perf) {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  // 3D leve: densidade até 1,25 no desktop e 1,5 no toque (como os outros 3D); 1 quando a placa é lenta
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, opts.leve ? 1 : matchMedia('(pointer: coarse)').matches ? 1.5 : 1.25));
   renderer.domElement.setAttribute('aria-hidden', 'true');
   cena.appendChild(renderer.domElement);
 
@@ -571,12 +566,19 @@ function montaCena(raiz, el, opts, perf) {
   /* palma / dorso */
   el.vistas.forEach(b => b.addEventListener('click', () => { parar(); marcaVista(b.dataset.vista); giraPara(b.dataset.vista === 'dorso' ? Math.PI : 0); }));
   /* a legenda da Fig. 2 acompanha o lado à vista (palma ou dorso); no modo "por dentro" ela é a Fig. 3 */
-  const LEGENDA_VISTA = { palma: 'Fig. 2. A mão em vista palmar. Ilustração esquemática, fora de escala.', dorso: 'Fig. 2. A mão em vista dorsal. Ilustração esquemática, fora de escala.' };
+  const LEGENDA_VISTA = { palma: 'A mão em vista palmar. Ilustração esquemática, fora de escala.', dorso: 'A mão em vista dorsal. Ilustração esquemática, fora de escala.' };
+  /* rótulo "Fig. N" no mesmo desenho das pranchas do site (.figcap .fig: mono, caixa alta, azul) */
+  const poeLegenda = (n, t) => {
+    if (el.legenda.dataset.leg === n + t) return;
+    el.legenda.dataset.leg = n + t;
+    const f = document.createElement('span'); f.className = 'fig'; f.textContent = 'Fig. ' + n;
+    el.legenda.replaceChildren(f, document.createTextNode(t));
+  };
   let vistaAtual = 'palma';
   const marcaVista = v => {
     vistaAtual = v;
     el.vistas.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.vista === v)));
-    if (!emDentro && el.legenda.textContent !== LEGENDA_VISTA[v]) el.legenda.textContent = LEGENDA_VISTA[v];
+    if (!emDentro) poeLegenda(2, LEGENDA_VISTA[v]);
   };
   const ladoAVista = () => Math.abs(azimute()) > Math.PI / 2 ? 'dorso' : 'palma';
 
@@ -602,12 +604,10 @@ function montaCena(raiz, el, opts, perf) {
     el.regiao.textContent = emDentro ? 'Por dentro · ' + c.onde : c.onde;
     el.titulo.textContent = c.nome;
     el.texto.textContent = emDentro ? TEXTOS_DENTRO[slug].texto : c.texto;
-    el.legenda.textContent = emDentro ? `Fig. 3. ${TEXTOS_DENTRO[slug].fig}. Ilustração esquemática, fora de escala.` : LEGENDA_VISTA[vistaAtual];
+    if (emDentro) poeLegenda(3, `${TEXTOS_DENTRO[slug].fig}. Ilustração esquemática, fora de escala.`); else poeLegenda(2, LEGENDA_VISTA[vistaAtual]);
     el.dentro.forEach(b => { b.hidden = false; b.setAttribute('aria-label', (emDentro ? 'Voltar à pele: ' : 'Ver por dentro: ') + c.nome); });
-    el.trat.textContent = '';
-    c.trat.forEach(t => { const li = document.createElement('li'); li.textContent = t; el.trat.appendChild(li); });
-    el.tratBloco.hidden = false;
-    if (el.cta) el.cta.hidden = false;
+    // Rodada site-enxuto (17/12/2026): a ficha fica com o lugar, o nome e 1 a 2 frases; sem lista de tratamentos e sem agendar
+    // (o que costuma ser feito está nas condições da página, logo abaixo).
     pede();
   }
   const kD = { de: 0, para: 0, t0: 0, dur: 0 };
@@ -646,7 +646,7 @@ function montaCena(raiz, el, opts, perf) {
   };
   const revelaFicha = () => requestAnimationFrame(() => {
     if (!fichaTopo) return;
-    const r = fichaTopo.getBoundingClientRect(), topo = topoLivre(), fundo = innerHeight - 16;
+    const r = fichaTopo.getBoundingClientRect(), topo = topoLivre(), fundo = innerHeight - (() => { const w = document.getElementById('waBar'); if (!w || !w.classList.contains('is-on')) return 16; const q = w.getBoundingClientRect(); return q.top < innerHeight && q.height ? innerHeight - q.top + 12 : 16; })();   // desconta a barra do WhatsApp do celular
     let d = 0;
     if (r.top < topo) d = r.top - topo;
     else if (r.bottom > fundo) d = Math.min(r.bottom - fundo, r.top - topo);
@@ -781,11 +781,13 @@ function montaCena(raiz, el, opts, perf) {
 
   ro.observe(cena);
   tamanho();
-  raiz.classList.add('m3d--pronto');
-  pede();
+  pede();   // 3D leve: o canvas só aparece com mostrar() (m3d--pronto), depois da sonda de FPS em carregar()
   return {
     seleciona, porDentro: alternaDentro, girar: giraPara,
     dentro,
+    mostrar() { raiz.classList.add('m3d--pronto'); },
+    _desenha: () => renderer.render(scene, camera), _gl: renderer.getContext(),
+    _leve() { if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); tamanho(); } },
     destruir() {
       destruido = true; ro.disconnect(); io.disconnect(); reduz.removeEventListener('change', aoMudarMovimento);
       document.removeEventListener('visibilitychange', aoVoltar);
@@ -796,6 +798,8 @@ function montaCena(raiz, el, opts, perf) {
 
 /* ---------- Componente ---------- */
 function temWebGL() {
+  const C = window.COE;
+  if (C && typeof C.webgl2 === 'function') return C.webgl2();   // 3D leve: a detecção única do main.js (o three r170 pede WebGL 2)
   try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
   catch (e) { return false; }
 }
@@ -812,10 +816,15 @@ export function montarMao3D(raiz) {
   raiz.mao3d = api;
   if (!q('.m3d-palco') || !temWebGL()) { raiz.classList.add('m3d--sem3d'); api.pronto = Promise.resolve(false); return api; }
 
-  const carregar = () => new Promise(resolve => {
+  const C = window.COE;
+  const carregar = (pedido = false) => new Promise(resolve => {
     const io = new IntersectionObserver(async es => {
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect();
+      // selo sobre o pôster enquanto o three.js e a malha chegam; o CSS o esconde com .m3d--pronto ou .m3d--sem3d
+      const selo = document.createElement('p');
+      selo.className = 'm3d-status'; selo.setAttribute('role', 'status'); selo.textContent = 'Montando o modelo 3D';
+      q('.m3d-quadro')?.appendChild(selo);
       const t0 = performance.now();
       try {
         const [T, MC, BGU, OC, D] = await Promise.all([
@@ -830,12 +839,12 @@ export function montarMao3D(raiz) {
         api.perf.carregaMs = Math.round(performance.now() - t0);
         await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
         // a lista vira controle: os links (para as fichas estáticas) passam a ser botões de seleção
+        const trocas = [];
         raiz.querySelectorAll('a.m3d-item').forEach(a => {
           const b = document.createElement('button');
           b.type = 'button'; b.className = a.className; b.dataset.slug = a.dataset.slug; b.innerHTML = a.innerHTML; b.setAttribute('aria-pressed', 'false');
-          a.replaceWith(b);
+          a.replaceWith(b); trocas.push([a, b]);
         });
-        q('.m3d-ctrl').hidden = false; q('.m3d-dica').hidden = false;
         const cenaEl = q('.m3d-cena');
         cenaEl.tabIndex = 0; cenaEl.setAttribute('role', 'group'); cenaEl.setAttribute('aria-roledescription', 'modelo 3D');
         cenaEl.setAttribute('aria-label', 'Mão em três dimensões. Use as setas para girar; escolha uma condição na lista.');
@@ -845,10 +854,33 @@ export function montarMao3D(raiz) {
           cena: cenaEl, marcas: q('.m3d-marcas'), rotulos: q('.m3d-rotulos'), dica: q('.m3d-dica'), legenda: q('.m3d-legenda'), debug,
           vistas: [...raiz.querySelectorAll('.m3d-vista')], dentro: [...raiz.querySelectorAll('[data-m3d-dentro]')],
           regiao: q('.m3d-ficha__regiao'), titulo: q('.m3d-ficha__titulo'), texto: q('.m3d-ficha__texto'),
-          tratBloco: q('.m3d-ficha__trat'), trat: q('.m3d-ficha__trat ul'), cta: q('.m3d-ficha__cta'),
           itens: () => [...raiz.querySelectorAll('.m3d-item')],
         };
-        const cenaApi = montaCena(raiz, el, { montaDentro: D.montaDentro }, api.perf);
+        const lenta = !!(C && typeof C.gpuLenta === 'function' && C.gpuLenta());
+        const cenaApi = montaCena(raiz, el, { montaDentro: D.montaDentro, leve: pedido && lenta }, api.perf);
+        // 3D leve: 15 quadros com a mão ainda atrás da gravura (sonda do main.js). < 24 fps: densidade 1; < 15 fps:
+        // volta tudo à gravura com "Ver em 3D". Quem pediu o 3D (botão) nunca volta; sem placa de vídeo, nem mede.
+        let nivel = 'ok';
+        if (pedido && lenta) nivel = 'leve';
+        else if (C && typeof C.nivel3d === 'function') {
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          nivel = await C.nivel3d(cenaApi._desenha, cenaApi._gl);
+          api.perf.sondaFps = C.nivel3d.ultimo || 0;
+          if (pedido && nivel === 'gravura') nivel = 'leve';
+        }
+        api.perf.nivel = nivel;
+        if (nivel !== 'ok') cenaApi._leve();
+        if (nivel === 'gravura') {
+          cenaApi.destruir();
+          trocas.forEach(([a, b]) => b.replaceWith(a));
+          el.marcas.textContent = ''; el.rotulos.textContent = ''; el.dentro.forEach(b => { b.hidden = true; });
+          ['tabindex', 'role', 'aria-roledescription', 'aria-label'].forEach(n => cenaEl.removeAttribute(n));
+          selo.remove(); debug?.remove();
+          if (C.oferecer3d(raiz, botaoAbrir(''), abrirEFocar)) { resolve(false); return; }
+          raiz.classList.add('m3d--sem3d'); resolve(false); return;
+        }
+        q('.m3d-ctrl').hidden = false; q('.m3d-dica').hidden = false;
+        cenaApi.mostrar();
         Object.assign(api, cenaApi);
         resolve(true);
       } catch (e) {
@@ -861,15 +893,23 @@ export function montarMao3D(raiz) {
     api.destruir = () => io.disconnect();
   });
   /* movimento reduzido: fica a gravura, com um botão para abrir o 3D só se a pessoa quiser */
-  const C = window.COE;
+  const botaoAbrir = (txt) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'm3d-abrir'; b.textContent = txt;
+    q('.m3d-quadro').appendChild(b);
+    return b;
+  };
+  api.abrir = () => { q('.m3d-abrir')?.remove(); api.pronto = carregar(true); return api.pronto; };
+  const abrirEFocar = () => api.abrir().then(ok => { if (ok) q('.m3d-cena')?.focus({ preventScroll: true }); return ok; });
   const reduzAgora = (C && typeof C.reduceMotion === 'function' && C.reduceMotion()) || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduzAgora) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'm3d-abrir'; b.textContent = 'Abrir o modelo 3D';
-    q('.m3d-quadro').appendChild(b);
+    botaoAbrir('Abrir o modelo 3D').addEventListener('click', abrirEFocar, { once: true });
     api.pronto = Promise.resolve(false);
-    api.abrir = () => { b.remove(); api.pronto = carregar(); return api.pronto; };
-    b.addEventListener('click', () => { api.abrir().then(ok => { if (ok) q('.m3d-cena')?.focus({ preventScroll: true }); }); }, { once: true });
+    return api;
+  }
+  /* 3D leve (docs/site-enxuto.md): WebGL sem placa de vídeo. O three.js nem baixa; fica a gravura com "Ver em 3D". */
+  if (C && typeof C.gpuLenta === 'function' && C.gpuLenta() && C.oferecer3d(raiz, botaoAbrir(''), abrirEFocar)) {
+    api.pronto = Promise.resolve(false);
     return api;
   }
   api.pronto = carregar();

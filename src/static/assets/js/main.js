@@ -1,7 +1,7 @@
 /* Dr. Flávio Toledo · interações do site (JavaScript puro, sem dependências)
 
    main.js carrega antes dos outros scripts (todos com defer, na ordem do layout:
-   main.js, regiao.js, onde-doi.js, quiz.js, esporte-abas.js) e expõe a API window.FT:
+   main.js, regiao.js, onde-doi.js, esporte-abas.js, premium.js) e expõe a API window.FT:
 
    FT.$(seletor, raiz?)              -> Element|null     querySelector (raiz padrão: document)
    FT.$$(seletor, raiz?)             -> Element[]        querySelectorAll convertido em array
@@ -22,13 +22,15 @@
         quadril, joelho, tornozelo. Com onPick(chave), cada região vira role=button (clique, Enter, Espaço).
         light(['ombro']) acende as regiões passadas.
    FT.refreshBook()                  -> void             refaz a observação dos controles de agendar
-        (chame depois de montar ou mostrar por JS um [data-book], o questionário etc.).
+        (chame depois de montar ou mostrar por JS um [data-book] ou outro botão de WhatsApp).
    FT.mount(el)                      -> Promise          monta já um [data-module] (sem esperar a rolagem)
 
    Módulos sob demanda (3D e outros): <div data-module="knee3d" data-module-src="/assets/js/knee3d.js?v={{v:assets/js/knee3d.js}}"
         data-module-css="/assets/css/knee3d.css?v={{v:assets/css/knee3d.css}}"> (o CSS é opcional). Perto da tela o main.js
         carrega o CSS, faz import(src) e chama export default(el). data-module-state: loading | ready | error | missing.
-   window.COE = window.Pastore = { reduceMotion(), loadScript(src), loadCss(href), loadGsap() }  (shim dos módulos)
+   window.COE = window.Pastore = { reduceMotion(), loadScript(src), loadCss(href), loadGsap(),
+       gpuLenta(), webgl2(), nivel3d(desenha, gl), oferecer3d(el, botao, abrir) }  (shim dos módulos; os quatro últimos: "3D leve")
+  data-module-state também pode ser 'lite': o módulo 3D ficou na gravura com "Ver em 3D" (PC sem placa ou lento).
    html.reduce                       classe presente enquanto o sistema pede movimento reduzido
 */
 (function () {
@@ -82,7 +84,7 @@
     burger.addEventListener('click', function () { setMenu(!menuOpen()); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen()) setMenu(false); });
     $$('a:not([data-book])', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
-    var wide = window.matchMedia('(min-width:1121px)');
+    var wide = window.matchMedia('(min-width:1024px)');
     var onWide = function () { if (wide.matches) setMenu(false, false); };
     if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
@@ -106,7 +108,11 @@
     if (!a) return;
     var from = a;
     if (menu && menu.contains(a)) { setMenu(false, false); from = burger; }
-    if (openSheet(a.dataset.msg || '', from)) e.preventDefault();
+    /* a barra de baixo, o cabeçalho e o menu não têm data-msg: usam a mensagem da página (a do botão da abertura),
+       para quem agenda pela barra no ombro mandar "avaliação do ombro" e não a mensagem genérica */
+    var msg = a.dataset.msg;
+    if (msg == null) { var p = $('main [data-book][data-msg]:not([data-msg=""])'); msg = p ? p.dataset.msg : ''; }
+    if (openSheet(msg, from)) e.preventDefault();
   });
   /* ao sair da página (View Transitions), não levar menu nem folha abertos para o retrato */
   window.addEventListener('pageswap', function () {
@@ -118,17 +124,22 @@
   var waBar = $('#waBar');
   /* a abertura só conta como "Agendar" se tiver um botão de agendar de verdade
      (/duvidas/ e /consultorios/ não têm: lá a abertura só segura a barra, não esconde o botão do cabeçalho) */
-  /* na capa conta o botão do seletor (não a linha das unidades): com só as unidades na tela, a barra ainda aparece */
-  var heroCtrl = $('.hero [data-picker-go]') || $('.pg-hero [data-book]');
+  /* a 404 (.e404) conta como abertura: o botão dela fica no alto, como o de uma capa */
+  var heroCtrl = $('.hero [data-book], .pg-hero [data-book], .e404 [data-book]');
   var heroBtn = heroCtrl || $('.hero, .pg-hero');
-  var seen = new Set(), heroPassed = !heroBtn, heroFull = false, io = null;
-  /* o questionário aberto também conta (o seletor fica montado em partes: a lógica do quiz mora em quiz.js);
-     observa os botões, não os contêineres (.cta, #agendar), para o cabeçalho não ficar sem "Agendar" */
-  var BOOK = '[data-book], [data-picker-go], [data-' + 'quiz]:not([hidden]), .btn--un, .foot';
+  var seen = new Set(), heroPassed = !heroBtn, heroFull = false, io = null, ioWait = false;
+  /* conta como "Agendar" todo botão que abre a folha (data-book) ou leva direto ao WhatsApp (a.btn com wa.me:
+     os das unidades em /consultorios/ e o "Abrir no WhatsApp" do contato em etapas), e o opt-in [data-book-ctl].
+     Observa os botões, não os contêineres (.cta, #agendar), para o cabeçalho não ficar sem "Agendar".
+     O rodapé (.foot) só segura a barra de baixo: os telefones dele não escondem o botão do cabeçalho. */
+  var BOOK = '[data-book], [data-book-ctl], .btn--un, a.btn[href*="wa.me"], .foot';
   function ctaShown() { return !!hdrCta && getComputedStyle(hdrCta).display !== 'none'; }
   function barUpdate() {
     var busy = seen.size > 0, ctrl = heroFull || menuOpen();
     seen.forEach(function (x) { if (!x.matches('.foot') && (heroCtrl || x !== heroBtn)) ctrl = true; });
+    /* até a primeira leitura do observador, a abertura com botão conta como visível: o Agendar do cabeçalho
+       (que já sai escondido no HTML dessas páginas) não pisca ao carregar nem ao redimensionar */
+    if (ioWait && heroCtrl) ctrl = true;
     /* o botão do cabeçalho some enquanto houver outro "Agendar" visível (a abertura, um cartão, a seção final) */
     if (hdrCta) hdrCta.classList.toggle('is-hidden', ctrl);
     if (!waBar) return;
@@ -142,32 +153,34 @@
     if (!('IntersectionObserver' in window)) { heroPassed = true; barUpdate(); return; }
     var h = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
     io = new IntersectionObserver(function (es) {
+      ioWait = false;
       es.forEach(function (e) {
+        var on = e.isIntersecting;
         if (e.target === heroBtn) {
           heroFull = !!heroCtrl && e.intersectionRatio > 0.99;
-          /* passou a abertura; ou, ao carregar (celular), o botão de agendar da abertura ainda está abaixo da dobra:
-             a barra aparece e some quando ele entra na tela (nunca dois "Agendar") */
-          heroPassed = !e.isIntersecting && (e.boundingClientRect.bottom <= h + 1 || (!!heroCtrl && e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : window.innerHeight) - 1));
+          if (heroCtrl) {
+            /* o botão da abertura só conta como "Agendar" com metade dele à vista: uma tira na borda de baixo
+               (celular deitado, 320 px) não é um botão que se usa, e aí a barra de baixo (ou a do cabeçalho) assume.
+               Fora da tela (acima ou abaixo da dobra), a barra aparece e some quando ele entra (nunca dois "Agendar") */
+            on = e.intersectionRatio >= 0.5;
+            heroPassed = !on;
+          } else {
+            /* abertura sem botão (/duvidas/, /consultorios/): a barra só aparece depois que ela sai por cima */
+            heroPassed = !on && e.boundingClientRect.bottom <= h + 1;
+          }
         }
-        if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+        if (on) seen.add(e.target); else seen.delete(e.target);
       });
       barUpdate();
-    }, { rootMargin: '-' + h + 'px 0px 0px 0px', threshold: [0, 1] });
+    }, { rootMargin: '-' + h + 'px 0px 0px 0px', threshold: [0, 0.5, 1] });
     $$(BOOK).forEach(function (x) { if (!x.closest('#waBar, #menu, #hdr, dialog')) io.observe(x); });
-    if (heroBtn && !heroBtn.closest('#hdr')) io.observe(heroBtn);
+    if (heroBtn && !heroBtn.closest('#hdr')) { io.observe(heroBtn); ioWait = true; }
     barUpdate();
   }
   var lastHdr = 0;
   window.addEventListener('resize', function () {
     var h = hdr ? Math.round(hdr.getBoundingClientRect().height) : 0;
     if (h !== lastHdr) { lastHdr = h; refreshBook(); } else barUpdate();
-  });
-
-  /* ---------- escolha do consultório (capa) ---------- */
-  $$('[data-picker]').forEach(function (f) {
-    var go = $('[data-picker-go]', f);
-    function upd() { var u = $('input:checked', f); go.href = wa(u ? u.value : 'alphaville'); }
-    f.addEventListener('change', upd); f.addEventListener('submit', function (e) { e.preventDefault(); }); upd();
   });
 
   /* ---------- abas com teclado (e escolha guardada na URL) ---------- */
@@ -205,7 +218,7 @@
   var LABELS = { ombro: 'Ombro', cotovelo: 'Cotovelo', punho: 'Mão e punho', coluna: 'Coluna', quadril: 'Quadril', joelho: 'Joelho', tornozelo: 'Tornozelo e pé' };
   var J = { shL: [328, 322], shR: [696, 322], elL: [250, 576], elR: [774, 576], wrL: [176, 798], wrR: [848, 798], sp: [512, 666], hipL: [420, 804], hipR: [604, 804], knL: [425, 1086], knR: [599, 1086], anL: [414, 1390], anR: [610, 1390] };
   /* mesma ordem das abas do "Onde dói" (é a ordem de Tab no mapa) */
-  var REG_NODES = { ombro: ['shL', 'shR'], cotovelo: ['elL', 'elR'], punho: ['wrL', 'wrR'], coluna: ['sp'], quadril: ['hipL', 'hipR'], joelho: ['knL', 'knR'], tornozelo: ['anL', 'anR'] };
+  var REG_NODES = { ombro: ['shL', 'shR'], cotovelo: ['elL', 'elR'], joelho: ['knL', 'knR'], quadril: ['hipL', 'hipR'], coluna: ['sp'], punho: ['wrL', 'wrR'], tornozelo: ['anL', 'anR'] };
 
   function buildBodymap(svg, onPick) {
     var nodes = {};
@@ -218,12 +231,24 @@
         el('circle', { 'class': 'j-hit', r: 80 }, g);
         el('circle', { 'class': 'j-ring', r: 22 }, g);
         el('circle', { 'class': 'j-dot', r: 20 }, g);
-        if (onPick) {
-          g.addEventListener('click', function () { onPick(k); });
-          if (i === 0) g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(k); } });
+        if (onPick && i === 0) {
+          g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(k); } });
         }
         (nodes[k] = nodes[k] || []).push(g);
       });
+    });
+    /* toque e clique: vale a articulação mais próxima do ponto tocado (até 230 unidades do desenho, cerca de 50 px
+       no celular estreito). Os pontos ficam pequenos no celular, e o quadril, a coluna e a mão ficam perto uns dos outros:
+       assim cada região ganha a área inteira ao redor dela, sem um alvo roubar o do vizinho. */
+    if (onPick) svg.addEventListener('click', function (e) {
+      var m = svg.getScreenCTM();
+      if (!m) return;
+      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; pt = pt.matrixTransform(m.inverse());
+      var best = null, bd = 230 * 230;
+      Object.keys(REG_NODES).forEach(function (k) {
+        REG_NODES[k].forEach(function (id) { var p = J[id], d = (p[0] - pt.x) * (p[0] - pt.x) + (p[1] - pt.y) * (p[1] - pt.y); if (d < bd) { bd = d; best = k; } });
+      });
+      if (best) onPick(best);
     });
     return function light(keys) {
       Object.keys(nodes).forEach(function (k) {
@@ -362,7 +387,97 @@
       return window.gsap;
     });
   }
-  var shim = Object.freeze({ reduceMotion: reduceMotion, loadScript: loadScript, loadCss: loadCss, loadGsap: loadGsap });
+  /* ---------- 3D leve (docs/site-enxuto.md, seção "3D leve") ----------
+     gpuLenta(): true quando o WebGL roda sem placa de vídeo (SwiftShader, "Microsoft Basic Render", llvmpipe...) ou o
+     navegador avisa de grande perda de desempenho (failIfMajorPerformanceCaveat). Os módulos 3D então nem baixam o
+     three.js: fica a gravura com o botão "Ver em 3D". Uma vez por sessão (sessionStorage 'ft-gpu'). webgl2(): se há WebGL 2
+     (a mesma detecção; os módulos usam no lugar de criar outro contexto). Testes: ?3d=leve força o modo leve; ?3d=forcar
+     ignora a detecção (para medir o FPS real e ver a sonda abaixo agir).
+     nivel3d(desenha, gl): sonda curta (15 quadros, até 6 s) logo depois de o modelo ficar pronto (ainda atrás da gravura).
+     Chama desenha() a cada quadro, conta só os quadros que a placa terminou (fenceSync) e devolve 'ok', 'leve'
+     (< 24 fps: densidade 1) ou 'gravura' (< 15 fps: o modelo não aparece sozinho; fica a gravura com "Ver em 3D"). */
+  var gpuMemo = null, gl2Memo = null;
+  function detectaGpu() {
+    try { var s = sessionStorage.getItem('ft-gpu'); if (/^[01][01]$/.test(s || '')) { gl2Memo = s[0] === '1'; gpuMemo = s[1] === '1'; } } catch (err) { /* sem storage */ }
+    if (gpuMemo === null) {
+      // Um contexto só (no SwiftShader, cada contexto WebGL custa ~300 ms da página), solto logo depois.
+      gpuMemo = false; gl2Memo = false;
+      var solta = function (gl) { try { var x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (err) { /* nada */ } };
+      try {
+        var gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+        if (gl) {
+          gl2Memo = true;
+          var r = String(gl.getParameter(gl.RENDERER) || '');
+          if (/^webkit webgl$/i.test(r) || !r) {   // Chrome esconde o nome em RENDERER; o Firefox já entrega o nome limpo
+            var ext = gl.getExtension('WEBGL_debug_renderer_info');
+            if (ext) r = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+          }
+          gpuMemo = /swiftshader|basic render|llvmpipe|softpipe|software/i.test(r);
+          solta(gl);
+        } else {
+          var g2 = document.createElement('canvas').getContext('webgl2');
+          if (g2) { gl2Memo = true; gpuMemo = true; solta(g2); }   // WebGL 2 só com grande perda de desempenho: software
+        }
+      } catch (err) { /* fica sem 3D */ }
+      try { sessionStorage.setItem('ft-gpu', (gl2Memo ? '1' : '0') + (gpuMemo ? '1' : '0')); } catch (err) { /* sem storage */ }
+    }
+    var q = location.search;
+    if (/[?&]3d=leve\b/.test(q)) gpuMemo = true;
+    else if (/[?&]3d=forcar\b/.test(q)) gpuMemo = false;
+  }
+  function gpuLenta() { if (gpuMemo === null) detectaGpu(); return gpuMemo; }
+  function webgl2() { if (gl2Memo === null) detectaGpu(); return gl2Memo; }
+  function nivel3d(desenha, gl) {
+    return new Promise(function (ok) {
+      if (document.hidden || typeof desenha !== 'function' || !gl || typeof gl.fenceSync !== 'function') { ok('ok'); return; }
+      // O canvas ainda está escondido (atrás da gravura): o navegador não segura o ritmo do rAF pela placa. Cada quadro
+      // ganha uma cerca (fenceSync, WebGL 2) e só conta quando a placa o termina; no máximo 2 quadros em voo, sem travar a
+      // página (nada de readPixels/finish). Os 3 primeiros quadros não contam (no Direct3D, o ANGLE ainda termina os shaders
+      // nos primeiros desenhos: um engasgo de ~1 s numa placa integrada). O FPS vem da mediana dos intervalos entre os
+      // 12 quadros seguintes, que ignora um engasgo isolado; a sonda para em 6 s mesmo que a placa não chegue lá.
+      var cercas = [], fim = [], ini = 0, trilha = /[?&]debug\b/.test(location.search) ? (nivel3d.trilha = []) : null;   // ?debug: instantes (ms) em que cada quadro terminou
+      var limpa = function () { try { cercas.forEach(function (c) { gl.deleteSync(c); }); } catch (err) { /* nada */ } cercas = []; };
+      function f(now) {
+        if (document.hidden) { limpa(); ok('ok'); return; }
+        if (!ini) ini = now;
+        try {
+          while (cercas.length && gl.getSyncParameter(cercas[0], gl.SYNC_STATUS) === gl.SIGNALED) { gl.deleteSync(cercas.shift()); fim.push(now); if (trilha) trilha.push(Math.round(now - ini)); }
+        } catch (err) { limpa(); ok('ok'); return; }
+        if (fim.length >= 15 || now - ini > 6000) {
+          var iv = [];
+          for (var i = 3; i < fim.length; i++) iv.push(fim[i] - fim[i - 1]);
+          iv.sort(function (x, y) { return x - y; });
+          var fps = iv.length >= 4 ? 1000 / Math.max(1, iv[iv.length >> 1]) : fim.length * 1000 / (now - ini);
+          nivel3d.ultimo = Math.round(fps);
+          limpa();
+          ok(fps < 15 ? 'gravura' : fps < 24 ? 'leve' : 'ok');
+          return;
+        }
+        if (cercas.length < 2) {
+          try { desenha(); cercas.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); } catch (err) { limpa(); ok('ok'); return; }
+        }
+        requestAnimationFrame(f);
+      }
+      requestAnimationFrame(f);
+    });
+  }
+  /* oferecer3d(el, botao, abrir): a gravura fica e o botão "Ver em 3D" (o mesmo do movimento reduzido) monta o 3D.
+     Estado: 'lite' até o clique; 'loading' enquanto monta; 'ready' quando o 3D aparece; 'error' se abrir() devolver false
+     (ou falhar): aí fica a gravura, como num navegador sem WebGL. O movimento reduzido não passa por aqui: lá o módulo
+     fica 'ready' com a gravura e o botão "Abrir o modelo 3D" (o 'lite' é só do PC sem placa e da sonda lenta). */
+  function oferecer3d(el, btn, abrir) {
+    if (!btn) return false;
+    el.dataset.moduleState = 'lite';
+    btn.textContent = 'Ver em 3D'; btn.hidden = false;
+    btn.addEventListener('click', function () {
+      btn.hidden = true; el.dataset.moduleState = 'loading';
+      var r; try { r = abrir(); } catch (err) { r = false; }
+      Promise.resolve(r).then(function (ok) { el.dataset.moduleState = ok === false ? 'error' : 'ready'; },
+        function () { el.dataset.moduleState = 'error'; });
+    }, { once: true });
+    return true;
+  }
+  var shim = Object.freeze({ reduceMotion: reduceMotion, loadScript: loadScript, loadCss: loadCss, loadGsap: loadGsap, gpuLenta: gpuLenta, webgl2: webgl2, nivel3d: nivel3d, oferecer3d: oferecer3d });
   window.COE = shim; window.Pastore = shim;
 
   /* ---------- módulos sob demanda: <div data-module="x" data-module-src="/assets/js/x.js?v=…" [data-module-css="…"]>
@@ -381,7 +496,7 @@
     return loadCss(m.dataset.moduleCss)
       .then(function () { return dynImport(absUrl(src)); })
       .then(function (mod) { return new Promise(function (ok) { idle(ok); }).then(function () { return mod.default(m); }); })
-      .then(function () { m.dataset.moduleState = 'ready'; refreshBook(); })
+      .then(function () { if (m.dataset.moduleState === 'loading') m.dataset.moduleState = 'ready'; refreshBook(); })   // 'lite': o módulo ficou na gravura (3D leve)
       .catch(function (err) {
         m.dataset.moduleState = 'error';
         if (!/sem WebGL|economia de dados/.test(err && err.message)) console.warn('[módulo ' + m.dataset.module + ']', err);

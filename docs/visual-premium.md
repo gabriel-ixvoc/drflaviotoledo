@@ -523,6 +523,9 @@ Ela só é usada quando um layout pede foto por unidade, como os cartões de `/c
 Não leva legenda Fig. Não é foto inventada.
 
 ### 9.9 Índice "Nesta página"
+
+> **Saiu na rodada site-enxuto (17/12/2026).** O índice `.toc`/`.toc-m` e o wrapper `.rg`/`.rg__main` não existem mais; as páginas de região seguem o molde de [site-enxuto.md](site-enxuto.md) (§3 e §6). O texto abaixo fica só como histórico.
+
 - **Desktop (`.toc`):**
   - coluna *sticky* à esquerda (top `--hdr` + 32 px), com o rótulo "NESTA PÁGINA" em mono;
   - os itens em Hanken 16 `--muted`, com 40 px de alvo e o pontilhado de índice até o número da seção, se houver. Não criar numeração nova;
@@ -578,6 +581,9 @@ Tudo em `premium.js`. As classes só existem com JS e sem `prefers-reduced-motio
 6. **`prefers-reduced-motion: reduce`:** durações e atrasos zerados, nenhuma classe `pm-*`, acordeões abrem na hora e sem pulso.
 
 ## 11. O que muda em cada página
+
+> **Desatualizado pela rodada site-enxuto (17/12/2026):** a ordem das seções, a home de 6 blocos e o molde único das regiões estão em [site-enxuto.md](site-enxuto.md). A pele (tokens, tipografia, ornamentos) continua a desta especificação.
+
 
 **Home (`index.html` + partials), na ordem atual do conteúdo:**
 

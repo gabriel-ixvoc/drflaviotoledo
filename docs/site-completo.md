@@ -1,5 +1,7 @@
 # Site completo: o material da COE no site do Dr. (rodada de 16/12/2026)
 
+> **Rodada seguinte:** [site-enxuto.md](site-enxuto.md) (17/12/2026) enxugou o que foi feito aqui: menu de 4 itens, home de 6 blocos e um molde só para as regiões, sem o índice "Nesta página", sem o caminho nas regiões e sem "Em resumo". As URLs desta rodada continuam.
+
 Pedido: deixar o site do Dr. (site-v2) tão completo quanto o da COE, com os 3D, a página de tratamentos, as esculturas do esporte e o contato em etapas. O site da clínica fica para depois. Branch `site-completo-coe`.
 
 A identidade continua a Editorial azul de [visual-premium.md](visual-premium.md): papel com textura, capítulos azul-noite, Spectral + Hanken Grotesk + IBM Plex Mono, pranchas "Fig." e gravuras. Tudo que vem da COE entra **recolorido** para os tokens do `premium.css`. Os anéis "coe" (coe3d) não entram.
@@ -130,7 +132,7 @@ A rodada juntou os 6 pacotes (base, ombro, joelho e quadril, coluna e mão, trat
 - **Procedimentos:** confirmar se o Dr. faz reconstrução do LCA, sutura de menisco, prótese de joelho, artroscopia de quadril e prótese de quadril. Até lá o texto diz "avaliação cirúrgica, quando indicada".
 - **Viscossuplementação no ombro:** se o Dr. fizer, acrescentar em `/ombro/#artrose` e voltar com o chip Ombro em `/tratamentos/`.
 - **Revisão médica:** textos médicos e de sintomas dos 5 módulos 3D e das páginas novas; anatomia esquemática da mão; orientação "gelo nas primeiras 48 h" da FAQ de esporte.
-- **Credenciais:** RQE 63344; o "desde 2007" do HSPM (pode ser do Hospital Adventista); a especialização no IOT do HC-FMUSP, que o site da clínica cita e o V2 não.
+- **Credenciais:** RQE 63344; o "desde 2007" do HSPM (pode ser do Hospital Adventista); a especialização no IOT do HC-FMUSP: o `/dr-flavio-toledo/` cita desde o primeiro commit (o site da clínica também cita) e ela está pendente de confirmação com o Dr.; o texto fica como está, com um `<!-- PENDENTE -->`, e não se espalha para outras páginas.
 - **Consultórios:**
   - horário, telefone fixo, andar, portaria e estacionamento das 3 unidades;
   - convênios e formas de pagamento dos Jardins;

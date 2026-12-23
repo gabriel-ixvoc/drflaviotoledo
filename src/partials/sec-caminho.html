@@ -1,17 +1,14 @@
-<!-- Caminho do cuidado (igual nas páginas de região). Meta opcional da página: "caminhoTitulo" (título) e
-     "caminhoProc" (HTML do 4º passo). O id "caminho" é alvo do índice "Nesta página" (.toc e .toc-m). Estilo .caminho em completo.css. -->
+<!-- Caminho do cuidado: usado só em /tratamentos/ (rodada site-enxuto). Metas opcionais da página: "caminhoTitulo" (título)
+     e "caminhoProc" (HTML do 4º passo). O id "caminho" continua. Lista simples de 4 passos com filete; estilo .caminho em completo.css. -->
 <section class="sec sec--paper caminho" id="caminho" aria-labelledby="caminho-h">
   <div class="wrap">
-    <div class="caminho__head">
-      <h2 class="h2" id="caminho-h">{{page:caminhoTitulo|Como o cuidado costuma começar}}</h2>
-      <p class="lede">Na maior parte dos casos, o cuidado começa sem cirurgia. A ordem abaixo é a mais comum; o exame define o que vale para o seu caso.</p>
-    </div>
+    <h2 class="h2" id="caminho-h">{{page:caminhoTitulo|Como o cuidado costuma começar}}</h2>
+    <p class="lede">Na maior parte dos casos, o cuidado começa sem cirurgia. O exame define o que vale para o seu caso.</p>
     <ol class="caminho__passos">
-      <li class="caminho__passo"><span class="caminho__n" aria-hidden="true">1</span><h3>Consulta sem pressa</h3><p>História, exame físico e leitura dos exames que você já tem, com tempo para perguntas. Em Alphaville, cerca de uma hora.</p></li>
-      <li class="caminho__passo"><span class="caminho__n" aria-hidden="true">2</span><h3>Exames, se faltarem</h3><p>Radiografia, ultrassom ou ressonância, pedidos quando mudam a decisão.</p></li>
-      <li class="caminho__passo"><span class="caminho__n" aria-hidden="true">3</span><h3>Tratamento sem cirurgia</h3><p><a class="link" href="/tratamentos/#conservador">Medicação, quando necessária, e ajuste de carga</a>, <a class="link" href="/tratamentos/#reabilitacao">fisioterapia</a> e, em alguns casos, <a class="link" href="/tratamentos/#viscossuplementacao">infiltração</a>.</p></li>
-      <li class="caminho__passo"><span class="caminho__n" aria-hidden="true">4</span><h3>Procedimento, se indicado</h3><p>{{page:caminhoProc|Procedimento, quando indicado: <a class="link" href="/tratamentos/#artroscopia">artroscopia</a> ou <a class="link" href="/tratamentos/#protese">prótese</a> entram na conversa quando o tratamento sem cirurgia não basta.}}</p></li>
+      <li><h3>Consulta sem pressa</h3><p>História, exame físico e leitura dos exames que você já tem, com tempo para perguntas. Em Alphaville, cerca de uma hora.</p></li>
+      <li><h3>Exames, se faltarem</h3><p>Radiografia, ultrassom ou ressonância, pedidos quando mudam a decisão.</p></li>
+      <li><h3>Tratamento sem cirurgia</h3><p><a href="/tratamentos/#conservador">Medicação, quando necessária, e ajuste de carga</a>, <a href="/tratamentos/#reabilitacao">fisioterapia</a> e, em alguns casos, <a href="/tratamentos/#viscossuplementacao">infiltração</a>.</p></li>
+      <li><h3>Procedimento, se indicado</h3><p>{{page:caminhoProc|<a href="/tratamentos/#artroscopia">Artroscopia</a> ou <a href="/tratamentos/#protese">prótese</a> entram na conversa quando o tratamento sem cirurgia não basta.}}</p></li>
     </ol>
-    <p class="caminho__mais"><a class="link" href="/tratamentos/">Ver como cada tratamento funciona<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>

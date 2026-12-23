@@ -10,17 +10,19 @@ Versões anteriores, guardadas em `../_arquivo/`:
 
 **Site completo (16/12/2026, branch `site-completo-coe`):** os 3D, as páginas de joelho, quadril, coluna, mão e punho e tratamentos, as esculturas do esporte e o contato em etapas vieram do site da COE, recoloridos para o azul do Dr. Spec, correções e pendências do cliente em [docs/site-completo.md](docs/site-completo.md). Esta rodada substitui o "sem 3D por enquanto" acima e acrescenta páginas à tabela abaixo.
 
+**Site enxuto (17/12/2026, branch `site-enxuto`):** menos texto, menu de 4 itens (Onde dói, O médico, Consultórios, Dúvidas), um molde só para as regiões e um caminho de 2 toques até o WhatsApp. Spec, contrato de marcação e o que ficou em [docs/site-enxuto.md](docs/site-enxuto.md). A tabela abaixo já mostra o estado depois dela.
+
 ## Páginas
 | Endereço | Conteúdo |
 |---|---|
-| `/` | Capa com a foto do Dr. e a escolha do consultório, "Onde dói?" com mapa do corpo e questionário de 5 perguntas, o ombro, o médico, como é a consulta, esporte, avaliações, consultórios, dúvidas |
-| `/ombro/` | 6 condições, tratamentos, prótese reversa e dúvidas |
-| `/cotovelo/` | 4 condições e tratamentos |
-| `/tornozelo-e-pe/` | 5 condições e tratamentos |
-| `/esporte/` | Esportes, avaliação preventiva e trabalho em equipe |
+| `/` | 6 blocos: capa com um Agendar, "Onde dói?" (mapa do corpo e as 7 regiões), o ombro, os três consultórios, avaliações e a chamada final |
+| `/ombro/`, `/joelho/`, `/quadril/`, `/coluna/`, `/mao-e-punho/` | Molde de região: sinais, modelo 3D, condições (lista que abre), 3 dúvidas, onde atende e chamada. O ombro tem também a prótese reversa |
+| `/cotovelo/`, `/tornozelo-e-pe/` | O mesmo molde, sem 3D |
+| `/tratamentos/` | Os 5 tratamentos (lista que abre), como o cuidado costuma começar e 3 dúvidas. Fora do menu: entra pelo painel "Onde dói", pelos links e pelo rodapé |
+| `/esporte/` | Lesões no esporte: a pista com os 8 esportes, as esculturas por esporte, o cuidado com o atleta, as lesões mais comuns (lista que abre) e 3 dúvidas. Fora do menu: entra pelo painel "Onde dói", pelos links e pelo rodapé |
 | `/dr-flavio-toledo/` | História, formação completa, certificado AAOS e onde atende |
-| `/consultorios/` | Os 3 consultórios, com fotos, mapa sob demanda, questionário aberto e Doctoralia |
-| `/duvidas/` | Dúvidas frequentes e "Palavras que o médico usa" (gerada do glossário) |
+| `/consultorios/` | Os 3 consultórios (endereço, convênio, WhatsApp, mapa sob demanda e foto), "Antes de vir" com a mensagem pronta e o Doctoralia |
+| `/duvidas/` | Dúvidas frequentes em 3 grupos e "Palavras que o médico usa" (gerada do glossário, em 4 listas que abrem, por assunto) |
 | `/privacidade/` | Política de privacidade (o site não usa cookies) |
 | `/404.html` | Página de erro |
 
@@ -36,7 +38,7 @@ Versões anteriores, guardadas em `../_arquivo/`:
 Rode `node src/build.mjs` e suba a pasta `site-v2/` inteira, incluindo `public/`. No Easypanel: **Source: GitHub → Build: Dockerfile → porta 80**. O Dockerfile copia só `public/`.
 
 ## ⚠️ Antes de ir ao ar
-- **Domínio:** trocar `https://DOMINIO` em `SITE.domain` (`src/build.mjs`) e em `src/static/robots.txt`, e gerar o site de novo.
+- **Domínio:** o provisório é `https://drflavio.ixvoc.com.br` (o site já está no ar nele; canonical, sitemap, JSON-LD e robots usam esse endereço). Quando vier o definitivo, troca-se em `SITE.domain` (`src/build.mjs`) e em `src/static/robots.txt`, e gera-se o site de novo.
 - **RQE 63344:** confirmar com o Dr. Flávio. Aparece em toda página.
 - **Fatos para o médico conferir:** a cronologia (FMABC 1989–1994, HSPM, Hospital Adventista desde 2007, acupuntura 2002–2004, SBCOC), os convênios (Gravi: Bradesco e Mediservice; Jardins a confirmar) e a consulta de cerca de 1 hora em Alphaville.
 - **Textos educativos:** as condições do ombro, do cotovelo e do tornozelo pedem revisão médica antes de publicar.
@@ -47,9 +49,9 @@ Rode `node src/build.mjs` e suba a pasta `site-v2/` inteira, incluindo `public/`
 Branch `rodada-navegacao-celular`. Backup do estado anterior em `../_arquivo/site-v2-antes-rodada-navegacao`.
 
 **Arquivos novos**
-- CSS (ligados no `layout.html` depois do `style.css`, com `?v=`): `regiao.css` (índice "Nesta página", condições em acordeão, Onde atende, Outras regiões), `home.css` (Onde dói em abas, questionário, abas de esporte, faixa de sintomas) e `inst.css` (botões das unidades, atalhos de unidade, quiz em /consultorios/, glossário de /duvidas/).
-- JS (todos com `defer`, depois do `main.js`): `regiao.js` (índice e acordeão), `onde-doi.js` (abas e mapa do corpo da home), `quiz.js` (questionário, várias instâncias por página) e `esporte-abas.js` (abas de esporte, `?esporte=`; links `[data-sport-go="<slug>"]` escolhem a aba e rolam até a seção, como os da abertura de /esporte/).
-- Partials: `sec-onde-atende.html`, `sec-outras.html`, `sport-picker.html`; `quiz.html` reescrito (5 passos).
+- CSS (ligados no `layout.html` depois do `style.css`, com `?v=`): `regiao.css` (condições em lista que abre, Onde atende, prancha da pista do esporte), `home.css` (capa, Onde dói em abas, o ombro com as credenciais, consultórios e avaliações) e `inst.css` (botões das unidades, atalhos de unidade, glossário de /duvidas/ em 4 listas). Rodada site-enxuto: índice, questionário, seletor de esporte e "Outras regiões" saíram.
+- JS (todos com `defer`, depois do `main.js`): `regiao.js` (listas que abrem: abre a do endereço), `onde-doi.js` (abas e mapa do corpo da home) e `esporte-abas.js` (abas de esporte, `?esporte=`; links `[data-sport-go="<slug>"]` escolhem a aba e rolam até a seção, como os da abertura de /esporte/).
+- Partials: `sec-onde-atende.html` (`sec-outras`, `sport-picker` e `quiz` saíram na rodada site-enxuto).
 - `src/glossario.json`: termos médicos `{ "id": { "t": nome, "d": definição } }`. É a fonte única das definições.
 
 **Diretivas novas do build**

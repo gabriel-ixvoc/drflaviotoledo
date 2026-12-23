@@ -210,17 +210,10 @@
 .hip3d__panel { display: none; }
 .hip3d__panel.is-active { display: block; animation: hip3d-in .55s var(--ease-out) both; }
 .hip3d:not(:has(.hip3d__list input:checked)) .hip3d__panel[data-h-panel="intro"] { display: block; }
-.hip3d__fig { margin: 0 0 .2rem; font: italic 400 1rem/1.2 var(--serif); color: var(--brass-deep); }
+
 .hip3d__panel h3 { margin-bottom: .7rem; }
 .hip3d__what { margin: 0 0 .8rem; line-height: 1.6; color: var(--fg); }
-.hip3d__cols { display: grid; gap: 1.1rem 1.6rem; margin: 1.1rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-@media (min-width: 560px) { .hip3d__cols { grid-template-columns: 1.25fr 1fr; } }
-.hip3d__cols .hip3d__sub { margin-bottom: .45rem; font: 600 var(--fs-micro)/1.4 var(--sans); letter-spacing: .02em; color: var(--fg-2); }
-.hip3d__conds, .hip3d__treat { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
-.hip3d__conds strong { font-weight: 600; color: var(--heading); }
-.hip3d__treat li { position: relative; padding-left: 1rem; }
-.hip3d__treat li::before { content: ""; position: absolute; left: 0; top: .78em; width: .6rem; height: 1px; border: 0; background: currentColor; opacity: .4; }
-.hip3d__cta { white-space: normal; text-align: left; }
+
 @keyframes hip3d-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -301,22 +294,13 @@
 @media (max-width: 520px) { .hip3d__rot-scale { font-size: .9375rem; } }
 
 /* Reserva de altura enquanto o módulo monta (o style.css só reserva o joelho) */
-.js [data-module="hip3d"] { min-height: 58rem; }
-@media (max-width: 699px) { .js [data-module="hip3d"] { min-height: 66rem; } }
+.js [data-module="hip3d"] { min-height: 0; }   /* site enxuto: a ficha curta não precisa reservar altura */
 .js [data-module="hip3d"][data-module-state="error"] { min-height: 0; }
 .js [data-module="hip3d"][data-module-state="ready"][data-h-mode="static"] { min-height: 0; } /* sem WebGL: a gravura não precisa da altura do 3D */
 
 /* Cabeçalho centrado sobre a escultura (página /quadril/) */
-.hip-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.hip-head h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); font-weight: 270; letter-spacing: -.02em; }
-.hip-head .lede { max-width: 36rem; }
 
 /* ---------- Vitrine da home: o quadril entra no lugar do joelho, só quando a pessoa escolhe ---------- */
-.knee-chapter--vitrine .hip3d__side { display: none; }
-.knee-chapter--vitrine .module-slot.hip3d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "gonio"; max-width: 50rem; margin-inline: auto; row-gap: 1.25rem; }
-.knee-chapter--vitrine .hip3d__gonio { justify-content: center; }
-.js .knee-chapter--vitrine [data-module="hip3d"] { min-height: 0; }
-@media (min-width: 700px) { .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: 16 / 11; } }
 
 /* Correção de layout, rodada 1: alvos de toque de 44 px em telas de toque (tablet incluso), sem mudar o desenho */
 .hip3d__pin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
@@ -333,7 +317,7 @@
 @media (max-width: 699px) {
   .module-slot.hip3d { grid-template-areas: "stage" "gonio" "side"; row-gap: 1.1rem; align-content: start; }
   .hip3d__viewport { aspect-ratio: 4 / 5; }
-  .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: 10 / 13; }   /* na vitrine da home, a mesma moldura do joelho */
+     /* na vitrine da home, a mesma moldura do joelho */
   .hip3d__caption { margin-top: .55rem; font-size: .9375rem; line-height: 1.35; }
   .hip3d__gonio { grid-template-columns: 92px minmax(0, 1fr); gap: .15rem .9rem; align-items: start; padding-top: 0; }
   .hip3d__gonio-read { display: contents; }
@@ -357,7 +341,7 @@
 
 /* Goniômetro no HTML desde o início, com as réguas desabilitadas até o 3D ficar pronto: o módulo não muda de altura
    quando o three.js chega. Some sem JS e quando fica a gravura (sem WebGL ou movimento reduzido antes de abrir). */
-html:not(.js) .hip3d__gonio, .hip3d[data-module-state="ready"][data-h-mode="static"] .hip3d__gonio { display: none; }
+html:not(.js) .hip3d__gonio, .hip3d[data-module-state="ready"][data-h-mode="static"] .hip3d__gonio, .hip3d[data-module-state="lite"] .hip3d__gonio { display: none; }
 .hip3d__range:disabled { opacity: .55; cursor: default; }
 .hip3d__play[hidden] { display: inline-flex; visibility: hidden; }
 
@@ -375,7 +359,7 @@ html:not(.js) .hip3d__gonio, .hip3d[data-module-state="ready"][data-h-mode="stat
 .hip3d__deg span { min-height: 1.2em; }
 /* O "Dobrar e girar" guarda o lugar antes do 3D: o style.css tem [hidden] { display: none !important }, que vencia a
    reserva acima e fazia o módulo crescer 53 px quando o botão aparecia (salto de layout). */
-.js .hip3d:not([data-module-state="error"]):not([data-h-mode="static"][data-module-state="ready"]) .hip3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
+.js .hip3d:not([data-module-state="error"]):not([data-h-mode="static"][data-module-state="ready"]):not([data-module-state="lite"]) .hip3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
 
 /* Grão da página com um furo no visor do 3D (o módulo põe body.grain-hole e as medidas; ver grainHole no JS) */
 @property --gh-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -405,16 +389,12 @@ body.grain-hole::after {
 }
 
 /* Regras globais da origem (texto "Como usar" sem WebGL e a nota educativa), presas ao módulo */
-.hip3d .m3d-static { display: none; }
-html:not(.js) .hip3d .m3d-gl, [data-module-state="ready"][data-h-mode="static"] .m3d-gl { display: none; }
-html:not(.js) .hip3d .m3d-static, [data-module-state="ready"][data-h-mode="static"] .m3d-static { display: block; }
-.hip3d .note--edu { display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); line-height: 1.55; color: var(--fg-2); }
 
 /* ===== Pacote 6 (03/12/2026): letra mínima, pinos de 44 px, espera do modelo e "Comece pelo que você sente" ===== */
 
 /* Comece pelo que você sente: botões grandes, de frase curta, que escolhem a estrutura da lista */
 .hip3d__sint { display: grid; gap: .75rem; min-width: 0; }
-.hip3d__sint-t { margin: 0; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+
 .hip3d__sint-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .5rem; }
 .hip3d__sint-b {
   display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; min-height: 52px; padding: .6rem .9rem .6rem .8rem; text-align: left;
@@ -448,9 +428,7 @@ html:not(.js) .hip3d__sint { display: none; }   /* sem JS a lista fica aberta e 
 .module-slot.hip3d .hip3d__abbr { font-size: .9375rem; }
 .module-slot.hip3d .hip3d__group legend { font-size: 1.0625rem; }
 .module-slot.hip3d .hip3d__clear { font-size: .9375rem; }
-.module-slot.hip3d .hip3d__conds, .module-slot.hip3d .hip3d__treat { font-size: 1.0625rem; }
-.module-slot.hip3d .hip3d__cols .hip3d__sub { font-size: .9375rem; }
-.module-slot.hip3d .note--edu { font-size: 1.0625rem; }
+
 .module-slot.hip3d .hip3d__caption { font-size: 1.0625rem; }
 .module-slot.hip3d .hip3d__gonio-note { font-size: 1.0625rem; }
 .module-slot.hip3d .hip3d__deg span { font-size: 1.0625rem; }
@@ -463,7 +441,7 @@ html:not(.js) .hip3d__sint { display: none; }   /* sem JS a lista fica aberta e 
 .module-slot.hip3d .hip3d__spin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: .9375rem; }
 .module-slot.hip3d .hip3d__label { font-size: 1.0625rem; }
 .module-slot.hip3d .hip3d__status { font-size: 1.0625rem; }
-.module-slot.hip3d .hip3d__cta { font-size: 1rem; }
+
 .module-slot.hip3d .dial__nums text { font-size: 21px; }
 @media (min-width: 1000px) { .module-slot.hip3d .dial__nums text { font-size: 17px; } }   /* dial de 172 px: 14,6 px */
 @media (max-width: 699px) { .module-slot.hip3d .dial__nums { display: none; } }          /* dial de 92 a 112 px: o número grande ao lado já dá o ângulo */
@@ -503,10 +481,70 @@ html:not(.js) .hip3d__sint { display: none; }   /* sem JS a lista fica aberta e 
 
 /* Celular deitado (QA 03/12/2026): a moldura do 3D cabe na altura da tela, abaixo do topo, como na mão. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .hip3d__viewport, .knee-chapter--vitrine .hip3d__viewport { aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
+  .hip3d__viewport{ aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
 }
 
 /* Letra (QA 03/12/2026, público 60+): frases com 1.0625rem; botões, contadores e rótulos curtos com 1rem no mínimo. */
-.module-slot.hip3d .hip3d__sint-b, .module-slot.hip3d .hip3d__gonio-note, .module-slot.hip3d .note--edu { font-size: 1.0625rem; }
+.module-slot.hip3d .hip3d__sint-b,.module-slot.hip3d .hip3d__gonio-note{ font-size: 1.0625rem; }
 .module-slot.hip3d .hip3d__views button, .module-slot.hip3d .hip3d__reset { font-size: 1rem; }
 .module-slot.hip3d .hip3d__drawer > summary span, .module-slot.hip3d .hip3d__n, .module-slot.hip3d .hip3d__abbr, .module-slot.hip3d .hip3d__range-label { font-size: 1rem; }
+/* ===== Site enxuto (17/12/2026): capítulo calmo =====
+   Fichas só com nome, 1 a 2 frases e o link para a condição da página (sem "Como usar", sem rótulo "Estrutura N",
+   sem listas de tratamento e sem agendar por ficha). 4 sintomas em linhas com filete. Celular: modelo 4:5 e
+   goniômetro recolhido atrás de "Medir o movimento". Computador: o capítulo cabe numa tela. */
+.hip3d__panels { min-height: 0; }
+.hip3d__panel h3 { margin: 0 0 .6rem; }
+.hip3d__what { max-width: 34em; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--fg); }
+.hip3d__ver { margin: .9rem 0 0; font-size: 1.0625rem; }
+.hip3d__ver .link { min-height: 44px; display: inline-flex; align-items: center; }
+
+.hip3d__gonio-tgl { display: none; }
+@media (min-width: 1000px) {
+  .hip3d__side { gap: 1.25rem; }
+  .hip3d__dial { width: 128px; }
+  .hip3d__gonio { gap: 1.5rem; padding-top: 0; }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .m3d-cap .hip3d__viewport { aspect-ratio: auto; height: clamp(440px, calc(100svh - var(--hdr) - 300px), 720px); max-height: none; }
+}
+@media (max-width: 699px) {
+  .module-slot.hip3d { grid-template-areas: "stage" "side" "gonio"; row-gap: 1.25rem; }
+  .hip3d__viewport { aspect-ratio: 4 / 5; }
+  .hip3d__gonio-tgl {
+    display: inline-flex; align-items: center; gap: .6rem; grid-column: 1 / -1; grid-row: 1; justify-self: start;
+    min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 400 1.15rem/1.2 var(--serif); color: var(--heading);
+  }
+  .hip3d__gonio-tgl::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+  .hip3d__gonio-tgl[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  .hip3d__gonio-tgl:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+  .hip3d:not(.is-gonio) .hip3d__gonio > :not(.hip3d__gonio-tgl) { display: none !important; }
+  .hip3d.is-gonio .hip3d__dial { grid-row: 2 / span 6; }
+  .hip3d.is-gonio .hip3d__gonio > .hip3d__gonio-read { grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .hip3d__gonio-tgl::after { transition: none; } }
+.m3d-cap .hip3d__sint-lista { grid-template-columns: minmax(0, 1fr) !important; }
+/* Computador: goniômetro na coluna da direita, abaixo dos sintomas; o modelo ocupa a altura da tela (o capítulo cabe numa tela). */
+@media (min-width: 1000px) {
+  .module-slot.hip3d { grid-template-areas: "stage side" "stage gonio"; grid-template-rows: auto 1fr; row-gap: 2rem; }
+  .hip3d__side { position: static; }
+  .hip3d__gonio { align-self: start; grid-template-columns: auto minmax(0, 1fr); }
+  .hip3d__gonio-note { max-width: 30rem; }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .m3d-cap .hip3d__viewport { height: clamp(460px, calc(100svh - var(--hdr) - 150px), 760px); }
+}
+/* Celular: a legenda "Fig. 2" sai (o título do capítulo já diz o que é) e as linhas ficam com 44 px. */
+@media (max-width: 699px) {
+  .hip3d__caption { display: none; }
+  .m3d-cap .hip3d__sint-b { min-height: 44px; }
+  .module-slot.hip3d .hip3d__drawer > summary { min-height: 48px; }
+  .hip3d__gonio-tgl { min-height: 44px; }
+}
+/* Um filete só entre os sintomas e "Ver todas as estruturas" (antes eram dois, com um vão entre eles). */
+.module-slot.hip3d .hip3d__side { gap: 0; }
+.module-slot.hip3d .hip3d__drawer { border-top: 0; }
+.hip3d__panel { padding-top: 1.5rem; }
+@media (max-width: 699px) { .module-slot.hip3d .hip3d__drawer > summary { min-height: 44px; } }
+/* 3D leve (docs/site-enxuto.md): gravura com "Ver em 3D" (PC sem placa de vídeo ou lento). Os controles do 3D não aparecem. */
+.hip3d[data-module-state="lite"] .hip3d__tools, .hip3d[data-module-state="lite"] .hip3d__chip { display: none !important; }
