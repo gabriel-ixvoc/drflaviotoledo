@@ -128,7 +128,6 @@
 .shoulder3d__debug { position: absolute; z-index: 5; left: 20px; bottom: 16px; margin: 0; font: 500 .9375rem/1.3 var(--sans); color: var(--mint); }
 
 .shoulder3d__caption { margin-top: .9rem; font: italic 400 .98rem/1.45 var(--serif); color: var(--fg-2); }
-.shoulder3d__plate { font-style: normal; color: var(--brass); margin-right: .35rem; }
 
 /* ---------- Goniômetro ---------- */
 .shoulder3d__gonio { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, .5rem + 2vw, 2rem); align-items: center; padding-top: .25rem; }
@@ -210,17 +209,10 @@
 .shoulder3d__panel { display: none; }
 .shoulder3d__panel.is-active { display: block; animation: shoulder3d-in .55s var(--ease-out) both; }
 .shoulder3d:not(:has(.shoulder3d__list input:checked)) .shoulder3d__panel[data-o-panel="intro"] { display: block; }
-.shoulder3d__fig { margin: 0 0 .2rem; font: italic 400 1rem/1.2 var(--serif); color: var(--brass-deep); }
+
 .shoulder3d__panel h3 { margin-bottom: .7rem; }
 .shoulder3d__what { margin: 0 0 .8rem; line-height: 1.6; color: var(--fg); }
-.shoulder3d__cols { display: grid; gap: 1.1rem 1.6rem; margin: 1.1rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-@media (min-width: 560px) { .shoulder3d__cols { grid-template-columns: 1.25fr 1fr; } }
-.shoulder3d__cols .shoulder3d__sub { margin-bottom: .45rem; font: 600 var(--fs-micro)/1.4 var(--sans); letter-spacing: .02em; color: var(--fg-2); }
-.shoulder3d__conds, .shoulder3d__treat { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
-.shoulder3d__conds strong { font-weight: 600; color: var(--heading); }
-.shoulder3d__treat li { position: relative; padding-left: 1rem; }
-.shoulder3d__treat li::before { content: ""; position: absolute; left: 0; top: .78em; width: .6rem; height: 1px; border: 0; background: currentColor; opacity: .4; }
-.shoulder3d__cta { white-space: normal; text-align: left; }
+
 @keyframes shoulder3d-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -311,10 +303,6 @@
 .js [data-module="shoulder3d"][data-module-state="ready"][data-o-mode="static"] { min-height: 0; } /* sem WebGL: a gravura não precisa da altura do 3D */
 
 /* Cabeçalho centrado sobre a escultura (página /ombro/) */
-.sh-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.sh-head h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); font-weight: 270; letter-spacing: -.02em; }
-.sh-head .lede { max-width: 36rem; }
-
 
 /* Correção de layout, rodada 1: alvos de toque de 44 px em telas de toque (tablet incluso), sem mudar o desenho */
 .shoulder3d__pin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
@@ -354,7 +342,7 @@
 
 /* Goniômetro no HTML desde o início, com as réguas desabilitadas até o 3D ficar pronto: o módulo não muda de altura
    quando o three.js chega. Some sem JS e quando fica a gravura (sem WebGL ou movimento reduzido antes de abrir). */
-html:not(.js) .shoulder3d__gonio, .shoulder3d[data-module-state="ready"][data-o-mode="static"] .shoulder3d__gonio { display: none; }
+html:not(.js) .shoulder3d__gonio, .shoulder3d[data-module-state="ready"][data-o-mode="static"] .shoulder3d__gonio, .shoulder3d[data-module-state="lite"] .shoulder3d__gonio { display: none; }
 .shoulder3d__range:disabled { opacity: .55; cursor: default; }
 .shoulder3d__play[hidden] { display: inline-flex; visibility: hidden; }
 
@@ -372,7 +360,7 @@ html:not(.js) .shoulder3d__gonio, .shoulder3d[data-module-state="ready"][data-o-
 .shoulder3d__deg span { min-height: 1.2em; }
 /* O "Levantar e girar" guarda o lugar antes do 3D: o style.css tem [hidden] { display: none !important }, que vencia a
    reserva acima e fazia o módulo crescer 53 px quando o botão aparecia (salto de layout). */
-.js .shoulder3d:not([data-module-state="error"]):not([data-o-mode="static"][data-module-state="ready"]) .shoulder3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
+.js .shoulder3d:not([data-module-state="error"]):not([data-o-mode="static"][data-module-state="ready"]):not([data-module-state="lite"]) .shoulder3d__play[hidden] { display: inline-flex !important; visibility: hidden; }
 
 /* Grão da página com um furo no visor do 3D (o módulo põe body.grain-hole e as medidas; ver grainHole no JS) */
 @property --gh-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
@@ -407,16 +395,12 @@ body.grain-hole::after {
 }
 
 /* Regras globais da origem, presas ao módulo */
-.shoulder3d .m3d-static { display: none; }
-html:not(.js) .shoulder3d .m3d-gl, [data-module-state="ready"][data-o-mode="static"] .m3d-gl { display: none; }
-html:not(.js) .shoulder3d .m3d-static, [data-module-state="ready"][data-o-mode="static"] .m3d-static { display: block; }
-.shoulder3d .note--edu { display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); line-height: 1.55; color: var(--fg-2); }
 
 /* ===== Pacote 6 (03/12/2026): letra mínima, pinos de 44 px, espera do modelo e "Comece pelo que você sente" ===== */
 
 /* Comece pelo que você sente: botões grandes, de frase curta, que escolhem a estrutura da lista */
 .shoulder3d__sint { display: grid; gap: .75rem; min-width: 0; }
-.shoulder3d__sint-t { margin: 0; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+
 .shoulder3d__sint-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .5rem; }
 .shoulder3d__sint-b {
   display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; min-height: 52px; padding: .6rem .9rem .6rem .8rem; text-align: left;
@@ -450,9 +434,7 @@ html:not(.js) .shoulder3d__sint { display: none; }   /* sem JS a lista fica aber
 .module-slot.shoulder3d .shoulder3d__abbr { font-size: .9375rem; }
 .module-slot.shoulder3d .shoulder3d__group legend { font-size: 1.0625rem; }
 .module-slot.shoulder3d .shoulder3d__clear { font-size: .9375rem; }
-.module-slot.shoulder3d .shoulder3d__conds, .module-slot.shoulder3d .shoulder3d__treat { font-size: 1.0625rem; }
-.module-slot.shoulder3d .shoulder3d__cols .shoulder3d__sub { font-size: .9375rem; }
-.module-slot.shoulder3d .note--edu { font-size: 1.0625rem; }
+
 .module-slot.shoulder3d .shoulder3d__caption { font-size: 1.0625rem; }
 .module-slot.shoulder3d .shoulder3d__gonio-note { font-size: 1.0625rem; }
 .module-slot.shoulder3d .shoulder3d__deg span { font-size: 1.0625rem; }
@@ -465,7 +447,7 @@ html:not(.js) .shoulder3d__sint { display: none; }   /* sem JS a lista fica aber
 .module-slot.shoulder3d .shoulder3d__spin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: .9375rem; }
 .module-slot.shoulder3d .shoulder3d__label { font-size: 1.0625rem; }
 .module-slot.shoulder3d .shoulder3d__status { font-size: 1.0625rem; }
-.module-slot.shoulder3d .shoulder3d__cta { font-size: 1rem; }
+
 .module-slot.shoulder3d .dial__nums text { font-size: 16px; }
 @media (max-width: 699px) { .module-slot.shoulder3d .dial__nums text { font-size: 18px; } }   /* dial de 92 px: 18 unidades dão 14,8 px */
 @media (max-width: 699px) {
@@ -504,10 +486,69 @@ html:not(.js) .shoulder3d__sint { display: none; }   /* sem JS a lista fica aber
 
 /* Celular deitado (QA 03/12/2026): a moldura do 3D cabe na altura da tela, abaixo do topo, como na mão. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .shoulder3d__viewport, .knee-chapter--vitrine .shoulder3d__viewport { aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
+  .shoulder3d__viewport{ aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
 }
 
 /* Letra (QA 03/12/2026, público 60+): frases com 1.0625rem; botões, contadores e rótulos curtos com 1rem no mínimo. */
-.module-slot.shoulder3d .shoulder3d__sint-b, .module-slot.shoulder3d .shoulder3d__gonio-note, .module-slot.shoulder3d .note--edu { font-size: 1.0625rem; }
+.module-slot.shoulder3d .shoulder3d__sint-b,.module-slot.shoulder3d .shoulder3d__gonio-note{ font-size: 1.0625rem; }
 .module-slot.shoulder3d .shoulder3d__views button, .module-slot.shoulder3d .shoulder3d__reset { font-size: 1rem; }
 .module-slot.shoulder3d .shoulder3d__drawer > summary span, .module-slot.shoulder3d .shoulder3d__n, .module-slot.shoulder3d .shoulder3d__abbr, .module-slot.shoulder3d .shoulder3d__range-label { font-size: 1rem; }
+
+/* ===== Rodada enxuta (17/12/2026, docs/site-enxuto.md §3 e §4): fichas curtas, menos controles à vista no celular ===== */
+/* Fichas: só o nome e 1 a 2 frases (saíram "Estrutura N", condições, tratamentos e o agendar). Sem caixa (a base tira o .plate). */
+.module-slot.shoulder3d .shoulder3d__panels { min-height: 9rem; }
+.module-slot.shoulder3d .shoulder3d__panel h3 { margin: 0 0 .6rem; }
+.module-slot.shoulder3d .shoulder3d__what { max-width: 34rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--fg); }
+.module-slot.shoulder3d .shoulder3d__what + .shoulder3d__what { margin-top: .5rem; }
+.module-slot.shoulder3d .shoulder3d__what a { color: var(--heading); text-decoration: underline 1px; text-decoration-color: var(--mint); text-underline-offset: .22em; }
+.module-slot.shoulder3d .shoulder3d__what a:hover { color: var(--mint); }
+/* O módulo já está no HTML desde o início (o JS só acende o 3D): a reserva de 58/66rem sobrava espaço vazio. */
+.js [data-module="shoulder3d"] { min-height: 0; }
+/* Legenda em uma linha, sem "Fig." (a Fig. 2 da página é a radiografia da prótese) */
+.module-slot.shoulder3d .shoulder3d__caption { font-size: 1rem; }
+
+/* "Ver todos os sintomas" e "Medir o movimento": só no celular. No computador tudo fica à vista. */
+.shoulder3d__sint-mais, .shoulder3d__gonio-btn { display: none; }
+@media (max-width: 699px) {
+  .shoulder3d:not(.is-sint-all) .shoulder3d__sint-lista > li:nth-child(n+5) { display: none; }
+  .module-slot.shoulder3d .shoulder3d__sint-mais:not([hidden]) {
+    display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 500 1rem/1.2 var(--sans); color: var(--heading); text-decoration: underline 1px; text-decoration-color: var(--mint); text-underline-offset: .25em;
+  }
+  .shoulder3d__sint-mais:focus-visible, .shoulder3d__gonio-btn:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+  /* goniômetro recolhido: aparece só depois do toque em "Medir o movimento" (e só com o 3D pronto) */
+  .shoulder3d:not(.is-gonio) .shoulder3d__gonio { display: none !important; }
+  .module-slot.shoulder3d[data-o-mode="3d"] .shoulder3d__gonio-btn:not([hidden]) {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 48px; margin-top: .4rem; padding: 0;
+    border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; cursor: pointer; text-align: left;
+    font: 400 1.15rem/1.2 var(--serif); color: var(--heading);
+  }
+  .shoulder3d__gonio-btn::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+  .shoulder3d__gonio-btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  .module-slot.shoulder3d.is-gonio .shoulder3d__gonio { padding-top: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .shoulder3d__gonio-btn::after { transition: none; } }
+
+/* /ombro/#protese-reversa (rodada enxuta; este CSS só carrega no /ombro/): sem os rótulos mono do símbolo e, no celular,
+   radiografia e símbolo lado a lado (empilhados, a figura passava de 800 px de altura). */
+body.rgp--ombro #protese-reversa :is(.eng-sym__lab, .eng__lead, .eng__dot) { display: none; }
+@media (max-width: 700px) {
+  body.rgp--ombro #protese-reversa .negat { grid-template-columns: minmax(0, 1fr) minmax(0, .5fr); gap: 14px; padding: 20px 16px; max-width: 300px; }
+  body.rgp--ombro #protese-reversa .negat .eng-sym { width: 100%; margin: 0; }
+  body.rgp--ombro #protese-reversa .prot__grid { row-gap: 24px; }
+  body.rgp--ombro #protese-reversa .prot__mais { margin-top: 8px; }
+}
+
+/* Computador (rodada enxuta): o goniômetro sobe para a coluna da direita, embaixo da lista e da ficha, e o capítulo cabe em
+   cerca de uma tela (antes ele ficava embaixo do modelo e o capítulo passava de 1.600 px). */
+@media (min-width: 1000px) {
+  .module-slot.shoulder3d { grid-template-areas: "stage side" "stage gonio"; grid-template-rows: auto 1fr; row-gap: 2rem; }
+  .shoulder3d__side { position: static; }
+  .module-slot.shoulder3d .shoulder3d__gonio { align-self: start; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .module-slot.shoulder3d .shoulder3d__panels { min-height: 7rem; }
+}
+/* sem estrutura escolhida, a ficha não ocupa lugar (o estado vazio "Escolha uma estrutura" saiu: o lede já diz o que fazer)
+   e o controle de movimento sobe logo abaixo de "Ver todas as estruturas", como no joelho e no quadril */
+.shoulder3d:not(:has(.shoulder3d__list input:checked)) .shoulder3d__panels { display: none; }
+/* 3D leve (docs/site-enxuto.md): gravura com "Ver em 3D" (PC sem placa de vídeo ou lento). Os controles do 3D não aparecem. */
+.shoulder3d[data-module-state="lite"] .shoulder3d__tools, .shoulder3d[data-module-state="lite"] .shoulder3d__chip { display: none !important; }

@@ -208,17 +208,10 @@
 .knee3d__panel { display: none; }
 .knee3d__panel.is-active { display: block; animation: knee3d-in .55s var(--ease-out) both; }
 .knee3d:not(:has(.knee3d__list input:checked)) .knee3d__panel[data-k-panel="intro"] { display: block; }
-.knee3d__fig { margin: 0 0 .2rem; font: italic 400 1rem/1.2 var(--serif); color: var(--brass-deep); }
+
 .knee3d__panel h3 { margin-bottom: .7rem; }
 .knee3d__what { margin: 0 0 .8rem; line-height: 1.6; color: var(--fg); }
-.knee3d__cols { display: grid; gap: 1.1rem 1.6rem; margin: 1.1rem 0 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-@media (min-width: 560px) { .knee3d__cols { grid-template-columns: 1.25fr 1fr; } }
-.knee3d__cols .knee3d__sub { margin-bottom: .45rem; font: 600 var(--fs-micro)/1.4 var(--sans); letter-spacing: .02em; color: var(--fg-2); }
-.knee3d__conds, .knee3d__treat { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.5; }
-.knee3d__conds strong { font-weight: 600; color: var(--heading); }
-.knee3d__treat li { position: relative; padding-left: 1rem; }
-.knee3d__treat li::before { content: ""; position: absolute; left: 0; top: .78em; width: .6rem; height: 1px; border: 0; background: currentColor; opacity: .4; }
-.knee3d__cta { white-space: normal; text-align: left; }
+
 @keyframes knee3d-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -283,29 +276,14 @@
 .knee3d__viewport { contain: layout paint style; }
 
 /* Cabeçalho centrado sobre a escultura */
-.knee-head { margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.knee-head h2 { font-size: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem); font-weight: 270; letter-spacing: -.02em; }
-.knee-head .lede { max-width: 36rem; }
 
 /* Vitrine da home: só a escultura e o goniômetro; a lista e as fichas ficam em /joelho/ */
-.knee-vitrine__cta { display: none; }
-.knee-chapter--vitrine .knee3d__side { display: none; }
-.knee-chapter--vitrine .module-slot.knee3d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "gonio"; max-width: 50rem; margin-inline: auto; row-gap: 1.25rem; }
-.knee-chapter--vitrine .knee3d__gonio { justify-content: center; }
-.knee-chapter--vitrine .knee-vitrine__cta { display: flex; justify-content: center; margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
-.js .knee-chapter--vitrine [data-module="knee3d"] { min-height: 0; }
-@media (min-width: 700px) { .knee-chapter--vitrine .knee3d__viewport { aspect-ratio: 16 / 11; } }
+
 .knee3d__overlay { contain: strict; }
 .knee3d__gonio, .knee3d__gonio-read, .knee3d__deg { contain: layout style; }
 .knee3d__dial, .knee3d__range, .knee3d__deg { will-change: transform; } /* camadas próprias: repintar o goniômetro não repinta o fundo texturizado */
 
 /* Vitrine da home: troca discreta Joelho / Quadril (o quadril só baixa quando escolhido; ver vitrine-quadril.html) */
-.vitrine-swap { display: inline-flex; margin-top: 1.4rem; padding: 3px; border-radius: 999px; border: 1px solid rgba(183,191,196, .45); background: rgba(11,27,42, .5); }
-.vitrine-swap__b { min-height: 44px; min-width: 7.2rem; padding: .4rem 1.2rem; border: 0; border-radius: 999px; background: none; color: var(--on-night); font: italic 400 1.08rem/1 var(--serif); cursor: pointer; transition: background-color .3s, color .3s; }
-.vitrine-swap__b:hover { color: #fff; }
-.vitrine-swap__b[aria-pressed="true"] { background: var(--champagne); color: var(--night); cursor: default; }
-.vitrine-swap__b:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
-.knee-chapter.is-hip .module-slot.knee3d, .knee-chapter.is-hip .knee-vitrine__cta:not(.knee-vitrine__cta--hip) { display: none; }
 
 /* Correção de layout, rodada 1: alvos de toque de 44 px em telas de toque (tablet incluso), sem mudar o desenho */
 .knee3d__pin::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
@@ -330,7 +308,7 @@
 
 /* Rodada de material e interação (01/12/2026): o goniômetro vem no HTML com a régua desabilitada e reserva o espaço desde a
    primeira pintura; some sem JS, sem WebGL e com movimento reduzido (gravura). O "Dobrar e esticar" ocupa o lugar antes do 3D. */
-html:not(.js) .knee3d__gonio, .knee3d[data-module-state="ready"][data-k-mode="static"] .knee3d__gonio, .knee3d[data-module-state="error"] .knee3d__gonio { display: none; }
+html:not(.js) .knee3d__gonio, .knee3d[data-module-state="ready"][data-k-mode="static"] .knee3d__gonio, .knee3d[data-module-state="lite"] .knee3d__gonio, .knee3d[data-module-state="error"] .knee3d__gonio { display: none; }
 .js .knee3d:not([data-k-mode="3d"]):not([data-module-state="error"]) .knee3d__play[hidden] { display: inline-flex !important; visibility: hidden; }   /* !important: vence o [hidden] global do style.css */
 .knee3d__range:disabled { cursor: progress; opacity: .55; }
 
@@ -362,16 +340,12 @@ body.grain-hole::after {
 }
 
 /* Regras globais da origem (texto "Como usar" sem WebGL e a nota educativa), presas ao módulo */
-.knee3d .m3d-static { display: none; }
-html:not(.js) .knee3d .m3d-gl, [data-module-state="ready"][data-k-mode="static"] .m3d-gl { display: none; }
-html:not(.js) .knee3d .m3d-static, [data-module-state="ready"][data-k-mode="static"] .m3d-static { display: block; }
-.knee3d .note--edu { display: flex; gap: .6rem; align-items: flex-start; max-width: 40rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: var(--fs-micro); line-height: 1.55; color: var(--fg-2); }
 
 /* ===== Pacote 6 (03/12/2026): letra mínima, pinos de 44 px, espera do modelo e "Comece pelo que você sente" ===== */
 
 /* Comece pelo que você sente: botões grandes, de frase curta, que escolhem a estrutura da lista */
 .knee3d__sint { display: grid; gap: .75rem; min-width: 0; }
-.knee3d__sint-t { margin: 0; font: 400 1.25rem/1.25 var(--serif); color: var(--heading); }
+
 .knee3d__sint-lista { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .5rem; }
 .knee3d__sint-b {
   display: flex; align-items: center; gap: .6rem; width: 100%; height: 100%; min-height: 52px; padding: .6rem .9rem .6rem .8rem; text-align: left;
@@ -405,14 +379,12 @@ html:not(.js) .knee3d__sint { display: none; }   /* sem JS a lista fica aberta e
 .module-slot.knee3d .knee3d__abbr { font-size: .9375rem; }
 .module-slot.knee3d .knee3d__group legend { font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__clear { font-size: .9375rem; }
-.module-slot.knee3d .knee3d__conds, .module-slot.knee3d .knee3d__treat { font-size: 1.0625rem; }
-.module-slot.knee3d .knee3d__cols .knee3d__sub { font-size: .9375rem; }
-.module-slot.knee3d .note--edu { font-size: 1.0625rem; }
+
 .module-slot.knee3d .knee3d__caption { font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__gonio-note { font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__deg span { font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__range-label { font-size: .9375rem; }
-.module-slot.knee3d .knee3d__rot-scale { font-size: .9375rem; }
+
 .module-slot.knee3d .knee3d__play { font-size: .9375rem; }
 .module-slot.knee3d .knee3d__views button, .module-slot.knee3d .knee3d__reset { font-size: .9375rem; }
 .module-slot.knee3d .knee3d__explore, .module-slot.knee3d .knee3d__open, .module-slot.knee3d .knee3d__chip { font-size: .9375rem; }
@@ -420,7 +392,7 @@ html:not(.js) .knee3d__sint { display: none; }   /* sem JS a lista fica aberta e
 .module-slot.knee3d .knee3d__spin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: .9375rem; }
 .module-slot.knee3d .knee3d__label { font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__status { font-size: 1.0625rem; }
-.module-slot.knee3d .knee3d__cta { font-size: 1rem; }
+
 .module-slot.knee3d .dial__nums text { font-size: 21px; }
 @media (min-width: 1000px) { .module-slot.knee3d .dial__nums text { font-size: 17px; } }   /* dial de 172 px: 14,6 px */
 @media (max-width: 699px) { .module-slot.knee3d .dial__nums { display: none; } }          /* dial de 92 a 112 px: o número grande ao lado já dá o ângulo */
@@ -430,7 +402,7 @@ html:not(.js) .knee3d__sint { display: none; }   /* sem JS a lista fica aberta e
   .module-slot.knee3d .knee3d__caption { font-size: 1.0625rem; }
   .module-slot.knee3d .knee3d__gonio-note { font-size: 1.0625rem; }
   .module-slot.knee3d .knee3d__deg span { font-size: 1rem; }
-  .module-slot.knee3d .knee3d__rot-scale { font-size: .9375rem; }
+
   .module-slot.knee3d .knee3d__views button, .module-slot.knee3d .knee3d__reset { font-size: .9375rem; padding: .3rem .7rem; }
   .module-slot.knee3d .knee3d__status { white-space: normal; width: max-content; max-width: calc(100% - 48px); }
 }
@@ -460,10 +432,70 @@ html:not(.js) .knee3d__sint { display: none; }   /* sem JS a lista fica aberta e
 
 /* Celular deitado (QA 03/12/2026): a moldura do 3D cabe na altura da tela, abaixo do topo, como na mão. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .knee3d__viewport, .knee-chapter--vitrine .knee3d__viewport { aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
+  .knee3d__viewport{ aspect-ratio: auto; height: max(260px, calc(100svh - var(--header-h) - 24px)); }
 }
 
 /* Letra (QA 03/12/2026, público 60+): frases com 1.0625rem; botões, contadores e rótulos curtos com 1rem no mínimo. */
-.module-slot.knee3d .knee3d__sint-b, .module-slot.knee3d .knee3d__gonio-note, .module-slot.knee3d .note--edu { font-size: 1.0625rem; }
+.module-slot.knee3d .knee3d__sint-b,.module-slot.knee3d .knee3d__gonio-note{ font-size: 1.0625rem; }
 .module-slot.knee3d .knee3d__views button, .module-slot.knee3d .knee3d__reset { font-size: 1rem; }
 .module-slot.knee3d .knee3d__drawer > summary span, .module-slot.knee3d .knee3d__n, .module-slot.knee3d .knee3d__abbr, .module-slot.knee3d .knee3d__range-label { font-size: 1rem; }
+/* ===== Site enxuto (17/12/2026): capítulo calmo =====
+   Fichas só com nome, 1 a 2 frases e o link para a condição da página (sem "Como usar", sem rótulo "Estrutura N",
+   sem listas de tratamento e sem agendar por ficha). 4 sintomas em linhas com filete. Celular: modelo 4:5 e
+   goniômetro recolhido atrás de "Medir o movimento". Computador: o capítulo cabe numa tela. */
+.knee3d__panels { min-height: 0; }
+.knee3d__panel h3 { margin: 0 0 .6rem; }
+.knee3d__what { max-width: 34em; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--fg); }
+.knee3d__ver { margin: .9rem 0 0; font-size: 1.0625rem; }
+.knee3d__ver .link { min-height: 44px; display: inline-flex; align-items: center; }
+
+.knee3d__gonio-tgl { display: none; }
+@media (min-width: 1000px) {
+  .knee3d__side { gap: 1.25rem; }
+  .knee3d__dial { width: 128px; }
+  .knee3d__gonio { gap: 1.5rem; padding-top: 0; }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .m3d-cap .knee3d__viewport { aspect-ratio: auto; height: clamp(440px, calc(100svh - var(--hdr) - 300px), 720px); max-height: none; }
+}
+@media (max-width: 699px) {
+  .module-slot.knee3d { grid-template-areas: "stage" "side" "gonio"; row-gap: 1.25rem; }
+  .knee3d__viewport { aspect-ratio: 4 / 5; }
+  .knee3d__gonio-tgl {
+    display: inline-flex; align-items: center; gap: .6rem; grid-column: 1 / -1; grid-row: 1; justify-self: start;
+    min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer;
+    font: 400 1.15rem/1.2 var(--serif); color: var(--heading);
+  }
+  .knee3d__gonio-tgl::after { content: ""; width: 8px; height: 8px; border-right: 1.4px solid var(--fg-2); border-bottom: 1.4px solid var(--fg-2); transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+  .knee3d__gonio-tgl[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  .knee3d__gonio-tgl:focus-visible { outline: 2px solid var(--focus-cor); outline-offset: 2px; }
+  .knee3d:not(.is-gonio) .knee3d__gonio > :not(.knee3d__gonio-tgl) { display: none !important; }
+  .knee3d.is-gonio .knee3d__dial { grid-row: 2; }
+  .knee3d.is-gonio .knee3d__gonio > .knee3d__gonio-read { grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .knee3d__gonio-tgl::after { transition: none; } }
+.m3d-cap .knee3d__sint-lista { grid-template-columns: minmax(0, 1fr) !important; }
+/* Computador: goniômetro na coluna da direita, abaixo dos sintomas; o modelo ocupa a altura da tela (o capítulo cabe numa tela). */
+@media (min-width: 1000px) {
+  .module-slot.knee3d { grid-template-areas: "stage side" "stage gonio"; grid-template-rows: auto 1fr; row-gap: 2rem; }
+  .knee3d__side { position: static; }
+  .knee3d__gonio { align-self: start; grid-template-columns: auto minmax(0, 1fr); }
+  .knee3d__gonio-note { max-width: 30rem; }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .m3d-cap .knee3d__viewport { height: clamp(460px, calc(100svh - var(--hdr) - 150px), 760px); }
+}
+/* Celular: a legenda "Fig. 2" sai (o título do capítulo já diz o que é) e as linhas ficam com 44 px. */
+@media (max-width: 699px) {
+  .knee3d__caption { display: none; }
+  .m3d-cap .knee3d__sint-b { min-height: 44px; }
+  .module-slot.knee3d .knee3d__drawer > summary { min-height: 48px; }
+  .knee3d__gonio-tgl { min-height: 44px; }
+}
+/* Um filete só entre os sintomas e "Ver todas as estruturas" (antes eram dois, com um vão entre eles). */
+.module-slot.knee3d .knee3d__side { gap: 0; }
+.module-slot.knee3d .knee3d__drawer { border-top: 0; }
+.knee3d__panel { padding-top: 1.5rem; }
+@media (max-width: 699px) { .module-slot.knee3d .knee3d__drawer > summary { min-height: 44px; } }
+/* 3D leve (docs/site-enxuto.md): gravura com "Ver em 3D" (PC sem placa de vídeo ou lento). Os controles do 3D não aparecem. */
+.knee3d[data-module-state="lite"] .knee3d__tools, .knee3d[data-module-state="lite"] .knee3d__chip { display: none !important; }

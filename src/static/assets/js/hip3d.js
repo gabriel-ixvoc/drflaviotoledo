@@ -770,6 +770,8 @@ function grainHole(vp) {
 }
 
 function hasWebGL2() {
+  const C = window.COE;
+  if (C && typeof C.webgl2 === 'function') return C.webgl2();   // 3D leve: a detecção única do main.js (sem outro contexto)
   try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; }
 }
 
@@ -809,12 +811,14 @@ export default async function init(el) {
   const drawer = $('[data-h-drawer]');
   if (drawer && matchMedia('(max-width: 699px)').matches) drawer.open = false;
   const status = $('[data-h-status]');
+  // Site enxuto (17/12/2026): no celular o goniômetro fica recolhido atrás de "Medir o movimento".
+  const gTgl = $('[data-h-gonio-tgl]');
+  gTgl?.addEventListener('click', () => { const on = !el.classList.contains('is-gonio'); el.classList.toggle('is-gonio', on); gTgl.setAttribute('aria-expanded', String(on)); });
   // Pacote 6 (03/12/2026): "Comece pelo que você sente". Cada sintoma escolhe a estrutura da lista; depois da escolha,
-  // a ficha vem para a tela só quando está fora dela (como block: 'nearest', descontando o cabeçalho e o índice fixo).
+  // a ficha vem para a tela só quando está fora dela (como block: 'nearest', descontando o cabeçalho).
   const sints = $$('[data-h-sint]');
   const safeTop = () => {
     let t = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76;
-    for (const e of document.querySelectorAll('.toc-m')) { const r = e.getBoundingClientRect(), pos = getComputedStyle(e).position; if ((pos === 'sticky' || pos === 'fixed') && r.top <= t + 1 && r.bottom > t) t = r.bottom; }
     return t + 12;
   };
   const revealPanel = (panel) => requestAnimationFrame(() => {
@@ -864,34 +868,52 @@ export default async function init(el) {
 
   if (!hasWebGL2()) { el.dataset.hMode = 'static'; return; }
 
-  const start = async () => {
+  const start = async (pedido = false) => {
     el.dataset.hMode = 'loading';
     if (status) status.textContent = 'Montando o modelo 3D';
     try {
-      api = await build(el, { reduce, status });
-      const cur0 = radios.find((r) => r.checked)?.value;
-      if (cur0) api.select(cur0, { instant: true });   // a câmera já no enquadramento final antes de o canvas aparecer
-      await nextFrame(); await nextFrame();
-      el.dataset.hMode = '3d';
-      el.hip3d = { ...api, select: (k, o) => {
-        const r = radios.find((x) => x.value === k);
-        radios.forEach((x) => { x.checked = x === r; });
-        showPanel(r ? k : null);
-        api.select(r ? k : null, o);
-      } };
-      if (status) status.textContent = '';
+      api = await build(el, { reduce, status, pedido });
+      const show = async () => {
+        const cur0 = radios.find((r) => r.checked)?.value;
+        if (cur0) api.select(cur0, { instant: true });   // a câmera já no enquadramento final antes de o canvas aparecer
+        await nextFrame(); await nextFrame();
+        el.dataset.hMode = '3d';
+        el.hip3d = { ...api, select: (k, o) => {
+          const r = radios.find((x) => x.value === k);
+          radios.forEach((x) => { x.checked = x === r; });
+          showPanel(r ? k : null);
+          api.select(r ? k : null, o);
+        } };
+        if (status) status.textContent = '';
+      };
+      // 3D leve: a sonda achou a placa lenta demais (< 15 fps). O modelo fica pronto atrás da gravura e só aparece pelo "Ver em 3D".
+      if (api.nivel === 'gravura') {
+        const b = api; api = null; el.dataset.hMode = 'static'; if (status) status.textContent = '';
+        el.hip3d = { ...el.hip3d, nivel: b.nivel, sondaFps: b.sondaFps, _three: b._three };   // testes: o nível e a medida da sonda
+        if (P.oferecer3d?.(el, $('[data-h-open]'), () => { api = b; return show().then(() => { viewport?.focus({ preventScroll: true }); return true; }).catch((err) => { el.dataset.hMode = 'static'; console.warn('[hip3d] ficou a gravura estática:', err); return false; }); })) return;
+        api = b;
+      }
+      await show();
+      return true;
     } catch (err) {
       el.dataset.hMode = 'static';
       if (status) status.textContent = '';
       console.warn('[hip3d] ficou a gravura estática:', err);
+      return false;
     }
   };
 
+  // 3D leve (docs/site-enxuto.md): WebGL sem placa de vídeo (renderização por software). O three.js nem baixa; fica a
+  // gravura com "Ver em 3D", e o 3D só monta se a pessoa pedir (já na densidade 1).
+  if (!reduce && typeof P.gpuLenta === 'function' && P.gpuLenta() && P.oferecer3d(el, $('[data-h-open]'), async () => { const ok = await start(true); if (ok) viewport?.focus({ preventScroll: true }); return ok; })) {
+    el.hip3d = { start };
+    return;
+  }
   if (reduce) {
     const open = $('[data-h-open]');
     if (open) {
       open.hidden = false;
-      open.addEventListener('click', async () => { open.hidden = true; await start(); viewport?.focus({ preventScroll: true }); }, { once: true });
+      open.addEventListener('click', async () => { open.hidden = true; await start(true); viewport?.focus({ preventScroll: true }); }, { once: true });
     }
     el.hip3d = { start };
     return;
@@ -922,7 +944,7 @@ function meshesFrom(fine, onPart) {
   });
 }
 
-async function build(el, { reduce, status }) {
+async function build(el, { reduce, status, pedido = false }) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const fine = coarse || innerWidth < 700 ? 1.3 : 1;
   // As malhas começam no Worker enquanto o three.js chega.
@@ -1479,7 +1501,15 @@ async function build(el, { reduce, status }) {
   chip.innerHTML = 'Ver ficha <span aria-hidden="true">↓</span>';
   viewport.append(chip);
   const narrow = matchMedia('(max-width: 699px)');
-  el.__hChip = (k) => { chip.hidden = !(k && narrow.matches); chip.dataset.k = k || ''; };
+  // faixa livre do rótulo no visor estreito: abaixo da barra de vistas e acima do chip "Ver ficha" (antes ele encostava
+  // na barra e cobria o chip em 320 a 360 px)
+  let bandTop = 14, chipBand = 0;
+  const measureBand = () => {
+    const tb = $('[data-h-tools]');
+    bandTop = tb && !tb.hidden ? max(14, tb.offsetTop + tb.offsetHeight + 8) : 14;
+    chipBand = chip.hidden ? 0 : viewport.clientHeight - chip.offsetTop + 10;
+  };
+  el.__hChip = (k) => { chip.hidden = !(k && narrow.matches); chip.dataset.k = k || ''; measureBand(); };
   chip.addEventListener('click', () => { const p = el.querySelector(`[data-h-panel="${chip.dataset.k}"]`); chip.hidden = true; p?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   const pick = (k) => {
     const r = radios.find((x) => x.value === k);
@@ -1520,8 +1550,9 @@ async function build(el, { reduce, status }) {
         const lw = labelSize[0], lh = labelSize[1];
         const lx = right ? W - pad - lw : pad;
         const under = x > lx - 14 && x < lx + lw + 14;
-        let ly = clamp(y - (W < 520 ? 70 : 54), 14, H - lh - 64);
-        if (under) { ly = y - lh - 44 >= 14 ? y - lh - 44 : min(y + 44, H - lh - 14); }
+        const t0 = W < 520 ? bandTop : 14, b0 = W < 520 ? max(64, chipBand) : 64;
+        let ly = clamp(y - (W < 520 ? 70 : 54), t0, max(t0, H - lh - b0));
+        if (under) { ly = y - lh - 44 >= t0 ? y - lh - 44 : min(y + 44, H - lh - max(14, W < 520 ? chipBand : 0)); }
         label.style.transform = `translate(${lx}px, ${ly}px)`;
         if (under) {
           const ey = ly < y ? ly + lh + 6 : ly - 6;
@@ -1541,6 +1572,7 @@ async function build(el, { reduce, status }) {
     label.querySelector('.hip3d__label-fig').textContent = `${NAMES[k].n}. `;
     label.querySelector('.hip3d__label-name').textContent = NAMES[k].name;
     labelSize = [label.offsetWidth, label.offsetHeight];
+    measureBand();
   };
 
   const select = (k, { instant } = {}) => {
@@ -1745,7 +1777,7 @@ async function build(el, { reduce, status }) {
   const invalidate = () => { needs = true; if (!gate && !running && visible && !document.hidden) { running = true; warmT = 0; requestAnimationFrame(frame); } };
   // warmT: início da corrida atual de quadros; o 1º segundo (compilação dos shaders, retomada) não entra na medida.
   let warmT = 0, good = 0, restored = false;
-  const dpr0 = dpr;
+  let dpr0 = dpr;   // 3D leve: a sonda pode baixar para 1 (e aí a adaptação abaixo não sobe mais)
   let fpsEl = null, fpsN = 0, fpsT = performance.now(), slow = 0, frames = 0, lastFps = 0;
   if (debug) { fpsEl = document.createElement('p'); fpsEl.className = 'hip3d__debug'; viewport.append(fpsEl); }
   const sphNow = new THREE.Spherical(), camDir = new THREE.Vector3();
@@ -1871,6 +1903,8 @@ async function build(el, { reduce, status }) {
   /* Começo */
   applyPose(20, 0);   // nasce igual à gravura (20° de flexão): o texto do goniômetro não muda e nada salta
   refreshTargets();   // estado inicial (o glúteo médio começa escondido)
+  // as partes escondidas em repouso já nascem escondidas (antes, ~40 quadros de esmaecimento depois de o modelo aparecer)
+  for (const st of matState.values()) { st.op = st.opT; st.sel = st.selT; st.hov = st.hovT; }
   setCam(VIEWS.home[0] * DEG, VIEWS.home[1] * DEG, baseDist, target0);
   resize();
   setCam(VIEWS.home[0] * DEG, VIEWS.home[1] * DEG, baseDist, target0);
@@ -1895,10 +1929,25 @@ async function build(el, { reduce, status }) {
   idleT0 = performance.now();   // o balanço começa do zero: o 1º quadro coincide com a gravura
   gate = false;
   invalidate();
+  // 3D leve: 15 quadros com o modelo ainda atrás da gravura (sonda do main.js). < 24 fps: densidade 1, sem voltar a
+  // subir; < 15 fps: 'gravura' (o init oferece "Ver em 3D"). Quem pediu o 3D (botão) nunca volta para a gravura; sem placa
+  // de vídeo, nem mede: já começa na densidade 1.
+  const C3 = window.COE || window.Pastore || {};
+  let nivel = 'ok', sondaFps = 0;
+  if (pedido && C3.gpuLenta?.()) nivel = 'leve';
+  else if (typeof C3.nivel3d === 'function') {
+    await nextFrame(); await nextFrame();
+    nivel = await C3.nivel3d(() => renderer.render(scene, camera), renderer.getContext());
+    sondaFps = C3.nivel3d.ultimo || 0;
+    if (pedido && nivel === 'gravura') nivel = 'leve';
+  }
+  if (nivel !== 'ok' && dpr > 1) { dpr = dpr0 = 1; renderer.setPixelRatio(1); resize(); }
+  else if (nivel !== 'ok') dpr0 = 1;
   if (status) status.textContent = '';
 
   // Ferramentas para testes e para gerar a gravura estática.
   return {
+    nivel, sondaFps,
     select: (k, o) => select(k, o),
     _mats: mats, _render: () => invalidate(), _three: () => ({ renderer, scene, camera }),
     isolate: (keys) => { isolateSet = keys ? new Set(keys) : null; refreshTargets(); },

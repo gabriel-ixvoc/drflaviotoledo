@@ -1,240 +1,204 @@
-/* Home: capa (complementos), Onde dói, questionário, prancha do ombro, "Cada exame", avaliações, esporte e dúvidas.
-   Visual "Folha editorial" (docs/visual-premium.md). Carrega ANTES de inst.css e premium.css: onde o premium.css já
-   estiliza o mesmo seletor, as regras daqui levam a classe da seção na frente (ex.: .od .h2) para vencer.
+/* Home enxuta (docs/site-enxuto.md §3): capa, Onde dói, O ombro (tinta), Três consultórios, Avaliações e CTA.
+   Visual "Folha editorial" (docs/visual-premium.md). Carrega ANTES de inst.css e premium.css: as regras da home levam
+   .is-home na frente para vencer. Este arquivo carrega em TODAS as páginas: as seções 5 a 7 (avaliações, esporte e
+   dúvidas) servem também a /dr-flavio-toledo/, /esporte/ e às páginas com FAQ.
    Piso de 15 px (conferido no build: só px em font-size) e alvos de toque de 44 px.
-   1 capa · 2 onde dói · 3 questionário · 4 prancha do ombro · 5 cada exame · 6 avaliações · 7 esporte · 7b as regiões (vitrine) · 8 dúvidas · 9 movimento */
+   1 capa · 2 onde dói · 3 o ombro (tinta) · 4 três consultórios · 5 avaliações · 6 esporte (/esporte/) · 7 dúvidas · 8 movimento */
 
-/* ---------- 1. capa (o grosso está em premium.css, seção 7) ---------- */
-.hero__reg-m{display:none}
-.hero__reg-m span{white-space:nowrap}
-@media (max-width:1023px){.hero__reg-m{display:block}}
-/* celular deitado: o botão da capa precisa caber na primeira tela (o CRM e o RQE seguem no rodapé) */
-@media (orientation:landscape) and (max-height:500px){.hero .hero__kicker,.hero .hero__reg-m{display:none}}
-/* o cartão do retrato: o recorte fica no fundo de estúdio (.studio), o goniômetro sob o braço */
-.hero .hero__dr .studio{outline-offset:5px}
+/* ---------- 1. capa: título, uma frase, um botão e as notas em uma linha; retrato e credenciais ---------- */
+/* sem a faixa de credenciais (foi para "O ombro, desde a faculdade"), a capa fecha com o próprio respiro */
+.is-home .hero{padding-bottom:clamp(40px,5vw,80px)}
+.is-home .hero .hero__dr .studio{outline-offset:5px}
 /* goniômetro no canto de baixo à direita, cortado pelas bordas, impresso por cima do braço (abaixo da cabeça) */
-.hero .hero__dr .studio>.eng--gonio{z-index:2;right:-54%;bottom:-54%;width:100%;opacity:.5;mix-blend-mode:multiply}
-@media (max-width:1023px){.hero .hero__dr .studio{outline-offset:4px}}
-/* faixa de sintomas: a seta só existe no celular (premium.css); no desktop a linha inteira acende */
-.hero .sintomas__list{display:grid}
-.sintomas a{transition:color var(--dur-s,.28s)}
+.is-home .hero .hero__dr .studio>.eng--gonio{z-index:2;right:-54%;bottom:-54%;width:100%;opacity:.5;mix-blend-mode:multiply}
+.is-home .hero .hero__sub{max-width:31em}
+.is-home .hero .hero__acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 32px;margin-top:clamp(28px,3vw,40px)}
+.is-home .hero .hero__notas{display:flex;flex-wrap:wrap;align-items:center;margin:0}
+.is-home .hero .hero__notas a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;line-height:1.35;color:var(--muted);text-decoration:underline 1px;text-decoration-color:transparent;text-underline-offset:5px;transition:color var(--dur-s,.28s),text-decoration-color var(--dur-s,.28s)}
+.is-home .hero .hero__notas a:hover{color:var(--tinta);text-decoration-color:var(--line-2)}
+.is-home .hero .hero__notas a+a::before{content:"·";margin:0 .7em;color:var(--titanio)}
 @media (min-width:1024px){
-  .hero .sintomas a>span{transition:transform var(--dur-m,.5s) var(--ease)}
-  .hero .sintomas a:hover>span{transform:translateX(6px)}
+  .is-home .hero .hero__h{grid-column:1/9;grid-row:1}
+  .is-home .hero .hero__sub{grid-column:1/8;grid-row:2;padding-right:0}
+  .is-home .hero .hero__acts{grid-column:1/9;grid-row:3;align-self:start}
+  .is-home .hero .hero__dr{grid-row:1/5}
+}
+/* celular e tablet: no eixo, na ordem título, frase, botão e só depois o retrato (o botão fica acima da dobra) */
+@media (max-width:1023px){
+  .is-home .hero .hero__h{order:1}
+  .is-home .hero .hero__sub{order:2}
+  .is-home .hero .hero__acts{order:3;flex-direction:column;gap:6px;width:100%;max-width:540px;margin:28px auto 0}
+  .is-home .hero .hero__acts .btn{width:100%}
+  .is-home .hero .hero__notas{justify-content:center}
+  .is-home .hero .hero__dr{order:4;margin:40px 0 0}
+  .is-home .hero .hero__card{display:grid;justify-items:center;text-align:center;padding:12px 4px 12px}
+  .is-home .hero .hero__dr .studio{outline-offset:4px}
+}
+@media (max-width:560px){
+  .is-home .hero .hero__notas{flex-direction:column;gap:0}
+  .is-home .hero .hero__notas a+a::before{content:none}
+  /* retrato em "ficha": a cópia montada fica deitada, foto à esquerda e legenda ao lado (cor natural, sem recorte).
+     O retrato grande empurrava o "Onde dói?" para quase duas telas abaixo do botão; assim ele chega com uma rolagem. */
+  .is-home .hero .hero__dr{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);column-gap:18px;align-items:center;width:min(100%,420px);margin-top:36px;padding:8px}
+  .is-home .hero .hero__card{justify-items:start;text-align:left;padding:4px 8px 4px 0}
+  .is-home .hero .hero__card b{font-size:19px}
+}
+/* celular deitado: título numa linha só, para o botão caber na primeira tela */
+@media (orientation:landscape) and (max-height:500px){
+  .is-home .hero .hero__h{font-size:clamp(44px,7vw,60px);margin-bottom:18px}
+  .is-home .hero .hero__h .ln{display:inline-block}
+  .is-home .hero .hero__acts{margin-top:20px}
 }
 
-/* ---------- 2. onde dói: prancha Fig. 1 à esquerda, título, abas e painel à direita ---------- */
-.od__lede-m{display:none}
-@media (max-width:1023px){.od__lede-d{display:none}.od__lede-m{display:inline}}
-.od .od__grid{gap:clamp(48px,6vw,96px) var(--col-gap);align-items:start}
-@media (min-width:1024px){
-  .od .od__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .od .od__fig{grid-column:1/6}
-  .od .od__panel{grid-column:6/13;padding-top:8px;padding-left:clamp(0px,3vw,48px)}
-}
-/* a prancha acompanha a rolagem enquanto o painel da direita continua (só quando cabe inteira na tela) */
-@media (min-width:1024px) and (min-height:820px){.od .od__fig{position:sticky;top:calc(var(--hdr) + 32px)}}
-/* prancha anatômica: papel claro com a fibra, a ilustração "impressa" nele (multiply) */
-.od .od__fig.plate{margin:0;padding:clamp(18px,2.2vw,32px) clamp(18px,2.2vw,32px) 14px;background:var(--osso-cl) var(--tex-papel) 0 0/420px 420px}
-.od .od__fig .bodymap{max-width:400px}
-.od .od__fig .figcap{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);text-align:left}
-/* título âncora e lede */
-.od .od__panel .h2{max-width:8em}
-.od .od__lede{margin-top:20px;max-width:30em}
-/* abas de região: linha com sublinhado que se desenha; as linhas se completam ao quebrar */
-.od .chips{display:flex;flex-wrap:nowrap;gap:0;margin-top:clamp(28px,3vw,40px)}
-.od .chips button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--line-2);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.2;letter-spacing:.005em;color:var(--muted);text-align:center;white-space:nowrap;transition:color var(--dur-s,.28s)}
-.od .chips button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.od .chips button:hover{color:var(--tinta);box-shadow:inset 0 -1px 0 var(--line-2)}
-.od .chips button[aria-selected="true"]{background:none;color:var(--tinta);box-shadow:inset 0 -1px 0 var(--line-2)}
-.od .chips button[aria-selected="true"]::after{transform:scaleX(1)}
-.od .chips button:focus-visible{outline-offset:-3px}
-/* tela média: 4 por linha, sem aba sozinha numa linha */
-@media (min-width:561px) and (max-width:1279px){.od .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.od .chips button{padding:0 8px}}
-/* celular: grade de 2 colunas de células iguais; a 7ª ocupa a linha toda (sem rolagem lateral) */
-@media (max-width:560px){
-  .od .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-inline:0;padding-inline:0;overflow:visible;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
-  .od .chips button{width:auto;min-height:48px;padding:0 10px;border-radius:var(--r-btn);background:var(--osso-cl);box-shadow:inset 0 0 0 1px var(--line-2);white-space:normal;color:var(--tinta)}
-  .od .chips button::after{display:none}
-  .od .chips button:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
-  .od .chips button[aria-selected="true"]{background:var(--tinta);color:var(--osso-cl);box-shadow:none}
-  .od .chips button:last-child:nth-child(odd){grid-column:1/-1}
-}
+/* ---------- 2. onde dói: o corpo à esquerda; título, abas e o painel à direita ---------- */
+.is-home .od .od__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+.is-home .od .od__head .h2{max-width:none}
+.is-home .od .od__head .lede{margin-top:20px;max-width:26em}
+.is-home .od .od__fig.plate{margin:0;padding:clamp(14px,1.8vw,26px);background:var(--osso-cl) var(--tex-papel) 0 0/420px 420px}
+.is-home .od .od__fig .bodymap{max-width:380px}
+/* abas: linha com sublinhado que se desenha */
+.is-home .od .chips{display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none;scroll-snap-type:none}
+.is-home .od .chips button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--line-2);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.2;color:var(--muted);text-align:center;white-space:nowrap;transition:color var(--dur-s,.28s)}
+.is-home .od .chips button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.is-home .od .chips button:hover{color:var(--tinta)}
+.is-home .od .chips button[aria-selected="true"]{background:none;color:var(--tinta);box-shadow:inset 0 -1px 0 var(--line-2)}
+.is-home .od .chips button[aria-selected="true"]::after{transform:scaleX(1)}
+.is-home .od .chips button:focus-visible{outline-offset:-3px}
 /* os 7 painéis ficam no HTML: sem JS aparecem todos; com JS, só o escolhido */
-.od__cards{display:grid;gap:56px;margin-top:clamp(32px,3.4vw,48px)}
-.od__cards .od__card{margin-top:0}
+.is-home .od .od__cards{display:grid;gap:48px;margin-top:clamp(36px,3.6vw,52px)}
 .od__card[hidden]{display:none}
 .js .od:not(.is-ready) .od__card+.od__card{display:none}
-html:not(.js) .chips,html:not(.js) .quiz-open{display:none}
-/* painel: direto no papel, sem cartão */
-.od .od__card{padding:0;border-radius:0;background:none;box-shadow:none}
-.od .od__name{font-family:var(--serif);font-weight:300;font-size:var(--fs-name);line-height:1.05;letter-spacing:-.02em;color:var(--tinta)}
-.od .od__line{margin-top:12px;max-width:30em;font-family:var(--serif);font-style:italic;font-weight:400;font-size:var(--fs-lede);line-height:1.45;color:var(--grafite)}
-.od .od__cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:clamp(26px,2.8vw,36px)}
-.od .od__cols>div{min-width:0}
-.od .od__cols>div:first-child{padding-right:var(--col-gap)}
-.od .od__cols>div+div{padding-left:var(--col-gap);border-left:1px solid var(--line)}
-.od .od__cols h4{margin:0;padding-bottom:12px;border-bottom:1px solid var(--line-2);font-family:var(--mono);font-size:15px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
-.od .od__cols li{padding:12px 0 12px 22px;border-top:0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.5;color:var(--grafite)}
-.od .od__cols li::before{top:calc(12px + .76em);width:10px;height:1px;border-radius:0;background:var(--titanio)}
-.od .od__go{margin-top:clamp(28px,3vw,40px);gap:14px 28px}
-@media (max-width:560px){
-  .od .od__cols{grid-template-columns:minmax(0,1fr);gap:28px}
-  .od .od__cols>div:first-child{padding-right:0}
-  .od .od__cols>div+div{padding-left:0;border-left:0}
-  .od .od__go{flex-direction:column;align-items:stretch;text-align:center}
-  .od .od__go .link{align-self:center}
-}
-@media (max-width:1023px){
-  .od .od__panel{text-align:left}
-  .od .od__panel .h2{max-width:none;text-align:center}
-  .od .od__lede{margin-inline:auto;text-align:center}
-  .od .od__fig{order:2;justify-self:center;width:min(360px,100%)}
-  .od .od__fig .bodymap{max-width:300px}
-}
-/* chamada do questionário: uma linha entre filetes, título em itálico e a seta à direita */
-.quiz-open{position:relative;display:block;width:100%;margin-top:clamp(40px,4.4vw,60px);padding:22px 64px 22px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);font-size:16px;line-height:1.5;color:var(--muted);text-align:left;transition:color var(--dur-s,.28s)}
-.quiz-open span{display:block;margin-bottom:4px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.25;color:var(--tinta);transition:color var(--dur-s,.28s)}
-.quiz-open svg{position:absolute;right:6px;top:50%;width:22px;height:22px;margin:-11px 0 0;color:var(--campo-esc);transition:transform var(--dur-m,.5s) var(--ease)}
-.quiz-open:hover{background:none}
-.quiz-open:hover span{color:var(--campo-esc)}
-.quiz-open:hover svg{transform:translateX(6px)}
-@media (max-width:560px){.quiz-open{padding-right:44px}.quiz-open svg{right:2px}}
-
-/* ---------- 3. questionário: folha osso claro com filete duplo ---------- */
-/* .btn e .quiz-open têm display próprio: o atributo hidden precisa vencer */
-.quiz [hidden],.quiz-open[hidden]{display:none!important}
-.quiz{margin-top:clamp(48px,5vw,72px)}
-.quiz .quiz__in{position:relative;width:min(940px,100% - var(--g)*2);max-width:none;margin-inline:auto;padding:52px 44px 34px;border-radius:var(--r-sheet);background:var(--osso-cl) var(--tex-papel) 0 0/420px 420px;box-shadow:var(--sh-sheet)}
-.quiz .quiz__in::before{content:"";position:absolute;left:44px;right:44px;top:22px;height:5px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);pointer-events:none}
-.quiz .quiz__in>*{max-width:none;margin-inline:0}
-.quiz .quiz__head{padding-right:60px}
-.quiz .quiz__title{font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em;color:var(--tinta)}
-.quiz .quiz__note{margin-top:8px;font-size:15px;line-height:1.5;color:var(--muted)}
-.quiz .quiz__x{top:-6px;background:none;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--tinta);transition:box-shadow var(--dur-s,.28s)}
-.quiz .quiz__x:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
-/* progresso: um fio, com o preenchimento Azul Campo que anda */
-.quiz .quiz__progress{grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px;background:var(--line)}
-.quiz .quiz__progress li{position:relative;height:2px;border-radius:0;background:none;overflow:hidden}
-.quiz .quiz__progress li::after{content:"";position:absolute;inset:0;background:var(--campo);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.quiz .quiz__progress li.on{background:none}
-.quiz .quiz__progress li.on::after{transform:scaleX(1)}
-.quiz .quiz__steps{margin-top:30px;padding:0;border-radius:0;background:none;box-shadow:none}
-.quiz .quiz__n{display:block;margin-bottom:10px;font-family:var(--mono);font-size:15px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--campo-esc)}
-.quiz .quiz__step legend{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;color:var(--tinta)}
-.quiz .quiz__opts{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:20px}
-.quiz .quiz__opts span{position:relative;min-height:52px;padding:12px 16px 12px 42px;border-radius:var(--r-btn);background:none;box-shadow:inset 0 0 0 1px var(--line-2);font-size:17px;line-height:1.35;color:var(--grafite);transition:box-shadow var(--dur-s,.28s),color var(--dur-s,.28s)}
-.quiz .quiz__opts span::before{content:"";position:absolute;left:17px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--titanio);transition:background-color var(--dur-s,.28s),box-shadow var(--dur-s,.28s)}
-.quiz .quiz__opts label:hover span{box-shadow:inset 0 0 0 1px var(--tinta);color:var(--tinta)}
-.quiz .quiz__opts input:checked+span{background:none;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
-.quiz .quiz__opts input:checked+span::before{background:var(--campo);box-shadow:inset 0 0 0 1px var(--campo)}
-.quiz .quiz__opts input:focus-visible+span{outline:2px solid var(--campo-esc);outline-offset:2px}
-.quiz .quiz__summary{margin-top:4px;font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.1rem + .4vw,25px);line-height:1.45;color:var(--tinta)}
-.quiz .quiz__wa{margin-top:24px}
-.quiz .quiz__label{font-family:var(--mono);font-size:15px;font-weight:400;letter-spacing:.03em;color:var(--muted)}
-.quiz .quiz__preview{margin:10px 0 0;padding:18px 22px;border-radius:0;background:var(--prancha) var(--tex-prancha) 0 0/420px 420px;box-shadow:inset 2px 0 0 var(--campo);font-size:17px;line-height:1.6;color:var(--grafite);white-space:pre-wrap;overflow-wrap:anywhere}
-.quiz .quiz__tip{margin-top:16px;font-size:17px;color:var(--grafite)}
-.quiz .quiz__acts{margin-top:26px;gap:14px 28px}
-.quiz .quiz__acts .btn{max-width:100%}
-.quiz .quiz__priv{margin-top:16px;font-size:15px;line-height:1.5;color:var(--muted)}
-.quiz .quiz__nav{margin-top:14px}
-.quiz--aberto{margin-top:0}
-.quiz--aberto .quiz__head{padding-right:0}
-@media (max-width:560px){
-  .quiz .quiz__in{width:calc(100% - var(--g)*2 + 16px);padding:44px 20px 26px}
-  .quiz .quiz__in::before{left:20px;right:20px;top:18px}
-  .quiz .quiz__head{padding-right:52px}
-  .quiz .quiz__step legend{font-size:24px}
-  .quiz .quiz__opts{grid-template-columns:minmax(0,1fr)}
-}
-.quiz__nojs{margin-top:clamp(32px,4vw,48px)}
-.quiz__nojs p{font-size:var(--fs-read);color:var(--grafite)}
-.quiz__nojs ul{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
-.quiz__nojs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:var(--r-btn);font-size:16px;font-weight:600;color:var(--tinta);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line-2)}
-.quiz__nojs a:hover{box-shadow:inset 0 0 0 1px var(--tinta)}
-
-/* ---------- 4. o ombro: texto à esquerda, prancha negatoscópio Fig. 2 à direita ---------- */
-.shoulder .shoulder__grid{gap:56px var(--col-gap);align-items:center}
+html:not(.js) .od .chips{display:none}
+.is-home .od .od__card{margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
+.is-home .od .od__name{font-family:var(--serif);font-weight:300;font-size:var(--fs-h2);line-height:1.05;letter-spacing:-.02em;color:var(--tinta)}
+.is-home .od .od__line{margin-top:12px;max-width:28em;font-family:var(--serif);font-style:italic;font-weight:400;font-size:var(--fs-lede);line-height:1.45;color:var(--grafite)}
+.is-home .od .od__sinais{max-width:none;margin:24px 0 20px;padding:0;list-style:none}
+.is-home .od .od__sinais li{position:relative;padding:12px 0 12px 22px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45;color:var(--grafite)}
+.is-home .od .od__sinais li:first-child{border-top:1px solid var(--line)}
+.is-home .od .od__sinais li::before{content:"";position:absolute;left:0;top:calc(12px + .74em);width:10px;height:1px;background:var(--titanio)}
+.is-home .od .od__more{margin-top:clamp(32px,3.4vw,48px);font-size:17px;line-height:1.5;color:var(--muted)}
+.is-home .od .od__more a{display:inline-flex;align-items:center;min-height:44px;color:var(--campo-esc);font-weight:600;text-decoration:underline 1px;text-decoration-color:var(--line-2);text-underline-offset:6px}
+.is-home .od .od__more a:hover{text-decoration-color:currentColor}
+/* desktop: a capa passa para o "Onde dói?" sem a faixa vazia de antes (72 px de capa + 104 px de névoa em volta da costura) */
 @media (min-width:1024px){
-  .shoulder .shoulder__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .shoulder .shoulder__txt{grid-column:1/7;padding-right:clamp(0px,2vw,32px)}
-  .shoulder .shoulder__img{grid-column:7/13}
+  .is-home .hero{padding-bottom:clamp(40px,3.4vw,48px)}
+  .is-home .od{padding-top:clamp(40px,3.4vw,50px)}
 }
-.shoulder .h2{max-width:9em}
-.shoulder .lede{margin-top:clamp(24px,2.4vw,34px);max-width:30em}
-.shoulder .tlist{margin:clamp(32px,3.4vw,44px) 0 clamp(32px,3.4vw,40px);border-top:1px solid var(--line-2)}
-.shoulder .tlist a{gap:4px 20px;padding:20px 6px 20px 0;transition:none}
-.shoulder .tlist a:hover{background:none}
-.shoulder .tlist b{font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em;color:var(--tinta);transition:color var(--dur-s,.28s)}
-.shoulder .tlist span{font-size:16px;line-height:1.45;color:var(--muted)}
-.shoulder .tlist svg{color:var(--campo-esc);transition:transform var(--dur-m,.5s) var(--ease)}
-.shoulder .tlist a:hover b{color:var(--campo-esc)}
-.shoulder .tlist a:hover svg{transform:translateX(6px)}
-/* a placa: radiografia no negatoscópio + o símbolo gravado com as chamadas */
-.shoulder .shoulder__img{position:relative;max-width:none;margin:0}
-.shoulder .negat{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(20px,2.6vw,40px);padding:clamp(40px,4.4vw,72px) clamp(30px,3.2vw,48px)}
-.shoulder .negat__film{position:relative;overflow:hidden;outline:1px solid var(--line-d2);outline-offset:6px}
-.shoulder .negat__film img{aspect-ratio:1;object-fit:cover}
-.shoulder .negat .eng-sym{width:100%;max-width:300px;justify-self:center;margin-right:14%}
-.shoulder .figcap{margin-top:20px;max-width:34em}
-@media (max-width:1023px){
-  .shoulder .shoulder__grid{grid-template-columns:minmax(0,1fr)}
-  .shoulder .shoulder__img{width:min(640px,100%);justify-self:center}
+/* telas baixas: o título "Onde dói?" nunca fica cortado pela dobra. Onde ele não cabe inteiro na primeira tela, a capa
+   ocupa a tela toda (a costura com o ponto fica 24 px acima da borda, avisando que há mais) e o título começa logo abaixo.
+   As faixas seguem a altura natural da capa, que cresce com a largura (o retrato): ~607 px em 1024, ~715 em 1280, 758 em 1440;
+   o título termina ~150 px abaixo do fim da capa (medido em docs/site-enxuto.md, seção 11). */
+@media (min-width:1024px) and (max-width:1087.98px) and (max-height:751px),
+       (min-width:1088px) and (max-width:1151.98px) and (max-height:779px),
+       (min-width:1152px) and (max-width:1215.98px) and (max-height:805px),
+       (min-width:1216px) and (max-width:1279.98px) and (max-height:831px),
+       (min-width:1280px) and (max-height:883px){
+  .is-home .hero{min-height:calc(100svh - 24px)}
 }
-@media (max-width:700px){
-  .shoulder .negat{grid-template-columns:minmax(0,1fr);padding:24px 24px 32px;gap:36px}
-  .shoulder .negat .eng-sym{width:70%;max-width:260px;margin:0 auto;transform:translateX(-12%)}
-}
-@media (max-width:560px){
-  .shoulder .h2{max-width:none}
-  .shoulder .h2+.lede.drop{margin-inline:0;text-align:left}
-  .shoulder .tlist b{font-size:24px}
-  .shoulder .shoulder__txt>.btn{width:100%}
-}
-
-/* ---------- 5. "Cada exame": capítulo de tinta, foto com filete a 14 px, citação-assinatura e linha do tempo ---------- */
-.doc .doc__grid{gap:64px var(--col-gap);align-items:start}
 @media (min-width:1024px){
-  .doc .doc__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .doc .doc__photo{grid-column:1/6;position:sticky;top:calc(var(--hdr) + 48px);margin:14px 0 0}
-  .doc .doc__txt{grid-column:7/13}
+  .is-home .od .od__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
+  .is-home .od .od__pick{display:contents}
+  .is-home .od .od__fig{grid-column:1/6;grid-row:1/5}
+  .is-home .od .od__head,.is-home .od .chips,.is-home .od .od__cards,.is-home .od .od__more{grid-column:6/13;padding-left:clamp(0px,3vw,48px)}
+  .is-home .od .od__head{grid-row:1;padding-top:8px}
+  .is-home .od .chips{grid-row:2;margin-top:clamp(28px,3vw,40px)}
+  .is-home .od .od__cards{grid-row:3}
+  .is-home .od .od__more{grid-row:4;align-self:start}
 }
-@media (min-width:1024px) and (max-height:820px){.doc .doc__photo{position:static}}
-.doc .doc__photo .print img{aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 30%;border-radius:0;box-shadow:none}
-.doc .h2{max-width:9.5em}
-.doc .lede{margin-top:clamp(22px,2.2vw,30px);max-width:30em}
-.doc .doc__quote{margin:clamp(48px,5vw,72px) 0 0;padding:clamp(36px,3.6vw,52px) 0 0;border-top:1px solid var(--line-d)}
-.doc .doc__quote p{font-family:var(--serif);font-style:italic;font-weight:300;font-size:var(--fs-quote-xl);line-height:1.05;letter-spacing:-.02em;color:var(--on-dark-h);text-indent:-.36em}
-.doc .doc__quote footer{margin-top:20px;font-family:var(--mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--on-dark-2)}
-/* linha do tempo: anos em Spectral 200, fio vertical e a esfera em cada marco */
-.doc .timeline{margin:clamp(48px,5vw,72px) 0 clamp(40px,4vw,56px);display:grid}
-.doc .timeline li{position:relative;grid-template-columns:96px minmax(0,1fr);gap:0 52px;padding:0 0 30px;border-top:0;font-size:17px;line-height:1.55}
-.doc .timeline li::before{content:"";position:absolute;left:122px;top:0;bottom:0;width:1px;background:var(--line-d2)}
-.doc .timeline li:first-child::before{top:20px}
-.doc .timeline li:last-child{padding-bottom:0}
-.doc .timeline li:last-child::before{bottom:auto;height:20px}
-.doc .timeline li::after{content:"";position:absolute;left:118px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--campo);box-shadow:0 0 0 5px var(--tinta)}
-.doc .timeline span{font-family:var(--serif);font-weight:200;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--campo-cl);font-variant-numeric:lining-nums tabular-nums}
-.doc .timeline p{padding-top:8px;color:var(--on-dark)}
+@media (min-width:1024px) and (min-height:820px){.is-home .od .od__fig{position:sticky;top:calc(var(--hdr) + 32px)}}
+@media (min-width:1024px) and (max-width:1279px){
+  .is-home .od .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .is-home .od .chips button{padding:0 8px}
+}
+/* celular e tablet: o corpo e a lista de regiões lado a lado; o painel logo abaixo */
 @media (max-width:1023px){
-  .doc .doc__grid{grid-template-columns:minmax(0,1fr)}
-  .doc .doc__photo{width:min(480px,calc(100% - 28px));justify-self:center;margin:14px 0}
+  .is-home .od .od__head,.is-home .od .od__head .h2,.is-home .od .od__head .lede{text-align:left;margin-inline:0}
+  .is-home .od .od__pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,40px);align-items:center;max-width:620px;margin-top:clamp(32px,5vw,44px)}
+  .is-home .od .chips{order:1}
+  .is-home .od .od__fig{order:2;justify-self:end;width:100%;max-width:240px}
+  .is-home .od .od__fig.plate{padding:8px}
+  .is-home .od .od__fig .bodymap{max-width:none}
+  .is-home .od .bodymap .j-dot{r:32px}
+  .is-home .od .bodymap .j-ring{r:36px}
+  .is-home .od .chips{flex-direction:column;align-self:center;border-top:1px solid var(--line-2)}
+  .is-home .od .chips button{flex:none;justify-content:flex-start;min-height:46px;padding:0 0 0 20px;box-shadow:inset 0 -1px 0 var(--line);font-family:var(--serif);font-size:20px;font-weight:400;white-space:normal;text-align:left;color:var(--grafite)}
+  .is-home .od .chips button::after{left:2px;right:auto;top:50%;bottom:auto;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--campo);transform:scale(0);transition:transform .4s var(--ease)}
+  .is-home .od .chips button[aria-selected="true"]{color:var(--tinta);box-shadow:inset 0 -1px 0 var(--line);font-style:italic}
+  .is-home .od .chips button[aria-selected="true"]::after{transform:scale(1)}
 }
+@media (max-width:400px){.is-home .od .chips button{font-size:18px;padding-left:16px}}
+/* celular deitado: o corpo menor ao lado das abas */
+@media (orientation:landscape) and (max-height:500px){.is-home .od .od__pick{grid-template-columns:minmax(0,320px) minmax(0,170px);justify-content:start}}
+
+/* ---------- 3. o ombro (o único capítulo de tinta): texto à esquerda, radiografia e símbolo (Fig. 1) à direita ---------- */
+.is-home .shoulder .shoulder__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px var(--col-gap);align-items:center}
+@media (min-width:1024px){
+  .is-home .shoulder .shoulder__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .is-home .shoulder .shoulder__txt{grid-column:1/6}
+  .is-home .shoulder .shoulder__img{grid-column:7/13}
+}
+.is-home .shoulder .h2{max-width:9em}
+.is-home .shoulder .lede{margin-top:20px;max-width:28em}
+.is-home .shoulder .shoulder__p{margin-top:20px;max-width:34em;font-size:17px;line-height:1.65;color:var(--on-dark)}
+.is-home .shoulder .shoulder__txt>.link{margin-top:28px}
+/* as 4 credenciais moram aqui, e não mais na capa: grade 2 x 2 de texto sobre a tinta, com filetes finos */
+.is-home .shoulder .creds__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;max-width:34em;margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line-d2)}
+.is-home .shoulder .creds__list li{display:grid;align-content:start;gap:2px;padding:14px 0 16px;border-bottom:1px solid var(--line-d);font-size:16px;line-height:1.45;color:var(--on-dark)}
+.is-home .shoulder .creds__list b{font-family:var(--serif);font-weight:300;font-size:20px;line-height:1.2;letter-spacing:-.01em;color:var(--on-dark-h)}
+.is-home .shoulder .shoulder__img{position:relative;max-width:none;margin:0}
+/* sobre a tinta, a placa perde o fundo próprio: fica só o filete, a radiografia e o símbolo gravado (sem rótulos) */
+.is-home .shoulder .negat{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:clamp(20px,3vw,48px);padding:clamp(28px,3.6vw,56px);background:rgba(213,222,230,.035);box-shadow:none}
+.is-home .shoulder .negat__film{position:relative;overflow:hidden;outline:1px solid var(--line-d2);outline-offset:6px}
+.is-home .shoulder .negat__film img{aspect-ratio:1;object-fit:cover}
+.is-home .shoulder .negat .eng-sym{width:100%;max-width:220px;margin:0 auto;justify-self:center;transform:none}
+.is-home .shoulder .eng-sym__lab,.is-home .shoulder .eng__lead,.is-home .shoulder .eng__dot{display:none}
+.is-home .shoulder .figcap{margin-top:20px;max-width:34em}
+@media (max-width:1023px){.is-home .shoulder .shoulder__img{width:min(640px,100%)}}
 @media (max-width:560px){
-  .is-home .doc .doc__photo .print img{aspect-ratio:4/5;object-position:50% 30%}
-  .doc .h2{max-width:none}
-  .doc .lede{margin-inline:auto;text-align:center}
-  .doc .doc__quote{text-align:center}
-  .doc .doc__quote p{text-indent:0}
-  .doc .timeline li{grid-template-columns:76px minmax(0,1fr);gap:0 36px}
-  .doc .timeline li::before{left:93px}
-  .doc .timeline li::after{left:89px;top:13px}
-  .doc .timeline span{font-size:36px}
-  .doc .timeline p{padding-top:5px}
-  .doc .doc__txt>.btn{width:100%}
+  .is-home .shoulder .h2{max-width:none}
+  .is-home .shoulder .negat{gap:18px;padding:22px 20px}
+  .is-home .shoulder .negat::after{inset:10px}
 }
 
-/* ---------- 6. avaliações: as notas 5,0 grandes à esquerda, as citações à direita ---------- */
+/* ---------- 4. três consultórios: título, uma linha por unidade e um botão; a foto (Fig. 2) ao lado ---------- */
+.is-home .unid .unid__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.is-home .unid .unid__head .lede{margin-top:20px;max-width:26em}
+.is-home .unid .unid__fig{margin:clamp(32px,5vw,48px) 0 0}
+.is-home .unid .unid__fig .print>img{aspect-ratio:3/2;object-fit:cover;object-position:50% 55%}
+.is-home .unid .unid__list{margin:clamp(36px,4vw,56px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.is-home .unid .unid__list li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n l" "p l";column-gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.is-home .unid .unid__list h3{grid-area:n;font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em;color:var(--tinta)}
+.is-home .unid .unid__list p{grid-area:p;margin-top:6px;max-width:34em;font-size:17px;line-height:1.5;color:var(--muted)}
+.is-home .unid .unid__list .link{grid-area:l;justify-self:end}
+.is-home .unid .unid__acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;margin-top:clamp(32px,3.6vw,48px)}
+/* link na frase: inline (fica na linha de base do texto); a área de toque cresce por padding com margem negativa */
+.is-home .unid .unid__foot{margin-top:20px;max-width:40em;font-size:17px;line-height:1.65;color:var(--muted)}
+.is-home .unid .unid__foot a{display:inline;padding-block:11px;margin-block:-11px;color:var(--campo-esc);font-weight:600;text-decoration:underline 1px;text-decoration-color:var(--line-2);text-underline-offset:5px}
+.is-home .unid .unid__foot a:hover{text-decoration-color:currentColor}
+@media (min-width:1024px){
+  .is-home .unid .unid__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
+  .is-home .unid .unid__head,.is-home .unid .unid__list,.is-home .unid .unid__acts,.is-home .unid .unid__foot{grid-column:1/7}
+  .is-home .unid .unid__head{grid-row:1}
+  .is-home .unid .unid__list{grid-row:2}
+  .is-home .unid .unid__acts{grid-row:3}
+  .is-home .unid .unid__foot{grid-row:4}
+  .is-home .unid .unid__fig{grid-column:8/13;grid-row:1/5;align-self:start;margin:12px 0 0}
+  .is-home .unid .unid__fig .print>img{aspect-ratio:4/5;object-position:50% 50%}
+}
+@media (max-width:1023px){.is-home .unid .unid__head,.is-home .unid .unid__head .h2,.is-home .unid .unid__head .lede{text-align:left;margin-inline:0}}
+@media (max-width:560px){
+  .is-home .unid .unid__list li{column-gap:16px;padding:18px 0}
+  .is-home .unid .unid__list p{font-size:16px}
+  .is-home .unid .unid__acts{flex-direction:column;align-items:stretch}
+  .is-home .unid .unid__acts .btn{width:100%}
+  .is-home .unid .unid__acts .link{align-self:flex-start}
+}
+/* consultórios e avaliações no mesmo papel: um filete no lugar da costura */
+.is-home .unid{padding-bottom:clamp(48px,5vw,72px)}
+.is-home .unid+.rev{padding-top:0}
+.is-home .unid+.rev>.wrap{padding-top:clamp(48px,5vw,72px);background:linear-gradient(var(--line-2),var(--line-2)) var(--g) 0/calc(100% - 2 * var(--g)) 1px no-repeat}
+
+/* ---------- 5. avaliações (home e /dr-flavio-toledo/): as notas à esquerda, os trechos à direita ---------- */
 .rev--home{--pp:var(--osso)}
 .rev .rev__grid{gap:56px var(--col-gap)}
 @media (min-width:1024px){
@@ -242,140 +206,45 @@ html:not(.js) .chips,html:not(.js) .quiz-open{display:none}
   .rev .rev__scores{grid-column:1/6;position:sticky;top:calc(var(--hdr) + 40px)}
   .rev .rev__quotes{grid-column:7/13}
 }
-.rev .rev__scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-content:start}
+.rev .rev__scores{grid-template-columns:minmax(0,1fr);gap:0;align-content:start}
+@media (min-width:1024px){.rev .rev__scores{max-width:30em}}
 .rev .rev__scores .h2{grid-column:1/-1;margin-bottom:clamp(36px,4vw,56px);max-width:8em}
 .rev .score{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:6px 20px 8px 0;border-radius:0;background:none;box-shadow:none;text-decoration:none}
-.rev .score+.score{padding-left:clamp(20px,2.4vw,36px);border-left:1px solid var(--line)}
 .rev .score:hover{transform:none}
-.rev .score b{font-family:var(--serif);font-weight:200;font-size:var(--fs-score);line-height:.8;letter-spacing:-.05em;color:var(--tinta);font-variant-numeric:lining-nums}
-.rev .score .stars{display:flex;gap:3px;margin-top:10px}
-.rev .score .stars svg{width:15px;height:15px}
 .rev .score__src{gap:8px;min-height:44px;font-size:15px;font-weight:500;line-height:1.35;color:var(--muted);transition:color var(--dur-s,.28s)}
-.rev .score__src svg{color:var(--campo-esc);transition:transform var(--dur-m,.5s) var(--ease)}
 .rev .score:hover .score__src{color:var(--tinta)}
-.rev .score:hover .score__src svg{transform:translateX(4px)}
-/* o que mais aparece: três expressões em itálico, sem caixinhas */
-.rev .rev__tags{display:block;max-width:34em;padding-bottom:clamp(24px,2.6vw,32px);font-size:15px;line-height:1.5;color:var(--muted)}
-.rev .rev__tags span{display:inline-block;white-space:nowrap;padding:0;border-radius:0;background:none;box-shadow:none;font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;color:var(--tinta)}
-.rev .rev__tags span::before{content:"·";margin:0 .45em 0 .2em;font-style:normal;color:var(--campo)}
-.rev .rev__tags span:first-of-type::before{content:"";margin:0}
-/* citações com aspas penduradas */
+/* trechos com aspas penduradas */
 .rev .quote{margin:0;padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line-2)}
 .rev .quote+.quote{border-top-color:var(--line)}
 .rev .quote p{position:relative;font-family:var(--serif);font-weight:300;font-size:var(--fs-quote);line-height:1.34;letter-spacing:-.01em;color:var(--tinta);text-indent:0}
 .rev .quote p::before{content:"“";position:absolute;right:100%;margin-right:.08em;color:var(--campo)}
 .rev .quote p::after{content:"”";color:var(--campo)}
-.rev .quote figcaption{margin-top:16px;font-family:var(--mono);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.rev .rev__note{margin-top:8px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.rev .rev__note{max-width:none;margin-top:8px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
 @media (max-width:1023px){
   .rev .rev__grid{grid-template-columns:minmax(0,1fr)}
-  .rev .rev__scores{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center}
-  .rev .rev__scores .h2{max-width:none;text-align:center}
-  .rev .score{align-items:center;padding-right:clamp(16px,4vw,36px)}
-  .rev .score+.score{padding-left:clamp(16px,4vw,36px);padding-right:0;justify-self:stretch}
-  .rev .score:first-of-type{justify-self:stretch}
+  .rev .rev__scores .h2{max-width:none}
 }
 @media (max-width:560px){
-  .rev .rev__tags{text-align:center}
-  .rev .rev__tags span{display:block}
-  .rev .rev__tags span::before{display:none}
-  .rev .score__src{justify-content:center;text-align:center}
   .rev .quote p{padding-left:.5em}
   .rev .quote p::before{right:auto;left:0}
-  .rev .quote figcaption{padding-left:calc(var(--fs-quote)*.5)}
 }
 
-/* ---------- 7. esporte: capítulo de tinta com a pista gravada; lista em serifa grande e o painel com filete ---------- */
-.sport__panels{display:grid;gap:16px;align-content:start}
-.sport__card[hidden]{display:none}
-.js [data-sport]:not(.is-ready) .sport__card+.sport__card{display:none}
-.sport__name{font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.2;color:inherit}
-.js .sport__name{display:none}
-html:not(.js) .sport__list{display:none}
-html:not(.js) .sport__pick{grid-template-columns:minmax(0,1fr)}
+/* ---------- 6. esporte (/esporte/): abas de esporte e painel (esporte-abas.js) ---------- */
+
 .sport.sec--navy{position:relative;overflow:hidden}
 .sport.sec--navy>.wrap{position:relative;z-index:1}
 .sport.sec--navy>.eng--pista{z-index:0}
-/* home: cabeçalho em 7/5 em cima; lista e painel lado a lado embaixo */
-@media (min-width:1024px){
-  .is-home .sport .sport__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:0}
-  .is-home .sport .sport__head{position:static;grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--col-gap);align-items:end;margin-bottom:clamp(48px,5vw,80px)}
-  .is-home .sport .sport__head .lede{justify-self:end;max-width:26em;padding-bottom:.35em}
-  .is-home .sport .sport__pick{grid-column:1/-1;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--col-gap) clamp(40px,6vw,104px)}
-  .is-home .sport .sport__more{grid-column:1/-1;justify-self:end;margin-top:32px}
-}
-/* lista de esportes sobre a tinta */
-.sec--navy .sport__pick{align-items:stretch}
-.sec--navy .sport__list{border-top:1px solid var(--line-d2)}
-.sec--navy .sport__list button{position:relative;display:flex;align-items:center;min-height:56px;padding:16px 44px 16px 0;border-bottom:1px solid var(--line-d);box-shadow:none;font-family:var(--serif);font-weight:300;font-size:var(--fs-name);line-height:1.05;letter-spacing:-.02em;color:var(--on-dark-2);text-align:left;transition:color .35s,transform var(--dur-m,.5s) var(--ease)}
-.sec--navy .sport__list button::after{content:"";position:absolute;right:10px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--campo-cl);transform:scale(0);transition:transform var(--dur-m,.5s) var(--ease)}
-.sec--navy .sport__list button:hover{color:var(--on-dark-h)}
-.sec--navy .sport__list button[aria-selected="true"]{padding-left:0;color:var(--on-dark-h);box-shadow:none}
-.sec--navy .sport__list button[aria-selected="true"]::after{transform:scale(1)}
-.sec--navy .sport__list button:focus-visible{outline-offset:-2px}
-/* o painel: tinta um pouco mais clara, filete interno a 14 px */
-.sec--navy .sport__card{position:relative;gap:20px;padding:clamp(36px,3.8vw,60px);border-radius:0;background:linear-gradient(rgba(213,222,230,.045),rgba(213,222,230,.02));box-shadow:var(--sh-dark);color:var(--on-dark)}
-.sec--navy .sport__card::after{content:"";position:absolute;inset:14px;border:1px solid var(--line-d);pointer-events:none}
-.sec--navy .sport__joints{font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--campo-cl)}
-.sec--navy .sport__line{font-family:var(--serif);font-weight:300;font-size:var(--fs-quote);line-height:1.3;letter-spacing:-.01em;color:var(--on-dark-h)}
-.sec--navy .sport__inj{display:grid;gap:0;margin-top:4px;border-top:1px solid var(--line-d)}
-.sec--navy .sport__inj li{position:relative;padding:12px 0 12px 22px;border-radius:0;border-bottom:1px solid var(--line-d);box-shadow:none;font-size:17px;line-height:1.45;color:var(--on-dark)}
-.sec--navy .sport__inj li::before{content:"";position:absolute;left:0;top:calc(12px + .74em);width:10px;height:1px;background:var(--titanio-2)}
-.sec--navy .sport__card .btn{margin-top:auto;align-self:flex-start;background-color:#EDEFE9;color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 18px 34px -20px rgba(0,0,0,.8)}
-.sec--navy .sport__card .btn:hover{background-color:#F4F4EF}
-@media (hover:hover){.sec--navy .sport__card .btn:hover{background-image:radial-gradient(9rem circle at var(--bx) var(--by),rgba(79,131,174,.18),transparent 70%)}}
-@media (max-width:1023px){
-  .is-home .sport .sport__head .lede{max-width:34em}
-  .is-home .sport .sport__more{margin-top:8px}
-}
+
 /* celular: os esportes em grade de 2 colunas (nunca rolagem lateral) */
-@media (max-width:560px){
-  .sport__list{-webkit-mask-image:none;mask-image:none;scroll-snap-type:none;display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-inline:0;padding-inline:0;overflow:visible;border-top:0}
-  .sport__list button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:0;border-radius:var(--r-btn);font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.2;letter-spacing:.005em;text-align:center}
-  .sport__list button[aria-selected="true"]{padding-left:8px}
-  .sport__list button:last-child:nth-child(odd){grid-column:1/-1}
-  .sec--navy .sport__list{border-top:0}
-  .sec--navy .sport__list button{min-height:48px;padding:6px 8px;border-bottom:0;box-shadow:inset 0 0 0 1px var(--line-d2);font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:.005em;color:var(--on-dark);text-align:center}
-  .sec--navy .sport__list button::after{display:none}
-  .sec--navy .sport__list button[aria-selected="true"]{padding-left:8px;background:#EDEFE9;color:var(--tinta);box-shadow:none}
-  .sec--navy .sport__card{padding:32px 24px}
-  .sec--navy .sport__card::after{inset:10px}
-  .sec--navy .sport__card .btn{align-self:stretch}
-  .is-home .sport .sport__more{justify-self:center}
-}
 
-/* ---------- 7b. as regiões: faixa enxuta de chamadas (7 páginas + tratamentos), linhas de índice em 4 colunas ---------- */
-.vit .vit__head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 48px;align-items:end}
-.vit .vit__head .lede{margin:0;max-width:30em}
-.vit__list{display:grid;grid-template-columns:minmax(0,1fr);margin:clamp(28px,3vw,44px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
-.vit__list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px;grid-template-rows:auto auto;column-gap:16px;align-content:center;min-height:76px;height:100%;padding:16px 2px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.vit__list a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--tinta);transform:scaleX(0);transform-origin:right;transition:transform var(--dur-m) var(--ease)}
-.vit__list a:hover::after{transform:scaleX(1);transform-origin:left}
-.vit__list b{grid-column:1;font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.15;letter-spacing:-.01em;color:var(--tinta);transition:color var(--dur-s)}
-.vit__list span{grid-column:1;margin-top:4px;font-size:17px;line-height:1.45;color:var(--muted)}
-.vit__list svg{grid-column:2;grid-row:1/3;align-self:center;width:20px;height:20px;color:var(--campo-esc);transition:transform var(--dur-s) var(--ease)}
-.vit__list a:hover b{color:var(--campo-esc)}
-.vit__list a:hover svg{transform:translateX(5px)}
-.vit__list a:focus-visible{outline-offset:-2px}
-@media (min-width:640px){.vit__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3vw,40px)}}
-@media (min-width:1024px){
-  .vit .vit__head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .vit .vit__head .lede{justify-self:end;padding-bottom:.4em}
-  .vit__list{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .vit__list a{align-content:start;min-height:132px;padding:22px 4px 22px 0}
-}
-@media (max-width:1023px){.vit .vit__head{text-align:center}.vit .vit__head .lede{margin-inline:auto}}
-@media (prefers-reduced-motion:reduce){.vit__list a::after,.vit__list svg{transition:none}}
+/* ---------- 7. dúvidas (páginas com .faq__grid): a introdução acompanha a lista no desktop ---------- */
 
-/* ---------- 8. dúvidas: a introdução acompanha a lista no desktop ---------- */
-@media (min-width:1024px) and (min-height:700px){.faq .faq__grid>div:first-child{position:sticky;top:calc(var(--hdr) + 40px)}}
-.faq .faq__grid>div:first-child .lede{margin-top:20px}
-.faq .faq__grid>div:first-child .link{margin-top:24px}
-@media (max-width:1023px){.is-home .faq .faq__grid>div:first-child{text-align:center}}
+.sintomas a{transition:color var(--dur-s,.28s)}
 
-/* ---------- 9. movimento (classes de premium.js; com movimento reduzido nada disso existe) ---------- */
+/* ---------- 8. movimento (classes de premium.js; com movimento reduzido nada disso existe) ---------- */
 /* a prancha do corpo só tem o véu: os pontos não podem desalinhar da ilustração durante a revelação */
 .pm-rv-on .od__fig.pm-rv{--pm-in:14px}
 .pm-rv-on .od__fig.pm-rv img{transform:none;clip-path:none}
 /* a radiografia "acende" no negatoscópio: véu escuro que recolhe, a imagem assenta */
 .pm-rv-on .negat__film.pm-rv{--pm-in:0;--pm-veil:#0B1B2A}
+@media (prefers-reduced-motion:reduce){.is-home .od .chips button::after{transition:none}}

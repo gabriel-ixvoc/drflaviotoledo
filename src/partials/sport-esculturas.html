@@ -1,6 +1,6 @@
-<!-- Esculturas do esporte (só em /esporte/). 8 painéis no HTML: sem JS, todos aparecem em sequência;
-     com JS, esporte-abas.js (o mesmo do sport-picker da home, pelo [data-sport]) mostra só o escolhido e grava ?esporte=<slug>
-     (tenis, beach, golfe, corrida, ciclismo, musculacao, futebol, natacao). Ids esc-t-* e esc-p-* (o sport-picker usa sp-t-*/sp-p-*).
+<!-- Esculturas do esporte (só em /esporte/). 8 painéis no HTML (rodada site-enxuto: nome, 1 frase e as queixas em 1 frase com 1 link; sem botão nem aviso por painel): sem JS, todos aparecem em sequência;
+     com JS, esporte-abas.js (pelo [data-sport]) mostra só o escolhido e grava ?esporte=<slug>
+     (tenis, beach, golfe, corrida, ciclismo, musculacao, futebol, natacao). Ids esc-t-* e esc-p-*.
      Imagens em assets/img/esportes (fonte: esculturas do site da clínica, recoloridas: equipamento em titânio, contraluz azul);
      o fundo preto some com mix-blend-mode: lighten (esporte.css). Pinos em % da imagem (1080 x 1350); lado do rótulo:
      r direita, l esquerda, u acima, d abaixo, vazio = só o ponto. Estilo em esporte.css. Conteúdo educativo. -->
@@ -27,14 +27,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Tênis</h3>
         <p class="esc__lede">Saque e golpes acima da cabeça exigem muito do ombro; o backhand, do cotovelo e do punho. As mudanças de direção pesam no joelho e no tornozelo.</p>
-        <ul class="esc__lista">
-          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>tendinite do manguito rotador, dor no saque</span></a></li>
-          <li><a href="/cotovelo/#epicondilite"><strong>Cotovelo</strong><span>epicondilite lateral, o “cotovelo de tenista”</span></a></li>
-          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>tendinites e sobrecarga</span></a></li>
-          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse nas mudanças de direção</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico tênis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: tendinite do <a href="/ombro/#manguito">manguito rotador</a>, epicondilite lateral (o “cotovelo de tenista”), sobrecarga do punho e entorse do tornozelo.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-beach" aria-labelledby="esc-t-beach" data-panel="beach">
@@ -47,14 +40,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Beach tennis</h3>
         <p class="esc__lede">Muito tempo com os joelhos flexionados na areia e muitos golpes acima da cabeça. Ombro, cotovelo e joelho concentram as queixas.</p>
-        <ul class="esc__lista">
-          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>sobrecarga nos golpes por cima da cabeça</span></a></li>
-          <li><a href="/cotovelo/#epicondilite"><strong>Cotovelo</strong><span>epicondilite pela raquete rígida</span></a></li>
-          <li><a href="/joelho/#tendinite-patelar"><strong>Joelho</strong><span>dor na frente do joelho, tendinite patelar</span></a></li>
-          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse na areia fofa</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico beach tennis e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: sobrecarga do <a href="/ombro/#manguito">ombro</a> nos golpes por cima da cabeça, epicondilite pela raquete rígida, tendinite patelar e entorse do tornozelo na areia fofa.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-golfe" aria-labelledby="esc-t-golfe" data-panel="golfe">
@@ -67,14 +53,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Golfe</h3>
         <p class="esc__lede">O giro do tronco no swing carrega a coluna lombar; o impacto da tacada passa pelos cotovelos e punhos. O ombro da frente trabalha no limite do movimento.</p>
-        <ul class="esc__lista">
-          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor pela rotação repetida do tronco</span></a></li>
-          <li><a href="/cotovelo/#golfista"><strong>Cotovelo</strong><span>epicondilite medial, o “cotovelo de golfista”</span></a></li>
-          <li><a href="/ombro/"><strong>Ombro</strong><span>dor no topo do swing</span></a></li>
-          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>tendinites pelo impacto no chão</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico golfe e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: dor na <a href="/coluna/#lombar">coluna lombar</a> pela rotação repetida, epicondilite medial (o “cotovelo de golfista”), dor no ombro no topo do swing e tendinites do punho.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-corrida" aria-labelledby="esc-t-corrida" data-panel="corrida">
@@ -87,14 +66,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Corrida</h3>
         <p class="esc__lede">São milhares de impactos por treino. Joelho, tornozelo e pé recebem a carga, principalmente quando o volume sobe rápido.</p>
-        <ul class="esc__lista">
-          <li><a href="/joelho/#patelofemoral"><strong>Joelho</strong><span>dor na frente do joelho, trato iliotibial</span></a></li>
-          <li><a href="/tornozelo-e-pe/#aquiles"><strong>Tornozelo</strong><span>tendinite do Aquiles</span></a></li>
-          <li><a href="/tornozelo-e-pe/#fascite"><strong>Pé</strong><span>fascite plantar, fratura por estresse</span></a></li>
-          <li><a href="/quadril/#bursite"><strong>Quadril</strong><span>tendinites e bursite lateral</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico corrida e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: dor na frente do <a href="/joelho/#patelofemoral">joelho</a>, tendinite do Aquiles, fascite plantar, fratura por estresse e bursite lateral do quadril.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-ciclismo" aria-labelledby="esc-t-ciclismo" data-panel="ciclismo">
@@ -107,14 +79,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Ciclismo</h3>
         <p class="esc__lede">Horas na mesma posição: o joelho repete o mesmo arco milhares de vezes e a lombar, a nuca e os punhos sustentam o tronco inclinado.</p>
-        <ul class="esc__lista">
-          <li><a href="/joelho/"><strong>Joelho</strong><span>dor por ajuste de selim e de pedal</span></a></li>
-          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor pela postura inclinada</span></a></li>
-          <li><a href="/coluna/#cervical"><strong>Coluna cervical</strong><span>tensão na nuca</span></a></li>
-          <li><a href="/mao-e-punho/"><strong>Punho</strong><span>formigamento pelo apoio no guidão</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico ciclismo e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: dor no joelho por ajuste de selim e de pedal, dor <a href="/coluna/#lombar">lombar</a> pela postura inclinada, tensão na nuca e formigamento no punho pelo apoio no guidão.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-musculacao" aria-labelledby="esc-t-musculacao" data-panel="musculacao">
@@ -127,14 +92,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Musculação</h3>
         <p class="esc__lede">Carga alta com técnica cansada é a combinação mais comum nas queixas. Ombro, cotovelo, lombar e joelho são os pontos que mais aparecem.</p>
-        <ul class="esc__lista">
-          <li><a href="/ombro/#instabilidade"><strong>Ombro</strong><span>tendinite e instabilidade em supino e desenvolvimento</span></a></li>
-          <li><a href="/cotovelo/"><strong>Cotovelo</strong><span>tendinites por excesso de rosca e tríceps</span></a></li>
-          <li><a href="/coluna/#lombar"><strong>Coluna lombar</strong><span>dor no agachamento e no levantamento terra</span></a></li>
-          <li><a href="/joelho/#patelofemoral"><strong>Joelho</strong><span>dor na frente do joelho</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico musculação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: tendinite e <a href="/ombro/#instabilidade">instabilidade do ombro</a> no supino e no desenvolvimento, tendinites do cotovelo, dor lombar no agachamento e no levantamento terra e dor na frente do joelho.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-futebol" aria-labelledby="esc-t-futebol" data-panel="futebol">
@@ -147,14 +105,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Futebol</h3>
         <p class="esc__lede">Arrancadas, chutes, giros e contato. Coxa, joelho e tornozelo concentram a maior parte das lesões, e a virilha também sofre.</p>
-        <ul class="esc__lista">
-          <li><a href="/joelho/#lca"><strong>Joelho</strong><span>lesões de ligamento e de menisco</span></a></li>
-          <li><a href="/tornozelo-e-pe/#entorse"><strong>Tornozelo</strong><span>entorse</span></a></li>
-          <li><a href="/quadril/#pubalgia"><strong>Quadril</strong><span>pubalgia e dor na virilha</span></a></li>
-          <li><strong>Coxa</strong><span>distensão muscular</span></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico futebol e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: lesões de <a href="/joelho/#lca">ligamento</a> e de menisco do joelho, entorse do tornozelo, pubalgia e distensão muscular na coxa.</p>
       </div>
     </div>
     <div class="esc__panel" role="tabpanel" id="esc-p-natacao" aria-labelledby="esc-t-natacao" data-panel="natacao">
@@ -167,13 +118,7 @@
       <div class="esc__txt">
         <h3 class="esc__nome">Natação</h3>
         <p class="esc__lede">Cada braçada leva o ombro ao limite do movimento, e são milhares por treino. No nado peito, o joelho também trabalha bastante.</p>
-        <ul class="esc__lista">
-          <li><a href="/ombro/#manguito"><strong>Ombro</strong><span>o chamado “ombro do nadador”</span></a></li>
-          <li><a href="/coluna/#cervical"><strong>Coluna cervical</strong><span>tensão pela respiração lateral</span></a></li>
-          <li><a href="/joelho/"><strong>Joelho</strong><span>dor medial no nado peito</span></a></li>
-        </ul>
-        <a class="btn btn--primary esc__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Pratico natação e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar avaliação</a>
-        <p class="esc__nota">Conteúdo educativo. Só o exame diz o que é o seu caso.</p>
+        <p class="esc__onde">Queixas mais comuns: o chamado “ombro do nadador”, no <a href="/ombro/#manguito">manguito rotador</a>, tensão na coluna cervical pela respiração lateral e dor na parte de dentro do joelho no nado peito.</p>
       </div>
     </div>
   </div>

@@ -22,11 +22,12 @@
       <button type="button" class="hip3d__open" data-h-open hidden>Abrir o modelo 3D</button>
       <p class="hip3d__status" data-h-status role="status"></p>
     </div>
-    <figcaption class="hip3d__caption"><span class="hip3d__plate">Fig. 2</span> Quadril direito. Ilustração esquemática, fora de escala.</figcaption>
+    <figcaption class="hip3d__caption"><span class="hip3d__plate">Fig. 2</span> Quadril direito, esquemático.</figcaption>
   </figure>
 
   <noscript><style>.hip3d__gonio { display: none; }</style></noscript>
   <div class="hip3d__gonio" data-h-gonio>
+    <button type="button" class="hip3d__gonio-tgl" data-h-gonio-tgl aria-expanded="false">Medir o movimento</button>
     <svg class="hip3d__dial" viewBox="0 0 200 200" aria-hidden="true" focusable="false" data-h-dial>
       <circle class="dial__disc" cx="100" cy="100" r="74"/>
       <circle class="dial__ring" cx="100" cy="100" r="68"/>
@@ -50,15 +51,12 @@
   </div>
 
   <div class="hip3d__side">
-    <div class="hip3d__sint" role="group" aria-labelledby="h-sint-t">
-      <p class="hip3d__sint-t" id="h-sint-t">Comece pelo que você sente</p>
+    <div class="hip3d__sint" role="group" aria-label="Escolha pelo que você sente">
       <ul class="hip3d__sint-lista">
         <li><button type="button" class="hip3d__sint-b" data-h-sint="cartilagem" aria-controls="h-cartilagem" aria-pressed="false">Dor na virilha e rigidez</button></li>
-        <li><button type="button" class="hip3d__sint-b" data-h-sint="iliopsoas" aria-controls="h-iliopsoas" aria-pressed="false">Dor na virilha ao levantar a perna</button></li>
         <li><button type="button" class="hip3d__sint-b" data-h-sint="trocanter-maior" aria-controls="h-trocanter-maior" aria-pressed="false">Dor na lateral ao deitar de lado</button></li>
         <li><button type="button" class="hip3d__sint-b" data-h-sint="colo" aria-controls="h-colo" aria-pressed="false">Dor ao dobrar e girar o quadril</button></li>
         <li><button type="button" class="hip3d__sint-b" data-h-sint="labio" aria-controls="h-labio" aria-pressed="false">Estalo ou travamento ao girar</button></li>
-        <li><button type="button" class="hip3d__sint-b" data-h-sint="pelve" aria-controls="h-pelve" aria-pressed="false">Dor na nádega</button></li>
       </ul>
     </div>
     <details class="hip3d__drawer" open data-h-drawer>
@@ -95,207 +93,64 @@
     </div>
     </details>
     <script>document.currentScript.previousElementSibling.open = false</script>
-    <div class="hip3d__panels plate plate--pad">
-    <article class="hip3d__panel" data-h-panel="intro" aria-labelledby="h-intro-t">
-      <p class="hip3d__fig">Como usar</p>
-      <h3 id="h-intro-t">Escolha uma estrutura</h3>
-      <p class="hip3d__what m3d-static">Toque num nome da lista para ver o que a estrutura faz, as condições ligadas a ela e os tratamentos possíveis.</p>
-      <p class="hip3d__what m3d-gl">Escolha o que você sente, um nome da lista ou uma parte do modelo. A estrutura acende em azul, o modelo gira até ela e aqui aparecem o que ela faz, as condições ligadas a ela e os tratamentos possíveis.</p>
-      <p class="hip3d__what m3d-gl">No goniômetro, você dobra o quadril de 0° a 110°. Na régua de baixo, gira a coxa para dentro e para fora.</p>
-    </article>
+    <div class="hip3d__panels">
     <article class="hip3d__panel" id="h-pelve" data-h-panel="pelve" aria-labelledby="h-pelve-t">
-      <p class="hip3d__fig">Estrutura 1</p>
       <h3 id="h-pelve-t">Pelve: ílio, ísquio e púbis</h3>
-      <p class="hip3d__what">É o osso da bacia. Cada lado é formado por três ossos que se unem durante o crescimento: o ílio, a asa larga de cima, onde se prendem os glúteos; o ísquio, embaixo e atrás, o osso em que você se apoia ao sentar; e o púbis, na frente. Os três se encontram no acetábulo.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Dor que vem de outro lugar:</strong> a dor na nádega pode começar na coluna lombar ou na articulação sacroilíaca. O exame ajuda a diferenciar.</li><li><strong>Fraturas:</strong> em quedas e acidentes.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no quadril</a>
+      <p class="hip3d__what">É o osso da bacia, formado de cada lado por três ossos que se encontram no acetábulo. A dor na nádega pode começar aqui ou na coluna lombar.</p>
+      <p class="hip3d__ver"><a class="link" href="/coluna/">A dor desce pela perna? Veja a coluna</a></p>
     </article>
     <article class="hip3d__panel" id="h-acetabulo" data-h-panel="acetabulo" aria-labelledby="h-acetabulo-t">
-      <p class="hip3d__fig">Estrutura 2</p>
       <h3 id="h-acetabulo-t">Acetábulo</h3>
-      <p class="hip3d__what">É o encaixe em forma de taça da pelve, onde a cabeça do fêmur se apoia. Por dentro, uma faixa de cartilagem em forma de ferradura recebe o peso do corpo. No fundo fica uma área sem cartilagem, com gordura e o ligamento redondo.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Artrose do quadril:</strong> desgaste da cartilagem do encaixe e da cabeça do fêmur, com dor na virilha e rigidez.</li><li><strong>Impacto femoroacetabular:</strong> quando a borda do acetábulo é mais saliente e encosta no colo do fêmur ao dobrar e girar o quadril.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração, quando indicada</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre artrose do quadril</a>
+      <p class="hip3d__what">É o encaixe em forma de taça da pelve, onde a cabeça do fêmur se apoia. Por dentro, uma faixa de cartilagem recebe o peso do corpo.</p>
+      <p class="hip3d__ver"><a class="link" href="#artrose">Artrose do quadril</a></p>
     </article>
     <article class="hip3d__panel" id="h-cabeca" data-h-panel="cabeca" aria-labelledby="h-cabeca-t">
-      <p class="hip3d__fig">Estrutura 3</p>
       <h3 id="h-cabeca-t">Cabeça do fêmur</h3>
-      <p class="hip3d__what">É a esfera no alto do fêmur, revestida de cartilagem, que gira dentro do acetábulo. É essa forma de esfera que deixa o quadril dobrar, abrir e girar. Perto do centro há uma pequena depressão, a fóvea, onde se prende o ligamento redondo.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Artrose do quadril:</strong> a cartilagem da cabeça se desgasta junto com a do acetábulo.</li><li><strong>Osteonecrose da cabeça do fêmur:</strong> uma área do osso perde a circulação e enfraquece. Costuma começar com dor na virilha.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na virilha</a>
+      <p class="hip3d__what">É a esfera no alto do fêmur, revestida de cartilagem, que gira dentro do acetábulo. É ela que deixa o quadril dobrar, abrir e girar.</p>
+      <p class="hip3d__ver"><a class="link" href="#artrose">Artrose do quadril</a></p>
     </article>
     <article class="hip3d__panel" id="h-colo" data-h-panel="colo" aria-labelledby="h-colo-t">
-      <p class="hip3d__fig">Estrutura 4</p>
       <h3 id="h-colo-t">Colo do fêmur</h3>
-      <p class="hip3d__what">Liga a cabeça ao resto do fêmur, inclinado para cima e para dentro. Essa inclinação afasta a coxa da bacia e dá alavanca aos músculos do quadril.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Impacto femoroacetabular:</strong> uma saliência na transição entre a cabeça e o colo pode encostar na borda do acetábulo ao dobrar e girar o quadril e, com o tempo, lesar o lábio e a cartilagem. No goniômetro, dobre o quadril e gire a coxa para dentro para ver esse movimento.</li><li><strong>Fratura do colo do fêmur:</strong> mais comum em quedas de pessoas idosas. Pede atendimento de urgência.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e ajuste de treino</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre impacto no quadril</a>
+      <p class="hip3d__what">Liga a cabeça ao resto do fêmur, inclinado para cima e para dentro. Uma saliência aqui pode encostar na borda do acetábulo ao dobrar e girar.</p>
+      <p class="hip3d__ver"><a class="link" href="#impacto">Impacto femoroacetabular</a></p>
     </article>
     <article class="hip3d__panel" id="h-trocanter-maior" data-h-panel="trocanter-maior" aria-labelledby="h-trocanter-maior-t">
-      <p class="hip3d__fig">Estrutura 5</p>
       <h3 id="h-trocanter-maior-t">Trocânter maior</h3>
-      <p class="hip3d__what">É a saliência que você sente na lateral do quadril. Nela se prendem os tendões do glúteo médio e do glúteo mínimo, que estabilizam a bacia a cada passo. Por cima dele passam uma bursa e a banda iliotibial.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Dor lateral do quadril:</strong> reúne a tendinopatia glútea e a bursite trocantérica. Dói ao deitar sobre o lado, ao subir escada e depois de muito tempo em pé.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na lateral do quadril</a>
+      <p class="hip3d__what">É a saliência que você sente na lateral do quadril. Nela se prendem os tendões dos glúteos, que estabilizam a bacia a cada passo.</p>
+      <p class="hip3d__ver"><a class="link" href="#bursite">Bursite e tendinopatia glútea</a></p>
     </article>
     <article class="hip3d__panel" id="h-trocanter-menor" data-h-panel="trocanter-menor" aria-labelledby="h-trocanter-menor-t">
-      <p class="hip3d__fig">Estrutura 6</p>
       <h3 id="h-trocanter-menor-t">Trocânter menor</h3>
-      <p class="hip3d__what">É uma saliência menor, na parte de dentro e de trás do fêmur, logo abaixo do colo. Ali se prende o tendão do iliopsoas, o músculo que levanta a coxa.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Tendinopatia do iliopsoas:</strong> dor na virilha ao levantar a perna, subir escada ou entrar no carro.</li><li><strong>Estalo na frente do quadril:</strong> o tendão pode estalar ao deslizar sobre o osso, às vezes sem dor.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e ajuste de treino</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na virilha</a>
+      <p class="hip3d__what">É uma saliência menor, na parte de dentro do fêmur. Ali se prende o tendão do iliopsoas, o músculo que levanta a coxa.</p>
     </article>
     <article class="hip3d__panel" id="h-cartilagem" data-h-panel="cartilagem" aria-labelledby="h-cartilagem-t">
-      <p class="hip3d__fig">Estrutura 7</p>
       <h3 id="h-cartilagem-t">Cartilagem articular</h3>
-      <p class="hip3d__what">Reveste a cabeça do fêmur e a faixa em ferradura do acetábulo. É lisa e deixa um osso deslizar sobre o outro com pouco atrito. Como não tem vasos sanguíneos, tem pouca capacidade de se recuperar sozinha.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Artrose do quadril:</strong> desgaste progressivo, com dor na virilha, rigidez ao levantar e dificuldade para calçar o sapato ou cortar as unhas dos pés.</li><li><strong>Lesão de cartilagem:</strong> pode acompanhar o impacto femoroacetabular e a lesão do lábio.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre artrose do quadril</a>
+      <p class="hip3d__what">Reveste a cabeça do fêmur e o acetábulo e deixa um osso deslizar sobre o outro com pouco atrito. Tem pouca capacidade de se recuperar sozinha.</p>
+      <p class="hip3d__ver"><a class="link" href="#artrose">Artrose do quadril</a></p>
     </article>
     <article class="hip3d__panel" id="h-labio" data-h-panel="labio" aria-labelledby="h-labio-t">
-      <p class="hip3d__fig">Estrutura 8</p>
       <h3 id="h-labio-t">Lábio acetabular</h3>
-      <p class="hip3d__what">É um anel de fibrocartilagem preso na borda do acetábulo. Aprofunda o encaixe, ajuda a manter a cabeça do fêmur no lugar e veda a articulação, o que conserva o líquido que lubrifica a cartilagem.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Lesão do lábio acetabular:</strong> pode vir do impacto femoroacetabular, de torções ou do esporte. Costuma causar dor na virilha e, às vezes, estalo ou sensação de travamento ao girar o quadril.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e ajuste de treino</a></li><li>Avaliação cirúrgica, quando indicada</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre lesão do lábio</a>
+      <p class="hip3d__what">É o anel de cartilagem na borda do acetábulo. Aprofunda o encaixe e veda a articulação.</p>
+      <p class="hip3d__ver"><a class="link" href="#labio">Lesão do lábio acetabular</a></p>
     </article>
     <article class="hip3d__panel" id="h-capsula" data-h-panel="capsula" aria-labelledby="h-capsula-t">
-      <p class="hip3d__fig">Estrutura 9</p>
       <h3 id="h-capsula-t">Cápsula e ligamento iliofemoral</h3>
-      <p class="hip3d__what">A cápsula é um envoltório fibroso que envolve a articulação, do acetábulo até o colo do fêmur. Na frente, é reforçada pelo ligamento iliofemoral, em forma de Y, que impede o quadril de estender demais. Atrás e embaixo, os ligamentos isquiofemoral e pubofemoral completam o reforço.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Rigidez do quadril:</strong> com a artrose, a cápsula pode ficar mais justa e limitar o movimento, principalmente a rotação.</li><li><strong>Instabilidade:</strong> pouco comum, em quem tem frouxidão nos ligamentos ou depois de um trauma.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre rigidez no quadril</a>
+      <p class="hip3d__what">É o envoltório fibroso da articulação, reforçado na frente pelo ligamento em forma de Y. Com a artrose, pode ficar mais justo e limitar a rotação.</p>
     </article>
     <article class="hip3d__panel" id="h-bursa" data-h-panel="bursa" aria-labelledby="h-bursa-t">
-      <p class="hip3d__fig">Estrutura 10</p>
       <h3 id="h-bursa-t">Bursa trocantérica</h3>
-      <p class="hip3d__what">É uma bolsa fina, com um pouco de líquido, entre o trocânter maior e os tecidos que passam por cima dele. Diminui o atrito quando a coxa se move.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Bursite trocantérica:</strong> inflamação da bursa, com dor na lateral do quadril que piora ao deitar sobre o lado, ao subir escada e depois de caminhar. Muitas vezes vem junto com a tendinopatia glútea.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre bursite</a>
+      <p class="hip3d__what">É uma bolsa fina, com um pouco de líquido, sobre o trocânter maior. Diminui o atrito quando a coxa se move.</p>
+      <p class="hip3d__ver"><a class="link" href="#bursite">Bursite e tendinopatia glútea</a></p>
     </article>
     <article class="hip3d__panel" id="h-gluteo-medio" data-h-panel="gluteo-medio" aria-labelledby="h-gluteo-medio-t">
-      <p class="hip3d__fig">Estrutura 11</p>
       <h3 id="h-gluteo-medio-t">Tendão do glúteo médio</h3>
-      <p class="hip3d__what">O glúteo médio sai da asa do ílio e termina num tendão largo, preso ao trocânter maior. Ele mantém a bacia nivelada quando você apoia um pé só, a cada passo.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Tendinopatia glútea:</strong> sobrecarga do tendão, com dor na lateral do quadril. Pode aparecer quando a caminhada, a corrida ou a escada aumentam de uma vez.</li><li><strong>Lesão do tendão:</strong> quando o desgaste é maior, o tendão pode romper em parte e a pessoa passa a mancar.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre tendinite no quadril</a>
+      <p class="hip3d__what">Prende o glúteo médio ao trocânter maior e mantém a bacia nivelada quando você apoia um pé só.</p>
+      <p class="hip3d__ver"><a class="link" href="#bursite">Bursite e tendinopatia glútea</a></p>
     </article>
     <article class="hip3d__panel" id="h-iliopsoas" data-h-panel="iliopsoas" aria-labelledby="h-iliopsoas-t">
-      <p class="hip3d__fig">Estrutura 12</p>
       <h3 id="h-iliopsoas-t">Tendão do iliopsoas</h3>
-      <p class="hip3d__what">O iliopsoas une dois músculos: o ilíaco, da face interna da asa do ílio, e o psoas, da coluna lombar. Passa na frente do quadril e se prende no trocânter menor. É o principal músculo para levantar a coxa.</p>
-      <div class="hip3d__cols">
-        <div>
-          <p class="hip3d__sub">Condições ligadas</p>
-          <ul class="hip3d__conds"><li><strong>Tendinopatia do iliopsoas:</strong> dor na virilha ao levantar a perna, comum em quem corre, chuta ou dança.</li><li><strong>Quadril em ressalto:</strong> o tendão estala ao passar sobre a frente da articulação.</li></ul>
-        </div>
-        <div>
-          <p class="hip3d__sub">Tratamentos possíveis</p>
-          <ul class="hip3d__treat"><li><a class="link" href="/tratamentos/#conservador">Medicação e ajuste de carga, quando indicados</a></li><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e ajuste de treino</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm hip3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o quadril em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na virilha</a>
+      <p class="hip3d__what">Passa na frente do quadril até o trocânter menor e é o principal músculo para levantar a coxa. Pode estalar ao deslizar sobre a articulação.</p>
     </article>
     </div>
-    <p class="note note--edu">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
   </div>
 </div>

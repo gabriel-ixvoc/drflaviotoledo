@@ -1,6 +1,8 @@
 <!-- Módulo do ombro 3D (veio do site da clínica, recolorido para o azul do Dr.). JS /assets/js/shoulder3d.js, CSS /assets/css/shoulder3d.css.
      A página envolve com <section class="sec sec--navy m3d-cap" id="modelo"> e põe "css":["shoulder3d"] na meta.
-     Sem JS ou sem WebGL: gravura estática do próprio modelo + lista de estruturas (rádios) que troca a ficha só com CSS. -->
+     Sem JS ou sem WebGL: gravura estática do próprio modelo + lista de estruturas (rádios) que troca a ficha só com CSS.
+     Rodada enxuta (17/12/2026): fichas só com nome e 1 a 2 frases (saíram "Estrutura N", condições, tratamentos e o agendar);
+     no celular, 4 sintomas + "Ver todos" e o goniômetro atrás de "Medir o movimento" (shoulder3d.js e o fim do shoulder3d.css). -->
 <div class="module-slot shoulder3d" data-module="shoulder3d" data-module-src="/assets/js/shoulder3d.js?v={{v:assets/js/shoulder3d.js}}" data-module-css="/assets/css/shoulder3d.css?v={{v:assets/css/shoulder3d.css}}" data-o-mode="static">
   <figure class="shoulder3d__stage">
     <div class="shoulder3d__viewport" data-o-viewport role="group" aria-roledescription="modelo 3D" aria-label="Modelo do ombro direito. Arraste para girar ou use as setas do teclado; escolha as estruturas na lista." tabindex="-1">
@@ -22,11 +24,12 @@
       <button type="button" class="shoulder3d__open" data-o-open hidden>Abrir o modelo 3D</button>
       <p class="shoulder3d__status" data-o-status role="status"></p>
     </div>
-    <figcaption class="shoulder3d__caption"><span class="shoulder3d__plate">Fig. 2</span> Ombro direito. Ilustração esquemática, fora de escala.</figcaption>
+    <figcaption class="shoulder3d__caption">Ombro direito. Ilustração educativa, esquemática e fora de escala.</figcaption>
+    <button type="button" class="shoulder3d__gonio-btn" data-o-gonio-btn aria-expanded="false" aria-controls="o-gonio" hidden>Medir o movimento</button>
   </figure>
 
   <noscript><style>.shoulder3d__gonio { display: none; }</style></noscript>
-  <div class="shoulder3d__gonio" data-o-gonio>
+  <div class="shoulder3d__gonio" id="o-gonio" data-o-gonio>
     <svg class="shoulder3d__dial" viewBox="0 0 112 200" aria-hidden="true" focusable="false" data-o-dial>
       <path class="dial__disc" d="M100 22 A78 78 0 0 0 100 178 Z"/>
       <path class="dial__ring" d="M100 30 A70 70 0 0 0 100 170"/>
@@ -45,14 +48,13 @@
       <label class="shoulder3d__range-label shoulder3d__range-label--rot" for="o-rot">Rotação do braço <output for="o-rot" data-o-rot-out>Rotação neutra</output></label>
       <input class="shoulder3d__range shoulder3d__range--rot" id="o-rot" type="range" min="-60" max="60" step="1" value="0" data-o-rot disabled aria-valuetext="Rotação neutra">
       <div class="shoulder3d__rot-scale" aria-hidden="true"><span>Para fora</span><span>Para dentro</span></div>
-      <p class="shoulder3d__gonio-note" data-o-note>O braço sobe com dois movimentos juntos: a cabeça do úmero gira na glenoide e a escápula gira sobre as costelas, com cerca de um terço da elevação. A faixa azul do goniômetro marca de 60° a 120°.</p>
+      <p class="shoulder3d__gonio-note" data-o-note>O braço sobe com a cabeça do úmero girando na glenoide e a escápula girando junto. A faixa azul marca de 60° a 120°.</p>
       <button type="button" class="shoulder3d__play" data-o-play hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></svg>Levantar e girar</button>
     </div>
   </div>
 
   <div class="shoulder3d__side">
-    <div class="shoulder3d__sint" role="group" aria-labelledby="o-sint-t">
-      <p class="shoulder3d__sint-t" id="o-sint-t">Comece pelo que você sente</p>
+    <div class="shoulder3d__sint" role="group" aria-label="Escolha pelo que você sente">
       <ul class="shoulder3d__sint-lista">
         <li><button type="button" class="shoulder3d__sint-b" data-o-sint="supraespinal" aria-controls="o-supraespinal" aria-pressed="false">Dor ao levantar o braço</button></li>
         <li><button type="button" class="shoulder3d__sint-b" data-o-sint="bursa" aria-controls="o-bursa" aria-pressed="false">Dor ao dormir sobre o ombro</button></li>
@@ -61,6 +63,7 @@
         <li><button type="button" class="shoulder3d__sint-b" data-o-sint="capsula" aria-controls="o-capsula" aria-pressed="false">Ombro rígido, que não sobe nem gira</button></li>
         <li><button type="button" class="shoulder3d__sint-b" data-o-sint="glenoide" aria-controls="o-glenoide" aria-pressed="false">Ombro que parece sair do lugar</button></li>
       </ul>
+      <button type="button" class="shoulder3d__sint-mais" data-o-sint-mais aria-expanded="false" hidden>Ver todos os sintomas</button>
     </div>
     <details class="shoulder3d__drawer" open data-o-drawer>
     <summary class="shoulder3d__drawer-t">Ver todas as estruturas <span>13</span></summary>
@@ -98,222 +101,58 @@
     </details>
     <script>document.currentScript.previousElementSibling.open = false</script>
     <div class="shoulder3d__panels plate plate--pad">
-    <article class="shoulder3d__panel" data-o-panel="intro" aria-labelledby="o-intro-t">
-      <p class="shoulder3d__fig">Como usar</p>
-      <h3 id="o-intro-t">Escolha uma estrutura</h3>
-      <p class="shoulder3d__what m3d-static">Toque num nome da lista para ver o que a estrutura faz, as condições ligadas a ela e os tratamentos possíveis.</p>
-      <p class="shoulder3d__what m3d-gl">Escolha o que você sente, um nome da lista ou uma parte do modelo. A estrutura acende em azul, o modelo gira até ela e aqui aparecem o que ela faz, as condições ligadas a ela e os tratamentos possíveis.</p>
-      <p class="shoulder3d__what m3d-gl">No goniômetro, você levanta o braço de 0° a 170°. Na régua de baixo, gira o braço para dentro e para fora.</p>
-    </article>
     <article class="shoulder3d__panel" id="o-escapula" data-o-panel="escapula" aria-labelledby="o-escapula-t">
-      <p class="shoulder3d__fig">Estrutura 1</p>
       <h3 id="o-escapula-t">Escápula</h3>
-      <p class="shoulder3d__what">É o osso largo e fino das costas, apoiado sobre as costelas. Atrás, uma crista chamada espinha separa as duas fossas de onde saem músculos do manguito rotador. Na frente, o processo coracoide se projeta como um dedo dobrado. Quando você levanta o braço, a escápula gira junto: cerca de um terço do movimento vem dela.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Discinesia da escápula:</strong> o movimento da escápula entra na avaliação, porque é ela que posiciona a glenoide e o acrômio a cada gesto do braço.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+      <p class="shoulder3d__what">O osso largo das costas, apoiado sobre as costelas. Quando você levanta o braço, a escápula gira junto: cerca de um terço do movimento vem dela.</p>
     </article>
     <article class="shoulder3d__panel" id="o-glenoide" data-o-panel="glenoide" aria-labelledby="o-glenoide-t">
-      <p class="shoulder3d__fig">Estrutura 2</p>
       <h3 id="o-glenoide-t">Glenoide</h3>
-      <p class="shoulder3d__what">É o encaixe da escápula onde a cabeça do úmero se apoia: raso, em forma de pera e bem menor que a cabeça. É isso que dá ao ombro tanto movimento, e também por isso ele depende do lábio, da cápsula e do manguito para ficar no lugar.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Instabilidade do ombro:</strong> com o encaixe raso, quem segura a cabeça do úmero no lugar são o lábio, a cápsula e os tendões do manguito. O exame avalia cada um deles.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia</a> ou <a class="link" href="/tratamentos/#protese">prótese de ombro</a>, quando indicadas</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+      <p class="shoulder3d__what">O encaixe raso da escápula onde a cabeça do úmero se apoia. Por ser raso, depende do lábio, da cápsula e do manguito para o ombro não <a href="#instabilidade">sair do lugar</a>.</p>
     </article>
     <article class="shoulder3d__panel" id="o-acromio" data-o-panel="acromio" aria-labelledby="o-acromio-t">
-      <p class="shoulder3d__fig">Estrutura 3</p>
       <h3 id="o-acromio-t">Acrômio</h3>
-      <p class="shoulder3d__what">É a ponta da espinha da escápula, que se curva por cima da cabeça do úmero como um teto. Entre o acrômio e a cabeça passam o tendão do supraespinal e a bursa subacromial, num espaço estreito.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Impacto subacromial:</strong> ao levantar o braço, o tubérculo maior do úmero passa sob o acrômio e o espaço fica mais estreito. Se o tendão ou a bursa estão inflamados, esse movimento dói. No goniômetro, leve o braço para a faixa entre 60° e 120° para ver.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre impacto no ombro</a>
+      <p class="shoulder3d__what">A ponta da escápula que se curva por cima da cabeça do úmero, como um teto. Ao levantar o braço, o espaço sob ele fica mais estreito, e um tendão ou uma bursa inflamados doem.</p>
     </article>
     <article class="shoulder3d__panel" id="o-clavicula" data-o-panel="clavicula" aria-labelledby="o-clavicula-t">
-      <p class="shoulder3d__fig">Estrutura 4</p>
       <h3 id="o-clavicula-t">Clavícula e articulação acromioclavicular</h3>
-      <p class="shoulder3d__what">A clavícula liga o ombro ao esterno, na frente do peito, e mantém o ombro afastado do tronco. Na ponta de fora, ela encontra o acrômio na articulação acromioclavicular, uma junta pequena que acompanha cada movimento do braço.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Dor no alto do ombro após treino:</strong> a articulação acromioclavicular pode doer com sobrecarga, principalmente em exercícios com o braço acima da cabeça ou cruzado na frente do peito.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no alto do ombro</a>
+      <p class="shoulder3d__what">Liga o ombro ao esterno e o mantém afastado do tronco. Na ponta de fora, a articulação acromioclavicular pode doer com sobrecarga, em exercícios com o braço acima da cabeça.</p>
     </article>
     <article class="shoulder3d__panel" id="o-umero" data-o-panel="umero" aria-labelledby="o-umero-t">
-      <p class="shoulder3d__fig">Estrutura 5</p>
       <h3 id="o-umero-t">Úmero: cabeça e tubérculos</h3>
-      <p class="shoulder3d__what">É o osso do braço. No alto, a cabeça, quase uma esfera revestida de cartilagem, gira na glenoide. Ao lado dela ficam o tubérculo maior, onde se prendem o supraespinal, o infraespinal e o redondo menor, e o tubérculo menor, onde se prende o subescapular. Entre os dois corre o sulco do tendão do bíceps.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> os tendões podem se desgastar ou romper perto de onde se prendem nos tubérculos.</li><li><strong>Impacto subacromial:</strong> é o tubérculo maior que se aproxima do acrômio quando o braço sobe.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia</a> ou <a class="link" href="/tratamentos/#protese">prótese de ombro</a>, quando indicadas</li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro</a>
+      <p class="shoulder3d__what">O osso do braço. A cabeça, quase uma esfera, gira na glenoide; nos tubérculos ao lado se prendem os tendões do manguito.</p>
     </article>
     <article class="shoulder3d__panel" id="o-supraespinal" data-o-panel="supraespinal" aria-labelledby="o-supraespinal-t">
-      <p class="shoulder3d__fig">Estrutura 6</p>
       <h3 id="o-supraespinal-t">Tendão do supraespinal</h3>
-      <p class="shoulder3d__what">Sai da fossa acima da espinha da escápula, passa por baixo do acrômio e se prende no alto do tubérculo maior. Ajuda a levantar o braço para o lado e mantém a cabeça do úmero centrada na glenoide. É o tendão que passa pelo espaço mais estreito, sob o acrômio.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor ao levantar o braço e ao dormir sobre o ombro, muitas vezes depois de treino ou de movimentos repetidos acima da cabeça.</li><li><strong>Lesão do manguito rotador:</strong> o tendão pode romper em parte ou por inteiro, com dor e perda de força para levantar o braço.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+      <p class="shoulder3d__what">Passa por baixo do acrômio e ajuda a levantar o braço para o lado. É o tendão mais ligado à tendinite e à <a href="#manguito">lesão do manguito</a>.</p>
     </article>
     <article class="shoulder3d__panel" id="o-infraespinal" data-o-panel="infraespinal" aria-labelledby="o-infraespinal-t">
-      <p class="shoulder3d__fig">Estrutura 7</p>
       <h3 id="o-infraespinal-t">Tendão do infraespinal</h3>
-      <p class="shoulder3d__what">Sai da fossa abaixo da espinha da escápula, passa por trás da cabeça do úmero e se prende no tubérculo maior. Gira o braço para fora e, junto com o redondo menor, segura a cabeça do úmero por trás.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor na parte de trás do ombro ao girar o braço para fora, comum depois de treinos com arremesso ou raquete.</li><li><strong>Lesão do manguito rotador:</strong> pode vir junto com a lesão do supraespinal.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre tendinite no ombro</a>
+      <p class="shoulder3d__what">Passa por trás da cabeça do úmero e gira o braço para fora. Pode doer depois de treinos com arremesso ou raquete.</p>
     </article>
     <article class="shoulder3d__panel" id="o-redondo-menor" data-o-panel="redondo-menor" aria-labelledby="o-redondo-menor-t">
-      <p class="shoulder3d__fig">Estrutura 8</p>
       <h3 id="o-redondo-menor-t">Tendão do redondo menor</h3>
-      <p class="shoulder3d__what">O redondo menor é o menor músculo do manguito. Sai da borda lateral da escápula e se prende na parte de baixo do tubérculo maior, logo abaixo do infraespinal. Ajuda a girar o braço para fora.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> sozinho, o redondo menor raramente se lesa. Costuma ser avaliado junto com o infraespinal.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+      <p class="shoulder3d__what">O menor músculo do manguito, logo abaixo do infraespinal. Ajuda a girar o braço para fora e raramente se lesa sozinho.</p>
     </article>
     <article class="shoulder3d__panel" id="o-subescapular" data-o-panel="subescapular" aria-labelledby="o-subescapular-t">
-      <p class="shoulder3d__fig">Estrutura 9</p>
       <h3 id="o-subescapular-t">Tendão do subescapular</h3>
-      <p class="shoulder3d__what">O subescapular é o maior músculo do manguito. Cobre a face da escápula que encosta nas costelas, passa na frente da articulação e se prende no tubérculo menor. Gira o braço para dentro e segura a cabeça do úmero pela frente.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Lesão do manguito rotador:</strong> dor na frente do ombro e fraqueza para girar o braço para dentro, como ao levar a mão às costas.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre o manguito rotador</a>
+      <p class="shoulder3d__what">O maior músculo do manguito, na frente da articulação. Gira o braço para dentro, como ao levar a mão às costas.</p>
     </article>
     <article class="shoulder3d__panel" id="o-bursa" data-o-panel="bursa" aria-labelledby="o-bursa-t">
-      <p class="shoulder3d__fig">Estrutura 10</p>
       <h3 id="o-bursa-t">Bursa subacromial</h3>
-      <p class="shoulder3d__what">É uma bolsa fina, com um pouco de líquido, entre o acrômio e o tendão do supraespinal. Diminui o atrito quando o tendão desliza por baixo do acrômio ao levantar o braço.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Bursite:</strong> inflamação da bursa, com dor no alto e na lateral do ombro, que piora ao levantar o braço e ao dormir sobre o lado. Muitas vezes vem junto com a tendinite do supraespinal.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre bursite</a>
+      <p class="shoulder3d__what">Uma bolsa fina entre o acrômio e o tendão, que reduz o atrito quando o braço sobe. Inflamada, é a <a href="#bursite">bursite</a>: dor ao levantar o braço e ao dormir sobre o lado.</p>
     </article>
     <article class="shoulder3d__panel" id="o-labio" data-o-panel="labio" aria-labelledby="o-labio-t">
-      <p class="shoulder3d__fig">Estrutura 11</p>
       <h3 id="o-labio-t">Lábio da glenoide</h3>
-      <p class="shoulder3d__what">É um anel de fibrocartilagem preso em volta da glenoide. Aprofunda o encaixe raso e ajuda a manter a cabeça do úmero no lugar. No alto, o tendão da cabeça longa do bíceps nasce junto dele.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Lesão do lábio (SLAP):</strong> em quem treina com o braço acima da cabeça, o lábio é uma das estruturas que o exame avalia, junto com os tendões.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia, com ajuste de carga e de técnica no treino</a></li><li><a class="link" href="/tratamentos/#artroscopia">Artroscopia, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor no ombro no treino</a>
+      <p class="shoulder3d__what">Um anel de fibrocartilagem em volta da glenoide, que aprofunda o encaixe. Pode se lesionar quando o ombro <a href="#instabilidade">sai do lugar</a> ou em quem treina com o braço acima da cabeça.</p>
     </article>
     <article class="shoulder3d__panel" id="o-biceps" data-o-panel="biceps" aria-labelledby="o-biceps-t">
-      <p class="shoulder3d__fig">Estrutura 12</p>
       <h3 id="o-biceps-t">Tendão da cabeça longa do bíceps</h3>
-      <p class="shoulder3d__what">Nasce no alto da glenoide, passa por dentro da articulação, por cima da cabeça do úmero, e desce pelo sulco entre os dois tubérculos até o músculo do braço.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Tendinite:</strong> dor na frente do ombro, que pode descer pelo braço e piora ao levantar peso com o braço esticado à frente.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e fortalecimento</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre dor na frente do ombro</a>
+      <p class="shoulder3d__what">Nasce no alto da glenoide e desce pelo sulco entre os tubérculos até o músculo do braço. A tendinite dá dor na frente do ombro, pior ao levantar peso com o braço esticado.</p>
     </article>
     <article class="shoulder3d__panel" id="o-capsula" data-o-panel="capsula" aria-labelledby="o-capsula-t">
-      <p class="shoulder3d__fig">Estrutura 13</p>
       <h3 id="o-capsula-t">Cápsula articular</h3>
-      <p class="shoulder3d__what">É um envoltório fibroso que envolve a articulação, da borda da glenoide até o colo do úmero. Embaixo ela é mais folgada, o que deixa o braço subir alto. Por fora, os tendões do manguito se unem a ela.</p>
-      <div class="shoulder3d__cols">
-        <div>
-          <p class="shoulder3d__sub">Condições ligadas</p>
-          <ul class="shoulder3d__conds"><li><strong>Perda de movimento:</strong> quando o ombro fica rígido e o braço não sobe nem gira como antes, a cápsula é uma das estruturas que o exame avalia.</li></ul>
-        </div>
-        <div>
-          <p class="shoulder3d__sub">Tratamentos possíveis</p>
-          <ul class="shoulder3d__treat"><li><a class="link" href="/tratamentos/#reabilitacao">Fisioterapia e reabilitação</a></li><li><a class="link" href="/tratamentos/#viscossuplementacao">Infiltração, quando indicada</a></li></ul>
-        </div>
-      </div>
-      <a class="btn btn--primary btn--sm shoulder3d__cta" href="/consultorios/#agendar" data-book data-msg="Olá! Vi o ombro em 3D no site e gostaria de agendar uma avaliação com o Dr. Flávio Toledo"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar sobre ombro rígido</a>
+      <p class="shoulder3d__what">O envoltório fibroso da articulação, mais folgado embaixo para o braço subir alto. Quando inflama e se retrai, o ombro enrijece: é a <a href="#capsulite">capsulite adesiva</a>.</p>
     </article>
     </div>
-    <p class="note note--edu">Conteúdo educativo. Não substitui a consulta: só o exame define o diagnóstico e o tratamento.</p>
   </div>
 </div>

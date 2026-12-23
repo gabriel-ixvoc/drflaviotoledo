@@ -1,7 +1,9 @@
 /* Contato em etapas (partial contato-etapas.html, página /consultorios/).
    Os três passos montam a mensagem no navegador e o link abre o WhatsApp da unidade escolhida (FT.wa, do main.js).
    A prévia mostra o texto exato do link (aria-live). Nada é enviado ao site nem guardado.
-   Contrato do carregador do main.js: export default function init(el). */
+   Contrato do carregador do main.js: export default function init(el).
+   O formulário mora num details.cond fechado (#mensagem); el é o contêiner de fora, para o main.js montar perto da tela
+   mesmo com o details fechado. Com ?regiao= no endereço, a opção vem marcada e o details abre. */
 
 const NA = {
   ombro: 'no ombro', cotovelo: 'no cotovelo', joelho: 'no joelho', quadril: 'no quadril', coluna: 'na coluna',
@@ -31,7 +33,11 @@ export default function init(el) {
     .toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const k = ALIAS[chave] || chave;
   const pre = NA[k] && form.querySelector(`input[name="regiao"][value="${k}"]`);
-  if (pre) pre.checked = true;
+  if (pre) {
+    pre.checked = true;
+    const det = form.closest('details');
+    if (det) det.open = true;
+  }
 
   /* a mensagem não termina em ponto: FT.wa troca {u} por "em Alphaville" etc. e fecha a frase */
   const texto = () => {

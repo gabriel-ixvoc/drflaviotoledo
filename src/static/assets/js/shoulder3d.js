@@ -624,11 +624,12 @@ const IN_WORKER = typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'u
 if (IN_WORKER) {
   self.onmessage = (e) => {
     const fine = e.data?.fine || 1;
-    for (let i = 0; i < PARTS.length; i++) {
+    const list = Array.isArray(e.data?.parts) ? e.data.parts : PARTS.map((_, i) => i);
+    for (const i of list) {
       const r = buildPart(i, fine);
       self.postMessage(r, [r.P.buffer, r.N.buffer, r.T.buffer, r.O.buffer, r.idx.buffer, ...(r.W ? [r.W.buffer] : [])]);
     }
-    self.postMessage({ done: true, reg: cuff().REG });
+    self.postMessage({ done: true, reg: e.data?.reg === false ? null : cuff().REG });   // as regiões dos músculos vêm de um Worker só
   };
 }
 
@@ -831,6 +832,8 @@ function grainHole(vp) {
   }).observe(vp);
 }
 function hasWebGL2() {
+  const C = window.COE;
+  if (C && typeof C.webgl2 === 'function') return C.webgl2();   // 3D leve: a detecção única do main.js (sem outro contexto)
   try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; }
 }
 async function warmPmrem(THREE, renderer, pmrem, envScene) {
@@ -917,36 +920,76 @@ export default async function init(el) {
     revealPanel(panels.find((x) => x.dataset.oPanel === r.value));
   }));
 
+  // Rodada enxuta (17/12/2026): no celular, 4 sintomas + "Ver todos" e o goniômetro atrás de "Medir o movimento"
+  // (o CSS esconde os dois botões a partir de 700 px, onde tudo fica à vista).
+  const sintMais = $('[data-o-sint-mais]');
+  if (sintMais && sints.length > 4) {
+    sintMais.hidden = false;
+    sintMais.addEventListener('click', () => {
+      const on = !el.classList.contains('is-sint-all');
+      el.classList.toggle('is-sint-all', on);
+      sintMais.setAttribute('aria-expanded', String(on));
+      sintMais.textContent = on ? 'Ver menos' : 'Ver todos os sintomas';
+    });
+  }
+  const gonioBtn = $('[data-o-gonio-btn]');
+  if (gonioBtn) {
+    gonioBtn.hidden = false;
+    gonioBtn.addEventListener('click', () => {
+      const on = !el.classList.contains('is-gonio');
+      el.classList.toggle('is-gonio', on);
+      gonioBtn.setAttribute('aria-expanded', String(on));
+    });
+  }
+
   if (!hasWebGL2()) { el.dataset.oMode = 'static'; return; }
 
-  const start = async () => {
+  const start = async (pedido = false) => {
     el.dataset.oMode = 'loading';
     if (status) status.textContent = 'Montando o modelo 3D';
     try {
-      api = await build(el, { reduce, status });
-      const cur0 = radios.find((r) => r.checked)?.value;
-      if (cur0) api.select(cur0, { instant: true });   // a câmera já no enquadramento final antes de o canvas aparecer
-      await nextFrame(); await nextFrame();
-      el.dataset.oMode = '3d';
-      el.shoulder3d = { ...api, select: (k, o) => {
-        const r = radios.find((x) => x.value === k);
-        radios.forEach((x) => { x.checked = x === r; });
-        showPanel(r ? k : null);
-        api.select(r ? k : null, o);
-      } };
-      if (status) status.textContent = '';
+      api = await build(el, { reduce, status, pedido });
+      const show = async () => {
+        const cur0 = radios.find((r) => r.checked)?.value;
+        if (cur0) api.select(cur0, { instant: true });   // a câmera já no enquadramento final antes de o canvas aparecer
+        await nextFrame(); await nextFrame();
+        el.dataset.oMode = '3d';
+        el.shoulder3d = { ...api, select: (k, o) => {
+          const r = radios.find((x) => x.value === k);
+          radios.forEach((x) => { x.checked = x === r; });
+          showPanel(r ? k : null);
+          api.select(r ? k : null, o);
+        } };
+        if (status) status.textContent = '';
+      };
+      // 3D leve: a sonda achou a placa lenta demais (< 15 fps). O modelo fica pronto atrás da gravura e só aparece pelo "Ver em 3D".
+      if (api.nivel === 'gravura') {
+        const b = api; api = null; el.dataset.oMode = 'static'; if (status) status.textContent = '';
+        el.shoulder3d = { ...el.shoulder3d, nivel: b.nivel, sondaFps: b.sondaFps, _three: b._three };   // testes: o nível e a medida da sonda
+        if (Pz.oferecer3d?.(el, $('[data-o-open]'), () => { api = b; return show().then(() => { viewport?.focus({ preventScroll: true }); return true; }).catch((err) => { el.dataset.oMode = 'static'; console.warn('[shoulder3d] ficou a gravura estática:', err); return false; }); })) return;
+        api = b;
+      }
+      await show();
+      return true;
     } catch (err) {
       el.dataset.oMode = 'static';
       if (status) status.textContent = '';
       console.warn('[shoulder3d] ficou a gravura estática:', err);
+      return false;
     }
   };
 
+  // 3D leve (docs/site-enxuto.md): WebGL sem placa de vídeo (renderização por software). O three.js nem baixa; fica a
+  // gravura com "Ver em 3D", e o 3D só monta se a pessoa pedir (já na densidade 1).
+  if (!reduce && typeof Pz.gpuLenta === 'function' && Pz.gpuLenta() && Pz.oferecer3d(el, $('[data-o-open]'), async () => { const ok = await start(true); if (ok) viewport?.focus({ preventScroll: true }); return ok; })) {
+    el.shoulder3d = { start };
+    return;
+  }
   if (reduce) {
     const open = $('[data-o-open]');
     if (open) {
       open.hidden = false;
-      open.addEventListener('click', async () => { open.hidden = true; await start(); viewport?.focus({ preventScroll: true }); }, { once: true });
+      open.addEventListener('click', async () => { open.hidden = true; await start(true); viewport?.focus({ preventScroll: true }); }, { once: true });
     }
     el.shoulder3d = { start };
     return;
@@ -954,30 +997,47 @@ export default async function init(el) {
   await start();
 }
 
-/* Malhas: pede ao Worker; se ele falhar, calcula aqui (uma peça por quadro). */
+/* Malhas: até 3 Workers em paralelo, com as peças pesadas (escápula, subescapular, bíceps, infraespinal: 0,6 a 0,9 s cada)
+   em Workers diferentes. Num Worker só, as 13 peças levavam ~3,5 s em fila; em 3, ~1,5 s. Com 2 núcleos ou menos, 1 Worker.
+   Se um Worker falhar (ou passar de 30 s), as peças que faltam são calculadas aqui, uma por quadro. */
+const MESH_GROUPS = { 3: [[0, 11], [12, 9, 1, 2], [8, 10, 3, 4, 5, 6, 7]], 2: [[0, 11, 3, 4, 5, 6, 7], [12, 9, 8, 10, 1, 2]] };
 function meshesFrom(fine, onPart) {
   return new Promise((resolve) => {
-    let got = 0, fellBack = false;
-    const local = async (from) => {
+    const got = new Set(), ws = [];
+    let fellBack = false, left = 0, reg = null, timer = 0;
+    const local = async () => {
       if (fellBack) return; fellBack = true;
-      for (let i = from; i < PARTS.length; i++) { onPart(buildPart(i, fine)); await nextFrame(); }
+      clearTimeout(timer); ws.forEach((w) => w.terminate());
+      for (let i = 0; i < PARTS.length; i++) { if (got.has(i)) continue; got.add(i); onPart(buildPart(i, fine)); await nextFrame(); }
       setMuscleReg(cuff().REG);
       resolve();
     };
-    let w;
-    try { w = new Worker(import.meta.url, { type: 'module' }); } catch { local(0); return; }
-    const timer = setTimeout(() => { w.terminate(); local(got); }, 30000);
-    w.onmessage = (e) => {
-      if (fellBack) return;
-      if (e.data.done) { clearTimeout(timer); w.terminate(); setMuscleReg(e.data.reg); resolve(); return; }
-      got++; onPart(e.data);
-    };
-    w.onerror = (e) => { e.preventDefault?.(); clearTimeout(timer); w.terminate(); local(got); };
-    w.postMessage({ fine });
+    const cores = navigator.hardwareConcurrency || 2;
+    const groups = (cores >= 4 ? MESH_GROUPS[3] : cores >= 3 ? MESH_GROUPS[2] : [PARTS.map((_, i) => i)]).map((g) => g.slice());
+    PARTS.forEach((_, i) => { if (!groups.some((g) => g.includes(i))) groups[groups.length - 1].push(i); });   // nenhuma peça fica de fora
+    timer = setTimeout(local, 30000);
+    try {
+      groups.forEach((g, n) => {
+        const w = new Worker(import.meta.url, { type: 'module' });
+        ws.push(w); left++;
+        w.onmessage = (e) => {
+          if (fellBack) return;
+          if (e.data.done) {
+            if (e.data.reg) reg = e.data.reg;
+            w.terminate();
+            if (--left === 0) { clearTimeout(timer); setMuscleReg(reg || cuff().REG); resolve(); }
+            return;
+          }
+          got.add(e.data.i); onPart(e.data);
+        };
+        w.onerror = (e) => { e.preventDefault?.(); local(); };
+        w.postMessage({ fine, parts: g, reg: n === 0 });
+      });
+    } catch { local(); }
   });
 }
 
-async function build(el, { reduce, status }) {
+async function build(el, { reduce, status, pedido = false }) {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const fine = coarse || innerWidth < 700 ? 1.3 : 1;
   const parts = [];
@@ -1673,7 +1733,7 @@ async function build(el, { reduce, status }) {
   let gate = true;
   const invalidate = () => { needs = true; if (!gate && !running && visible && !document.hidden) { running = true; warmT = 0; requestAnimationFrame(frame); } };
   let warmT = 0, good = 0, restored = false;
-  const dpr0 = dpr;
+  let dpr0 = dpr;   // 3D leve: a sonda pode baixar para 1 (e aí a adaptação abaixo não sobe mais)
   let fpsEl = null, fpsN = 0, fpsT = performance.now(), slow = 0, frames = 0, lastFps = 0;
   if (debug) { fpsEl = document.createElement('p'); fpsEl.className = 'shoulder3d__debug'; viewport.append(fpsEl); }
   const sphNow = new THREE.Spherical(), camDir = new THREE.Vector3();
@@ -1825,18 +1885,31 @@ async function build(el, { reduce, status }) {
   applyPose(0, 0); gapRest = gap;   // referência do espaço: braço ao lado do corpo
   applyPose(20, 0);                 // nasce igual à gravura (20° de elevação)
   refreshTargets();
+  // As partes escondidas em repouso já nascem escondidas: antes o raio X esmaecia por ~40 quadros depois de o modelo
+  // aparecer (num PC sem placa de vídeo, 8 a 15 s de página quase travada depois do "Ver em 3D").
+  for (const st of matState.values()) { st.op = st.opT; st.sel = st.selT; st.hov = st.hovT; }
   setCam(VIEWS.home[0] * DEG, VIEWS.home[1] * DEG, baseDist, target0);
   resize();
   setCam(VIEWS.home[0] * DEG, VIEWS.home[1] * DEG, baseDist, target0);
+  fitCut(true);
   paintGonio();
   contact.visible = true;
+  // Antes de mostrar, só os programas do estado de agora. A outra versão (opaca/transparente) de cada peça compila depois
+  // que o modelo aparece (warmOther, abaixo). Antes as duas versões compilavam aqui: ~9 s no Direct3D de uma placa
+  // integrada, e o ombro levava 13 a 22 s para trocar a gravura pelo 3D. Sem placa de vídeo (3D pedido pelo botão), as duas
+  // versões continuam compilando antes, com o selo "Montando o modelo 3D": compilar por software depois de mostrar
+  // deixaria a página pesada justo quando a pessoa começa a girar o modelo.
+  const soft = pedido && !!(window.COE || window.Pastore)?.gpuLenta?.();
   const wasT = [...matState.keys()].map((m) => [m, m.transparent]);
   try {
-    for (const t of [false, true]) {
-      for (const [m] of wasT) m.transparent = t;
-      if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
-      else renderer.compile(scene, camera);
-    }
+    if (soft) {
+      for (const t of [false, true]) {
+        for (const [m] of wasT) m.transparent = t;
+        if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+        else renderer.compile(scene, camera);
+      }
+    } else if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+    else renderer.compile(scene, camera);
   } catch { /* segue: compila no primeiro quadro */ }
   for (const [m, t] of wasT) m.transparent = t;
   contact.visible = false; measureImpact();
@@ -1844,10 +1917,46 @@ async function build(el, { reduce, status }) {
   idleT0 = performance.now();   // o balanço começa do zero: o 1º quadro coincide com a gravura
   gate = false;
   invalidate();
+  // 3D leve: 15 quadros com o modelo ainda atrás da gravura (sonda do main.js). < 24 fps: densidade 1, sem voltar a
+  // subir; < 15 fps: 'gravura' (o init oferece "Ver em 3D"). Quem pediu o 3D (botão) nunca volta para a gravura; sem placa
+  // de vídeo, nem mede: já começa na densidade 1.
+  const C3 = window.COE || window.Pastore || {};
+  let nivel = 'ok', sondaFps = 0;
+  if (pedido && C3.gpuLenta?.()) nivel = 'leve';
+  else if (typeof C3.nivel3d === 'function') {
+    await nextFrame(); await nextFrame();
+    nivel = await C3.nivel3d(() => renderer.render(scene, camera), renderer.getContext());
+    sondaFps = C3.nivel3d.ultimo || 0;
+    if (pedido && nivel === 'gravura') nivel = 'leve';
+  }
+  if (nivel !== 'ok' && dpr > 1) { dpr = dpr0 = 1; renderer.setPixelRatio(1); resize(); }
+  else if (nivel !== 'ok') dpr0 = 1;
   if (status) status.textContent = '';
+  // Depois da sonda (para não pesar na medida), a outra versão de cada peça compila em paralelo, sem travar a página:
+  // cópias rasas dos materiais com a transparência trocada, numa cena à parte com as luzes da cena real, aquecem o cache
+  // de programas do three (a chave do programa é a mesma). Sem isso, a primeira escolha de uma estrutura (que deixa as
+  // outras transparentes) pagaria a compilação de uma vez (0,4 a 0,7 s de página parada).
+  const warmOther = () => {
+    if (!renderer.compileAsync) return;
+    try {
+      const s2 = new THREE.Scene();
+      for (const mesh of meshes) {
+        const m = mesh.material;
+        if (!matState.has(m)) continue;
+        const m2 = Object.assign(Object.create(Object.getPrototypeOf(m)), m);
+        m2._listeners = undefined; m2.transparent = !m.transparent;
+        const p = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(mesh.geometry, m2) : new THREE.Mesh(mesh.geometry, m2);
+        if (mesh.isSkinnedMesh) p.bind(mesh.skeleton, mesh.bindMatrix);
+        s2.add(p);
+      }
+      renderer.compileAsync(s2, camera, scene).catch(() => { /* compila na hora, se preciso */ });
+    } catch { /* compila na hora, se preciso */ }
+  };
+  if (!soft) setTimeout(warmOther, 0);
 
   // Ferramentas para testes e para gerar a gravura estática.
   return {
+    nivel, sondaFps,
     select: (k, o) => select(k, o),
     _mats: mats, _render: () => invalidate(), _three: () => ({ renderer, scene, camera }),
     isolate: (keys) => { isolateSet = keys ? new Set(keys) : null; refreshTargets(); },

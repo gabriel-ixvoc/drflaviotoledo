@@ -27,8 +27,8 @@ const SRC = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.BUILD_OUT ? path.resolve(process.env.BUILD_OUT) : path.join(SRC, '..', 'public');
 
 export const SITE = {
-  // ANTES DE PUBLICAR: trocar pelo domínio final (ver README)
-  domain: 'https://DOMINIO',
+  // domínio provisório (o site já está no ar nele); quando vier o definitivo, troca-se aqui e no robots.txt (ver README)
+  domain: 'https://drflavio.ixvoc.com.br',
   name: 'Dr. Flávio Toledo',
   crm: 'CRM-SP 81.621',
   rqe: 'RQE 63344',
@@ -120,7 +120,14 @@ for (const f of pages) {
   }
   page.content = render(raw.slice(m[0].length), page);
   // comentários HTML (notas internas, <!-- PENDENTE … -->) ficam só no fonte: nunca saem no site publicado
-  const html = render(partials.layout, page).replace(/<!--(?!\[if)[\s\S]*?-->[ \t]*(\r?\n)?/g, '');
+  let html = render(partials.layout, page).replace(/<!--(?!\[if)[\s\S]*?-->[ \t]*(\r?\n)?/g, '');
+  // abertura com botão de agendar: o "Agendar" do cabeçalho já sai escondido (o main.js mostra quando a abertura sai),
+  // para nunca haver dois "Agendar" na tela nem no instante do carregamento
+  // (a 404 conta como abertura: o botão dela fica no alto da página, como o de uma capa)
+  const heroSec = page.content.match(/<section class="(?:(?:pg-)?hero|e404)[\s"][\s\S]*?<\/section>/);
+  if (heroSec && /\sdata-book[\s>=]/.test(heroSec[0])) html = html.replace('class="btn btn--sm hdr__cta"', 'class="btn btn--sm hdr__cta is-hidden"');
+  // página fora do índice (404): noindex, sem canonical e sem og:url (o noindex do meta também a tira do sitemap)
+  if (page.noindex) html = html.replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">').replace(/<meta property="og:url"[^>]*>\r?\n?/, '');
   const left = html.match(/\{\{[^}]*\}\}/g);
   if (left) throw new Error(f + ': marcadores não resolvidos ' + left.join(' '));
   const out = page.path === '/404' ? path.join(OUT, '404.html') : path.join(OUT, page.path, 'index.html');

@@ -1,24 +1,45 @@
-/* Dr. Flávio Toledo · /esporte/ (carregado pela meta "css": ["esporte"] de esporte.html)
-   1 esculturas do esporte (partial sport-esculturas: .esc, abas, palco, pinos .sp-pin, lista) · 2 lesões do esporte (.inj)
-   · 3 prevenir. Só tokens do premium.css. Letra mínima 15 px. As imagens (assets/img/esportes) já vêm com o fundo
-   transparente (webp com alfa) e um mix-blend-mode: lighten de reforço, então nenhum retângulo escuro aparece sobre a tinta. */
+/* Dr. Flávio Toledo · /esporte/ (carregado pela meta "css": ["esporte"] de esporte.html). Rodada site-enxuto.
+   0 abertura (prancha da pista, sem números) · 1 cuidado (3 itens) · 2 esculturas do esporte (partial sport-esculturas:
+   .esc, abas, palco, pinos .sp-pin, frase de queixas). As 8 lesões usam a lista que abre das regiões (.conds/.cond, regiao.css).
+   Só tokens do premium.css. Letra mínima 15 px. As imagens (assets/img/esportes) já vêm com o fundo transparente
+   (webp com alfa) e um mix-blend-mode: lighten de reforço, então nenhum retângulo escuro aparece sobre a tinta.
+   Zero chips: as abas viram texto com sublinhado em todas as larguras. */
+
+/* ---------- 0. abertura: raias da prancha como linhas de texto, sem números nem setas ---------- */
+/* as raias são links (levam ao esporte, mais abaixo): sublinhado discreto, que acende no hover */
+body.rgp--esporte .esp-plate__raias a{text-decoration:underline 1px;text-decoration-color:var(--line-2);text-underline-offset:5px}
+body.rgp--esporte .esp-plate__raias a:hover,body.rgp--esporte .esp-plate__raias a:focus-visible{text-decoration-color:currentColor}
+/* oito raias, os mesmos oito esportes das abas, em duas colunas (a prancha não cresce no celular) */
+body.rgp--esporte .esp-plate__raias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+body.rgp--esporte .esp-plate__raias li+li{border-top:0}
+body.rgp--esporte .esp-plate__raias li:nth-child(n+3){border-top:1px solid var(--line)}
+
+/* ---------- 1. cuidado com o atleta: 3 itens, filete em cima, sem fios verticais ---------- */
+.cuid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:clamp(32px,4vw,56px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.cuid>li{padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.cuid h3{margin:0;font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em;color:var(--tinta)}
+.cuid p{margin:10px 0 0;max-width:62ch;font-size:17px;line-height:1.6;color:var(--grafite)}
+@media (min-width:900px){
+  .cuid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}
+  .cuid>li{padding:28px 0 0;border-bottom:0}
+}
+
 
 /* ---------- 1. esculturas ---------- */
 .esc{display:grid;gap:clamp(28px,3vw,44px);margin-top:clamp(8px,1vw,16px)}
-/* abas (spec 9.5): no computador, em linha sobre um trilho de 1 px, a ativa com sublinhado de 2 px que se desenha;
-   no celular (até 560 px), grade de 2 colunas com células de 48 px e raio 3, a ativa cheia em papel */
+/* abas: em linha sobre um trilho de 1 px, a ativa com sublinhado de 2 px que se desenha. No celular (até 560 px),
+   grade de 2 colunas com um fio entre as linhas (lista de texto, sem caixa nem chip). */
 .esc__tabs{display:flex;flex-wrap:wrap;gap:0 4px;box-shadow:inset 0 -1px 0 var(--line-d)}
-.esc__tabs button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border:0;border-radius:0;background:none;font-family:var(--sans);font-size:16px;font-weight:500;line-height:1.2;letter-spacing:.005em;color:var(--on-dark-2);cursor:pointer;transition:color var(--dur-s,.25s) var(--ease)}
+.esc__tabs button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border:0;border-radius:0;background:none;font-family:var(--sans);font-size:17px;font-weight:500;line-height:1.2;letter-spacing:.005em;color:var(--on-dark-2);cursor:pointer;transition:color var(--dur-s,.25s) var(--ease)}
 .esc__tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;background:var(--on-dark-h);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .esc__tabs button:hover{color:var(--on-dark-h)}
 .esc__tabs button[aria-selected="true"]{color:var(--on-dark-h)}
 .esc__tabs button[aria-selected="true"]::after{transform:scaleX(1)}
 .esc__tabs button:focus-visible{outline:2px solid var(--campo-cl);outline-offset:-2px}
 @media (max-width:560px){
-  .esc__tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;box-shadow:none}
-  .esc__tabs button{min-height:48px;padding:6px 10px;border-radius:var(--r-btn);box-shadow:inset 0 0 0 1px var(--line-d2);color:var(--on-dark)}
-  .esc__tabs button::after{content:none}
-  .esc__tabs button[aria-selected="true"]{background:var(--osso-cl);color:var(--tinta);box-shadow:none}
+  .esc__tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;box-shadow:none;border-top:1px solid var(--line-d)}
+  .esc__tabs button{justify-content:flex-start;padding:8px 0;text-align:left;box-shadow:inset 0 -1px 0 var(--line-d)}
+  .esc__tabs button::after{left:0;right:0}
 }
 @media (prefers-reduced-motion:reduce){.esc__tabs button::after{transition:none}}
 html:not(.js) .esc__tabs{display:none}
@@ -72,54 +93,21 @@ html.reduce .sp-pin i::after{animation:none}
 .esc__txt{display:grid;gap:16px;align-content:start;min-width:0}
 .esc__nome{font-family:var(--serif);font-weight:300;font-size:var(--fs-name);line-height:1.05;letter-spacing:-.02em;color:var(--on-dark-h)}
 .esc__lede{margin:0;font-size:17px;line-height:1.6;color:var(--on-dark)}
-.esc__lista{display:grid;gap:0;margin:4px 0 0;padding:0;list-style:none;border-top:1px solid var(--line-d2)}
-.esc__lista li{border-bottom:1px solid var(--line-d)}
-.esc__lista li>a,.esc__lista li:not(:has(>a)){display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;min-height:44px}
-.esc__lista li>a{position:relative;padding-right:32px;color:inherit;text-decoration:none}
-.esc__lista li>a::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:1.5px solid var(--campo-cl);border-right:1.5px solid var(--campo-cl);transform:rotate(45deg);transition:transform var(--dur-s,.25s) var(--ease)}
-.esc__lista li>a:hover strong{color:var(--campo-cl)}
-.esc__lista li>a:hover::after{transform:translateX(3px) rotate(45deg)}
-.esc__lista li>a:focus-visible{outline:2px solid var(--campo-cl);outline-offset:2px}
-.esc__lista strong{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--campo-cl);transition:color var(--dur-s,.25s)}
-.esc__lista span{font-size:17px;line-height:1.5;color:var(--on-dark)}
-.esc__cta{justify-self:start;margin-top:8px}
-.esc__nota{margin:0;font-size:15px;line-height:1.5;color:var(--on-dark-2)}
+.esc__onde{margin:0;max-width:34em;font-size:17px;line-height:1.65;color:var(--on-dark)}
+.esc__onde a{padding-block:10px;margin-block:-10px;color:var(--campo-cl);font-weight:600;text-decoration:underline 1px;text-decoration-color:var(--line-d2);text-underline-offset:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:text-decoration-color var(--dur-s,.25s)}
+.esc__onde a:hover{text-decoration-color:currentColor}
+.esc__onde a:focus-visible{outline:2px solid var(--campo-cl);outline-offset:2px}
 
 @media (min-width:600px){
   .esc__panel{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px)}
   .esc__stage{width:min(100%,440px,calc(78svh * .8))}
-}
-@media (min-width:1100px){
-  .esc__lista li>a,.esc__lista li:not(:has(>a)){grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline}
 }
 /* tela baixa (celular deitado): a escultura fica no alto e acompanha o texto */
 @media (min-width:600px) and (max-height:600px){
   .esc__panel{align-items:start}
   .esc__stage{position:sticky;top:calc(var(--header-h,72px) + 12px)}
 }
-@media (max-width:599px){
-  .esc__cta{justify-self:stretch}
-  .esc__tabs button{padding:8px 15px}
-}
 /* sem JS: os painéis ficam em sequência, cada um com o seu nome */
+/* celular (palco empilhado): nome e queixas antes da escultura, para a resposta aparecer logo ao chegar pela raia */
+@media (max-width:599px){.esc__txt{order:-1}}
 html:not(.js) .esc__panel+.esc__panel{padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line-d)}
-
-/* ---------- 2. lesões do esporte ---------- */
-.inj{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:clamp(28px,3vw,44px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-d2)}
-.inj>li{display:grid;gap:8px;align-content:start;padding:24px 0 28px;border-bottom:1px solid var(--line-d)}
-.inj h3{font-family:var(--serif);font-weight:300;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em;color:var(--on-dark-h)}
-.inj p{margin:0;font-size:17px;line-height:1.6;color:var(--on-dark)}
-.inj .pontes{margin-top:8px}
-@media (min-width:760px){.inj{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4vw,64px)}}
-/* regiao.css monta #lesoes em 7/5 (título | linha de apoio); a lista e o convite ocupam a largura toda */
-@media (min-width:1024px){
-  body.rgp #lesoes .lede{grid-column:2;margin:0;max-width:26em}
-  body.rgp #lesoes .inj,body.rgp #lesoes .inj-cta{grid-column:1/-1}
-}
-.sec--navy#lesoes .lede{color:var(--on-dark)}
-.inj-cta{display:grid;gap:16px;justify-items:start;margin-top:clamp(28px,3vw,44px);max-width:40em}
-.inj-cta p{margin:0;font-size:17px;line-height:1.6;color:var(--on-dark)}
-@media (max-width:599px){.inj-cta .btn{justify-self:stretch}}
-
-/* ---------- 3. prevenir também é consulta ---------- */
-.prev .prose p+p{margin-top:1em}
